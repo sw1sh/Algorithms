@@ -1,0 +1,16 @@
+# Built notebooks — generated from docs/**/*.md by the doc build
+*.nb
+
+# Paclet build output and archives
+Algorithms/build/
+*.paclet
+
+# Claude Code local state: session worktrees and the optional
+# .claude/skills -> ../.agent-skills discovery symlink (skills are tracked in .agent-skills/)
+.claude/
+
+# Local scratch probes (root-level throwaway verification scripts)
+/q[0-9]*_test.wls
+
+# OS noise
+.DS_Store
