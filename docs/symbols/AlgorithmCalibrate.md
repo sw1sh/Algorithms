@@ -1,0 +1,104 @@
+---
+Template: Symbol
+Name: AlgorithmCalibrate
+Context: Wolfram`Algorithms`
+Paclet: Wolfram/Algorithms
+URI: Wolfram/Algorithms/ref/AlgorithmCalibrate
+Keywords: [calibration, reference workload, cross-machine comparison, benchmarking]
+SeeAlso: [AlgorithmBenchmark, MeasurementStore, MachineProfile, MachineCeilings]
+RelatedGuides: [WolframAlgorithms]
+---
+
+## Usage
+
+<code>[AlgorithmCalibrate]()[]</code> runs the fixed reference workload on this machine and gives its timing record.
+
+## Details & Options
+
+- The workload is the fixed, seeded suite `"WAR-CAL-v1"`: sorting $10^5$ random reals, a $256 \times 256$ dense real matrix product, and the SHA-256 hash of a fixed string; each part is timed as the best of five runs.
+- The record has the fields `"Suite"`, `"Machine"`, `"SortRealsSeconds"`, `"DenseDotSeconds"`, `"HashSeconds"`, `"Timestamp"` and `"ID"`.
+- The record is computed once per kernel session and cached; repeated calls give the identical record.
+- The record is appended to the local calibrations store, and its `"ID"` is recorded as the `"Calibration"` field of every measurement record produced by <code>[AlgorithmBenchmark]()</code>.
+- Normalizing timings between machines from calibration numbers is reliable only to within roughly a factor of two; measurement records therefore carry the calibration id rather than corrected timings, so the correction can be applied and judged explicitly.
+
+## Basic Examples
+
+Run the reference workload and identify the suite:
+
+```wl
+Needs["Wolfram`Algorithms`"]
+cal = AlgorithmCalibrate[];
+cal["Suite"]
+```
+
+<!-- => "WAR-CAL-v1" -->
+
+---
+
+The calibration record has a fixed set of fields:
+
+```wl
+Keys[cal]
+```
+
+<!-- => {"Suite", "Machine", "SortRealsSeconds", "DenseDotSeconds", "HashSeconds", "Timestamp", "ID"} -->
+
+---
+
+The three reference timings, in seconds:
+
+```wl
+KeyTake[cal, {"SortRealsSeconds", "DenseDotSeconds", "HashSeconds"}]
+```
+
+<!-- => <|"SortRealsSeconds" -> 0.001694, "DenseDotSeconds" -> 0.000679, "HashSeconds" -> 0.000423|> (machine-specific) -->
+
+## Scope
+
+The record names the machine it was measured on, by the stable id of <code>[MachineProfile]()</code>:
+
+```wl
+cal["Machine"]
+```
+
+<!-- => "WAR-M-d432d060eaab72e5" (machine-specific) -->
+
+---
+
+The record's own id in the calibrations store:
+
+```wl
+cal["ID"]
+```
+
+<!-- => "WAR-CAL-a60e1b7afecc4cff61b0ba1120d56ac6" (content-derived; varies) -->
+
+## Properties and Relations
+
+The calibration is cached for the session, so a repeated call gives the identical record:
+
+```wl
+AlgorithmCalibrate[]["ID"] === cal["ID"]
+```
+
+<!-- => True -->
+
+---
+
+Every measurement record of <code>[AlgorithmBenchmark]()</code> carries this calibration id:
+
+```wl
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["Calibration"] === cal["ID"]
+```
+
+<!-- => True -->
+
+## Possible Issues
+
+<code>[AlgorithmCalibrate]()</code> takes no arguments; any argument form is returned unevaluated:
+
+```wl
+AlgorithmCalibrate[1]
+```
+
+<!-- => AlgorithmCalibrate[1] -->
