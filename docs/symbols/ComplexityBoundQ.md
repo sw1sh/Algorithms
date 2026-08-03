@@ -25,7 +25,6 @@ RelatedGuides: [WolframAlgorithms]
 A bound written in formal symbols is well-formed:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 ComplexityBoundQ[ComplexityBound[\[FormalN]^2]]
 ```
 

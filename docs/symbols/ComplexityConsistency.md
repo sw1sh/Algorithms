@@ -48,7 +48,6 @@ RelatedGuides: [WolframAlgorithms]
 Define an implementation doing quadratic work in the length of its input list:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 quadratic = Function[list, Total[Outer[Times, list, list], 2]];
 ```
 

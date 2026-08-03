@@ -23,9 +23,9 @@ PackageScoped[quantumFrameworkAvailableQ]
 (*UsageMessages*)
 
 
-QuantumAdvantageClaim::usage = "QuantumAdvantageClaim[fields] registers a quantum-advantage claim record with tiered admission (\"Registered\", \"EvidenceComplete\", \"AuditGrade\"), a mandatory verification-sense enum, per-field missingness vocabulary, and coverage axes frozen at registration. QuantumAdvantageClaim[fields, \"Edge\" -> kind] registers a relation (Contests, Narrows, Supersedes, Dequantizes, Attempted, Corroborates) between claims."
+QuantumAdvantageClaim::usage = "QuantumAdvantageClaim[\"Task\" -> \[Ellipsis], \"Claimant\" -> \[Ellipsis], \[Ellipsis]] registers a quantum-advantage claim record with tiered admission (\"Registered\", \"EvidenceComplete\", \"AuditGrade\"), a mandatory verification-sense enum, per-field missingness vocabulary, and coverage axes frozen at registration; the available fields are listed by Options[QuantumAdvantageClaim], field values may be given as associations or as lists of rules, and a whole association or rule list is accepted in place of the option sequence. QuantumAdvantageClaim[\"Edge\" -> kind, \"From\" -> \[Ellipsis], \"To\" -> \[Ellipsis]] registers a relation (Contests, Narrows, Supersedes, Dequantizes, Attempted, Corroborates) between claims."
 QuantumAdvantageStatus::usage = "QuantumAdvantageStatus[claimID] derives the claim's current status from the stored claim, edge and assumption records at query time; advantage is never stored as a fact. The result carries the as-of timestamp, admission tier, edge evidence and assumption health."
-QuantumAdvantageAssumption::usage = "QuantumAdvantageAssumption[fields] registers a hardness assumption as a first-class versioned object with Kind (\"B1\" information-theoretic, \"B2\" standard-assumption, \"B3\" time-bounded, \"B4\" planted-secret), AttackModel and AdversaryBound; status changes propagate to dependent claims."
+QuantumAdvantageAssumption::usage = "QuantumAdvantageAssumption[\"Name\" -> \[Ellipsis], \"Kind\" -> \[Ellipsis], \[Ellipsis]] registers a hardness assumption as a first-class versioned object with Kind (\"B1\" information-theoretic, \"B2\" standard-assumption, \"B3\" time-bounded, \"B4\" planted-secret), AttackModel and AdversaryBound; status changes propagate to dependent claims. The available fields are listed by Options[QuantumAdvantageAssumption], and a whole association or rule list is accepted in place of the option sequence."
 QuantumCircuitProfile::usage = "QuantumCircuitProfile[circuit] gives the structural statics of a Wolfram/QuantumFramework QuantumCircuitOperator relevant to claim screening: gate count, depth, width, per-arity census and a circuit hash. Requires the Wolfram/QuantumFramework paclet."
 QuantumJobMeasurement::usage = "QuantumJobMeasurement[job] gives a measurement record for a Wolfram/QuantumFramework IBMJob, carrying the quantum-side cost fields the ledger needs: quantum seconds, cost, duration, timestamps, shots and backend."
 
@@ -73,6 +73,32 @@ QuantumAdvantageClaim::edge = "\"Edge\" must be one of `1`; got `2`."
 
 $registeredTierFields = {"Task", "Claimant", "Date", "ClaimedTerminology", "VerificationSense", "CostBasis"}
 $evidenceTierFields = {"ArtifactsDeposited", "AccuracyTarget", "QuantumCost", "ClassicalBaseline", "CoverageAxes"}
+
+(* Constructors accept an Association, a list of rules, or a plain option
+   sequence; Options[..] lists every schema field for discoverability.
+   Automatic marks an unsupplied field and is dropped; a field value given as
+   a list of rules (suboptions) normalizes to an association. *)
+
+Options[QuantumAdvantageClaim] = Thread[Join[
+	$registeredTierFields, $evidenceTierFields,
+	{"Attestation", "Assumes", "Edge", "From", "To", "Strength", "Method"}
+] -> Automatic]
+
+Options[QuantumAdvantageAssumption] = Thread[
+	{"Name", "Kind", "AttackModel", "AdversaryBound", "Status", "References"} -> Automatic
+]
+
+normalizeConstructorFields[rules : {___Rule}] := Association @ Replace[
+	DeleteCases[rules, _ -> Automatic],
+	(key_ -> value : {__Rule}) :> (key -> Association[value]),
+	1
+]
+
+QuantumAdvantageClaim[opts__Rule] := QuantumAdvantageClaim[normalizeConstructorFields[{opts}]]
+QuantumAdvantageClaim[rules : {__Rule}] := QuantumAdvantageClaim[normalizeConstructorFields[rules]]
+
+QuantumAdvantageAssumption[opts__Rule] := QuantumAdvantageAssumption[normalizeConstructorFields[{opts}]]
+QuantumAdvantageAssumption[rules : {__Rule}] := QuantumAdvantageAssumption[normalizeConstructorFields[rules]]
 
 QuantumAdvantageClaim[fields_Association] /; ! KeyExistsQ[fields, "Edge"] := Module[{sense, basis, tier, record},
 	sense = Lookup[fields, "VerificationSense"];

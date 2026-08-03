@@ -21,7 +21,6 @@ Every measurement is keyed to the machine that produced it. <code>[MachineProfil
 The stable identity of the current machine:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 MachineProfile[]["MachineID"]
 ```
 

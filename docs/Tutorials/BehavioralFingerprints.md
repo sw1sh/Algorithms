@@ -19,7 +19,6 @@ In the repository the problem is the primary key, and every problem record carri
 Load the paclet and get the comparison-sorting problem record, whose verification predicate is an executable function:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 AlgorithmData["WAR-P-000001"]
 ```
 

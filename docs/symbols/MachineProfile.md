@@ -51,7 +51,6 @@ RelatedGuides: [WolframAlgorithms]
 Core topology, cache hierarchy and identity of the current machine; the values are machine-dependent:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 KeyTake[MachineProfile[], {"Cores", "CacheHierarchy", "MachineID"}]
 ```
 

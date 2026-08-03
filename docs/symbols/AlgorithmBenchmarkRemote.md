@@ -39,7 +39,6 @@ Connect to a remote batch submission environment, here the provider registered b
 
 ```wl
 #| eval: false
-Needs["Wolfram`Algorithms`"]
 env = RemoteBatchSubmissionEnvironment["PrimeIntellect", <||>]
 ```
 

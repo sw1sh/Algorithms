@@ -70,7 +70,6 @@ Wolfram/Algorithms paclet, whose `AlgorithmEntityStore` deserializes the
 harvest into an `EntityStore` of four entity types:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 priorArtStore = AlgorithmEntityStore[];
 priorArtTypes = First[priorArtStore]["Types"];
 problems = Dataset[priorArtTypes["AlgorithmProblem", "Entities"]];

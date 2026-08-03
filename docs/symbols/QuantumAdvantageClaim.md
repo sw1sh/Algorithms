@@ -13,6 +13,8 @@ RelatedGuides: [WolframAlgorithms]
 
 <code>[QuantumAdvantageClaim]()[*fields*]</code> registers a quantum-advantage claim record from the association *fields* and returns the stored record with its admission tier and store ID.
 
+<code>[QuantumAdvantageClaim]()[*field* -> *value*, …]</code> accepts the fields as a plain option sequence or a list of rules; the available fields are listed by <code>Options[QuantumAdvantageClaim]</code>.
+
 <code>[QuantumAdvantageClaim]()[<|"Edge" -> *kind*, …|>]</code> registers a relation of the given kind between claims.
 
 ## Details & Options
@@ -71,7 +73,6 @@ RelatedGuides: [WolframAlgorithms]
 Register a claim from its mandatory fields:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 claim = QuantumAdvantageClaim[<|
   "Task" -> "RandomCircuitSampling[70, 24]",
   "Claimant" -> "Example Lab",
@@ -197,6 +198,20 @@ KeyTake[trusted, {"ClaimedTerminology", "VerificationSense"}]
 ```
 
 <!-- => <|"ClaimedTerminology" -> "trusted quantum advantage", "VerificationSense" -> "CrossDeviceConsistency"|> -->
+
+---
+
+Fields may be given as a plain option sequence, with rule lists for suboptions:
+
+```wl
+QuantumAdvantageClaim[
+  "Task" -> "RCS-70q-d24", "Claimant" -> "vendor X", "Date" -> DateObject[{2026, 3, 1}],
+  "ClaimedTerminology" -> "quantum supremacy",
+  "VerificationSense" -> "ClassicalSimulationAgreement",
+  "CostBasis" -> {"Quantum" -> "Measured", "Classical" -> "Extrapolated"}]["AdmissionTier"]
+```
+
+<!-- => "Registered" -->
 
 ## Possible Issues
 

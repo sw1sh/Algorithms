@@ -45,7 +45,6 @@ The quantum-advantage ledger consists of [`QuantumAdvantageClaim`](https://www.w
 Complexity claims are symbolic and comparable; merge sort's bound grows strictly slower than insertion sort's:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 ComplexityCompare[ComplexityBound[\[FormalN] Log[\[FormalN]]], ComplexityBound[\[FormalN]^2]]
 ```
 

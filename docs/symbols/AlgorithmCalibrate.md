@@ -26,7 +26,6 @@ RelatedGuides: [WolframAlgorithms]
 Run the reference workload and identify the suite:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 cal = AlgorithmCalibrate[];
 cal["Suite"]
 ```

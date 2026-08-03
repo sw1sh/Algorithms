@@ -32,7 +32,6 @@ An evidence field that cannot be filled is not omitted; it is recorded as a `Mis
 Register the quantum side of the peaked-circuits arc, a trapped-ion sampling demonstration with its circuits deposited and its classical baseline an extrapolation:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 peaked = QuantumAdvantageClaim[<|
 	"Task" -> "peaked-circuit sampling, 2,000 two-qubit gates",
 	"Claimant" -> "trapped-ion demonstration (Oct 2025)",

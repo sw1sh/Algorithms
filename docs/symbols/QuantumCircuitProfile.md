@@ -35,7 +35,6 @@ RelatedGuides: [WolframAlgorithms]
 Load the ledger together with the quantum framework it profiles:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 Needs["Wolfram`QuantumFramework`"]
 ```
 

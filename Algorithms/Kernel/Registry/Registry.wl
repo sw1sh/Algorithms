@@ -284,7 +284,11 @@ AlgorithmSearch[query_String, opts : OptionsPattern[]] := iAlgorithmSearch[query
 
 AlgorithmSearch[criteria_Association, opts : OptionsPattern[]] := iAlgorithmSearch[All, criteria, opts]
 
+AlgorithmSearch[criteria : {__Rule}, opts : OptionsPattern[]] := iAlgorithmSearch[All, Association[criteria], opts]
+
 AlgorithmSearch[query_String, criteria_Association, opts : OptionsPattern[]] := iAlgorithmSearch[query, criteria, opts]
+
+AlgorithmSearch[query_String, criteria : {__Rule}, opts : OptionsPattern[]] := iAlgorithmSearch[query, Association[criteria], opts]
 
 iAlgorithmSearch[query_, criteria_Association, opts : OptionsPattern[AlgorithmSearch]] := Module[{
 	type = OptionValue[AlgorithmSearch, {opts}, "Type"],

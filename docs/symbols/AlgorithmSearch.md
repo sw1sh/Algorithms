@@ -22,6 +22,7 @@ RelatedGuides: [WolframAlgorithms]
 - <code>[AlgorithmSearch]()</code> searches the entities of <code>[AlgorithmEntityStore]()</code> together with the curated registry records, in one result.
 - Each result row carries the entry's label, its type, its canonical id, its curation tier and the corresponding <code>Entity</code>; registry records that have no store entity carry <code>Missing["RegistryOnly"]</code> in the entity column.
 - Matches are ranked: exact label matches come first, then label prefixes, label substrings, canonical-name substrings, and finally taxonomy matches; curated entries precede harvested entries at equal rank.
+- Criteria may be given as an association or as a list of rules.
 - Criteria patterns are matched against entity property values with <code>MatchQ</code>, so patterns such as <code>_?(# < 1960 &)</code> apply to numeric properties.
 
 | Option | Default | Description |
@@ -36,7 +37,6 @@ RelatedGuides: [WolframAlgorithms]
 Search the aggregation for an algorithm by name:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 AlgorithmSearch["dijkstra", MaxItems -> 3]
 ```
 

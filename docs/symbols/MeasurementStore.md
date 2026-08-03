@@ -34,7 +34,6 @@ RelatedGuides: [WolframAlgorithms]
 Append a measurement record and get its content-derived id:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 id = MeasurementStore[<|"Status" -> "OK", "Note" -> "manual"|>]
 ```
 

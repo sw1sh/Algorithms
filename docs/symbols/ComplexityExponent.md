@@ -29,7 +29,6 @@ RelatedGuides: [WolframAlgorithms]
 The growth exponent of a cubic bound:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 ComplexityExponent[ComplexityBound[\[FormalN]^3]]
 ```
 

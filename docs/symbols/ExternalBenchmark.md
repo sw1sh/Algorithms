@@ -34,7 +34,6 @@ RelatedGuides: [WolframAlgorithms]
 Benchmark sorting a reversed list in Python, with all timing done inside the Python process:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 record = ExternalBenchmark["Python",
   "data = list(range(1000, 0, -1))", "sorted(data)", "Repetitions" -> 5]
 ```

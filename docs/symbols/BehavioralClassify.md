@@ -29,7 +29,6 @@ RelatedGuides: [WolframAlgorithms]
 To keep this page fast, the examples shrink the package-scoped battery `$sortingBattery` to two sizes and two seeds; every class, exponent and hash below refers to this shrunk battery, not the full versioned one:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 $sortingBattery = Join[$sortingBattery, <|"Sizes" -> {64, 256}, "Seeds" -> {0, 1}|>];
 ```
 

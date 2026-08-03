@@ -25,7 +25,6 @@ RelatedGuides: [WolframAlgorithms]
 The comparison-count bound of merge sort:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 ComplexityBound[\[FormalN] Log[\[FormalN]]]
 ```
 

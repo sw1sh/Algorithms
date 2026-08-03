@@ -38,7 +38,6 @@ RelatedGuides: [WolframAlgorithms]
 The volatile state of the current machine; the values are machine- and session-dependent:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 MachineState[]
 ```
 

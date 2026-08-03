@@ -28,7 +28,6 @@ RelatedGuides: [WolframAlgorithms]
 The content-derived identifier of a comparison-sorting implementation taking a list and a comparator:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 ImplementationHash[HoldComplete[Sort[#1, #2] &]]
 ```
 

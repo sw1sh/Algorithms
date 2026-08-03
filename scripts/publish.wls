@@ -27,38 +27,42 @@ If[ ! FileExistsQ[defNb],
     Exit[1]
 ]
 
-(* Stage a copy of the paclet and rewrite paclet: documentation links to
-   absolute deployed URLs. The cloud notebook viewer resolves paclet: ButtonData
-   through its generic documentation router
-   (reference.wolframcloud.com/cloudplatform/...), which does not know
-   deployed-resource docs, so every in-body SeeAlso/inline chip 404s there.
-   The repo notebooks keep pristine paclet: URIs; only the published bundle
-   carries web links. *)
+(* Stage a copy of the paclet and run DocumentationBuild over its
+   documentation. The repository keeps AUTHORING notebooks (they survive
+   PacletBuild); the DEPLOYED bundle must carry BUILT pages — the raw
+   authoring form renders wrong on the cloud (unresolved PackageLink chips
+   routed to documentation search, visible ExamplesInitialization, doubled
+   section rules). This is the standard pipeline: the official Paclet
+   Repository runs the same build server-side on submission. *)
 
 stagedRoot = CreateDirectory[]
 stagedPaclet = FileNameJoin[{stagedRoot, "Algorithms"}]
 CopyDirectory[FileNameJoin[{repoRoot, "Algorithms"}], stagedPaclet]
 
-$docBase = First @ CloudObject["DeployedResources/Paclet/Wolfram/Algorithms"] <> "/Documentation/"
-
-rewriteCount = 0
-Scan[
-    Function[nb, Module[{text = Import[nb, "Text"], rewritten},
-        rewritten = StringReplace[text,
-            "paclet:Wolfram/Algorithms/" ~~ kind : ("ref" | "guide" | "tutorial") ~~ "/" ~~
-                name : (WordCharacter | "$") .. :>
-                $docBase <> kind <> "/" <> name <> ".html"
-        ];
-        If[rewritten =!= text, rewriteCount++; Export[nb, rewritten, "Text"]]
-    ]],
-    FileNames["*.nb", FileNameJoin[{stagedPaclet, "Documentation"}], Infinity]
-]
-Print["publish: rewrote paclet links to web URLs in ", rewriteCount, " documentation notebooks"]
-
-(* Register the STAGED paclet so the scrape resolves it and bundles the
-   rewritten documentation; scrape from the staged definition notebook, which
-   sits beside the staged paclet exactly as the original does. *)
+(* the paclet must be loadable while its pages build, for symbol resolution *)
 PacletDirectoryLoad[stagedPaclet]
+
+Needs["DocumentationBuild`"]
+(* DocumentationBuild's hyperlink transform StringTakes a possibly empty
+   segment; the message is noise and the output is correct. *)
+Off[StringTake::take]
+
+stagedDocs = FileNameJoin[{stagedPaclet, "Documentation"}]
+builtDocs = FileNameJoin[{stagedRoot, "BuiltDocumentation"}]
+
+UsingFrontEnd @ DocumentationBuild`DocumentationBuildNotebooks[
+    stagedDocs, builtDocs, "LinkBase" -> "Wolfram/Algorithms"
+]
+
+builtCount = Length @ FileNames["*.nb", builtDocs, Infinity]
+If[ builtCount === 0,
+    Print["publish: DocumentationBuild produced no pages."];
+    Exit[1]
+]
+DeleteDirectory[stagedDocs, DeleteContents -> True]
+CopyDirectory[builtDocs, stagedDocs]
+Print["publish: DocumentationBuild built ", builtCount, " documentation notebooks"]
+
 defNb = FileNameJoin[{stagedPaclet, "ResourceDefinition.nb"}]
 
 If[ ! $CloudConnected,

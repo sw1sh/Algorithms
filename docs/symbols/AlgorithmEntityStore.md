@@ -5,7 +5,7 @@ Context: Wolfram`Algorithms`
 Paclet: Wolfram/Algorithms
 URI: Wolfram/Algorithms/ref/AlgorithmEntityStore
 Keywords: [prior art, entity store, algorithm databases, provenance, harvest]
-SeeAlso: [AlgorithmData, AlgorithmProblem, AlgorithmSearch, ImplementationHash]
+SeeAlso: [AlgorithmData, AlgorithmSearch, ImplementationHash]
 RelatedGuides: [WolframAlgorithms]
 ---
 
@@ -32,7 +32,6 @@ RelatedGuides: [WolframAlgorithms]
 Register and get the prior-art entity store:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 AlgorithmEntityStore[]
 ```
 

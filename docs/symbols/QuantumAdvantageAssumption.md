@@ -13,6 +13,8 @@ RelatedGuides: [WolframAlgorithms]
 
 <code>[QuantumAdvantageAssumption]()[*fields*]</code> registers a hardness assumption as a versioned record and returns the stored record with its store ID.
 
+<code>[QuantumAdvantageAssumption]()[*field* -> *value*, …]</code> accepts the fields as a plain option sequence or a list of rules; the available fields are listed by <code>Options[QuantumAdvantageAssumption]</code>.
+
 ## Details & Options
 
 - An assumption is a first-class object with its own status: when it weakens or breaks, every claim referencing it re-derives against the new state rather than standing on a silently invalidated premise.
@@ -37,7 +39,6 @@ RelatedGuides: [WolframAlgorithms]
 Register a standard cryptographic hardness assumption:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 QuantumAdvantageAssumption[<|
   "Name" -> "LWE hardness",
   "Kind" -> "B2",

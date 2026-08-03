@@ -33,7 +33,6 @@ RelatedGuides: [WolframAlgorithms]
 All entry identifiers in the registry:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 AlgorithmData[]
 ```
 

@@ -61,7 +61,6 @@ RelatedGuides: [WolframAlgorithms]
 Measure summing one hundred machine reals and get the status of the measurement:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 record = AlgorithmBenchmark[Total, RandomReal[1, 100], MaxIterations -> 5];
 record["Status"]
 ```

@@ -44,7 +44,6 @@ Submit a small circuit to IBM Quantum hardware (requires an IBM Quantum account)
 
 ```wl
 #| eval: false
-Needs["Wolfram`Algorithms`"]
 Needs["Wolfram`QuantumFramework`"]
 ServiceConnect["IBMQuantumPlatform"];
 job = IBMJobSubmit[QuantumCircuitOperator[{"H" -> 1, "CNOT" -> {1, 2}}], "Shots" -> 1024]

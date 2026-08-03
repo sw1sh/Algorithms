@@ -26,7 +26,6 @@ RelatedGuides: [WolframAlgorithms]
 The local data directory of the paclet:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 $AlgorithmsDataDirectory
 ```
 

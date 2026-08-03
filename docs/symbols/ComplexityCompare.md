@@ -27,7 +27,6 @@ RelatedGuides: [WolframAlgorithms]
 The bound of merge sort grows more slowly than a quadratic bound:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 ComplexityCompare[ComplexityBound[\[FormalN] Log[\[FormalN]]], ComplexityBound[\[FormalN]^2]]
 ```
 

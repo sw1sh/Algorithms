@@ -46,7 +46,6 @@ RelatedGuides: [WolframAlgorithms]
 The ceilings record of the current machine, read from the per-machine store; it is measured first if no record exists yet:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 Keys[MachineCeilings[]]
 ```
 

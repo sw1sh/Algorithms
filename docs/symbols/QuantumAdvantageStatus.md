@@ -41,7 +41,6 @@ RelatedGuides: [WolframAlgorithms]
 Register a claim with deposited artifacts and query its derived status:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 claim = QuantumAdvantageClaim[<|
   "Task" -> "GaussianBosonSampling[216]",
   "Claimant" -> "Photon Works",

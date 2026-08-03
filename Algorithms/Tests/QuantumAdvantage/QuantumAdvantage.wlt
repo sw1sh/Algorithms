@@ -98,4 +98,33 @@ VerificationTest[
 	TestID -> "Attestation-Reaches-AuditGrade"
 ]
 
+(* constructors accept plain option sequences and rule-list suboptions,
+   not only associations *)
+VerificationTest[
+	QuantumAdvantageClaim[
+		"Task" -> "t3", "Claimant" -> "c", "Date" -> DateObject[{2026, 2, 1}],
+		"ClaimedTerminology" -> "advantage",
+		"VerificationSense" -> "ClassicallyCheckableWitness",
+		"CostBasis" -> {"Quantum" -> "Measured", "Classical" -> "Extrapolated"}
+	]["AdmissionTier"],
+	"Registered",
+	TestID -> "Claim-Accepts-Options-And-Rule-List-Suboptions"
+]
+
+VerificationTest[
+	StringStartsQ[
+		QuantumAdvantageAssumption["Name" -> "OptLWE", "Kind" -> "B2", "Status" -> "Standing"]["ID"],
+		"WAR-QX-"
+	],
+	True,
+	TestID -> "Assumption-Accepts-Options-Form"
+]
+
+VerificationTest[
+	VectorQ[Keys[Options[QuantumAdvantageClaim]], StringQ] &&
+	SubsetQ[Keys[Options[QuantumAdvantageClaim]], {"Task", "CostBasis", "CoverageAxes", "Edge"}],
+	True,
+	TestID -> "Claim-Options-Populated"
+]
+
 EndTestSection[]

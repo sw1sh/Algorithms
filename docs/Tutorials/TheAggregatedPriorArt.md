@@ -21,7 +21,6 @@ The store is a read-only presentation layer whose property values are plain data
 Load the paclet and register the aggregated store, which presents the four entity types under one roof:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 AlgorithmEntityStore[]
 ```
 

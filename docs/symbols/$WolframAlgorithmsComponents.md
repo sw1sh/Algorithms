@@ -24,7 +24,6 @@ RelatedGuides: [WolframAlgorithms]
 The component areas of the paclet:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 $WolframAlgorithmsComponents
 ```
 

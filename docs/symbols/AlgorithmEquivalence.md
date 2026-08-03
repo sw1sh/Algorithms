@@ -27,7 +27,6 @@ RelatedGuides: [WolframAlgorithms]
 A lookup-table cheat that returns `Range` without comparing is refuted extensionally, with a witnessed `False`:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 AlgorithmEquivalence["WAR-I-merge", "WAR-I-lookupcheat", "Extensional"]["Result"]
 ```
 

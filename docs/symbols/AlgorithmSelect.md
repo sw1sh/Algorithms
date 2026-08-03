@@ -48,7 +48,6 @@ RelatedGuides: [WolframAlgorithms]
 Race the applicable linear-solve methods on a small tridiagonal positive-definite system:
 
 ```wl
-Needs["Wolfram`Algorithms`"]
 matrix = SparseArray[{Band[{1, 1}] -> 2., Band[{2, 1}] -> -1., Band[{1, 2}] -> -1.}, {400, 400}];
 verdict = AlgorithmSelect["WAR-P-000002", {matrix, ConstantArray[1., 400]}]
 ```
