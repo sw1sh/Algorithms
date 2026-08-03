@@ -23,7 +23,7 @@ Needs["Wolfram`Algorithms`"]
 | Machines | `MachineProfile`, `MachineState`, `MachineCeilings` |
 | Measurements | `AlgorithmBenchmark`, `AlgorithmCalibrate`, `MeasurementStore` |
 | Fingerprints | `BehavioralFingerprint`, `BehavioralClassify` |
-| Registry | `AlgorithmData`, `AlgorithmProblem`, `AlgorithmSearch`, `AlgorithmEquivalence`, `ImplementationHash` |
+| Registry | `AlgorithmData`, `AlgorithmSearch`, `AlgorithmEntityStore`, `AlgorithmEquivalence`, `ImplementationHash` |
 | Selection | `AlgorithmSelect` |
 | Remote | `AlgorithmBenchmarkRemote`, `ExternalBenchmark` |
 | Quantum Advantage | `QuantumAdvantageClaim`, `QuantumAdvantageStatus`, `QuantumAdvantageAssumption`, `QuantumCircuitProfile`, `QuantumJobMeasurement` |

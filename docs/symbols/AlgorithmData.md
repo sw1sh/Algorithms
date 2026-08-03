@@ -5,7 +5,7 @@ Context: Wolfram`Algorithms`
 Paclet: Wolfram/Algorithms
 URI: Wolfram/Algorithms/ref/AlgorithmData
 Keywords: [algorithm registry, problem record, implementation record, registry lookup]
-SeeAlso: [AlgorithmProblem, AlgorithmSearch, AlgorithmEquivalence, ImplementationHash]
+SeeAlso: [AlgorithmSearch, AlgorithmEquivalence, ImplementationHash]
 RelatedGuides: [WolframAlgorithms]
 ---
 

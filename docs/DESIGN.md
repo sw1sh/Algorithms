@@ -242,7 +242,7 @@ ComplexityConsistency["WAR-I-abc123"]
 
 ```wl
 (* ---- discovery ---------------------------------------------------- *)
-AlgorithmProblem["shortest path"]
+AlgorithmSearch["shortest path", "Type" -> "Problem"]
 AlgorithmSearch[<|"Taxonomy" -> "Graph", "MaxComplexity" -> ComplexityBound[\[FormalN]^2]|>]
 
 (* ---- the OEIS move: search by behavior, not by name ---------------- *)

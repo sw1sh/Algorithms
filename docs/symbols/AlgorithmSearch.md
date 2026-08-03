@@ -4,81 +4,100 @@ Name: AlgorithmSearch
 Context: Wolfram`Algorithms`
 Paclet: Wolfram/Algorithms
 URI: Wolfram/Algorithms/ref/AlgorithmSearch
-Keywords: [algorithm registry, registry query, search criteria, pattern matching]
-SeeAlso: [AlgorithmData, AlgorithmProblem, AlgorithmEquivalence, ImplementationHash]
+Keywords: [search, query, registry, entity store, algorithms, problems, implementations]
+SeeAlso: [AlgorithmEntityStore, AlgorithmData, AlgorithmEquivalence, ImplementationHash]
 RelatedGuides: [WolframAlgorithms]
 ---
 
 ## Usage
 
-<code>[AlgorithmSearch]()[*criteria*]</code> gives the registry records matching the association of criteria *criteria*.
+<code>[AlgorithmSearch]()[*query*]</code> searches the aggregated entity store and the curated registry by label, canonical name and taxonomy, giving a <code>Dataset</code> of matches.
+
+<code>[AlgorithmSearch]()[*criteria*]</code> gives the entries whose properties match an association of patterns, such as <code><|"Language" -> "Rust"|></code>.
+
+<code>[AlgorithmSearch]()[*query*, *criteria*]</code> applies the text query and the property criteria together.
 
 ## Details & Options
 
-- The result is an association of registry identifiers to their records, as given by <code>[AlgorithmData]()</code>.
-- Each criterion is a rule from a field name to a value or pattern; a record matches when the value of every named field matches the corresponding pattern.
-- Patterns such as `_Missing` or `_String` match against the field value, so criteria can select on the shape of a field, not only on explicit values.
-- A field absent from a record has a `Missing` value, which fails to match unless the pattern allows it.
-- Criteria matching no record give the empty association.
-- An argument that is not an association is returned unevaluated.
+- <code>[AlgorithmSearch]()</code> searches the entities of <code>[AlgorithmEntityStore]()</code> together with the curated registry records, in one result.
+- Each result row carries the entry's label, its type, its canonical id, its curation tier and the corresponding <code>Entity</code>; registry records that have no store entity carry <code>Missing["RegistryOnly"]</code> in the entity column.
+- Matches are ranked: exact label matches come first, then label prefixes, label substrings, canonical-name substrings, and finally taxonomy matches; curated entries precede harvested entries at equal rank.
+- Criteria patterns are matched against entity property values with <code>MatchQ</code>, so patterns such as <code>_?(# < 1960 &)</code> apply to numeric properties.
+
+| Option | Default | Description |
+|---|---|---|
+| <code>"Type"</code> | <code>All</code> | restrict to <code>"Problem"</code>, <code>"Algorithm"</code>, <code>"Implementation"</code> or <code>"Source"</code> entries |
+| <code>"Curation"</code> | <code>All</code> | restrict to <code>"Curated"</code> or <code>"Harvested"</code> entries |
+| <code>MaxItems</code> | <code>50</code> | the maximum number of result rows, or <code>All</code> |
+| <code>IgnoreCase</code> | <code>True</code> | whether text matching ignores case |
 
 ## Basic Examples
 
-Find the registered implementations of the merge sort algorithm:
+Search the aggregation for an algorithm by name:
 
 ```wl
 Needs["Wolfram`Algorithms`"]
-AlgorithmSearch[<|"Type" -> "Implementation", "Algorithm" -> "WAR-A-000002"|>]
+AlgorithmSearch["dijkstra", MaxItems -> 3]
 ```
 
-<!-- => <|"WAR-I-merge" -> <|"Type" -> "Implementation", "Algorithm" -> "WAR-A-000002", "Problem" -> "WAR-P-000001", "Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1", "Provenance" -> "HandWritten"|>|> -->
+<!-- => Dataset with 3 rows; the top row has Label "Dijkstra", Type "Algorithm", Curation "Harvested" -->
 
 ---
 
-The algorithms registered for the comparison-sorting problem:
+Restrict a search to problems:
 
 ```wl
-Keys[AlgorithmSearch[<|"Type" -> "Algorithm", "Problem" -> "WAR-P-000001"|>]]
+AlgorithmSearch["shortest path", "Type" -> "Problem", MaxItems -> 5]
 ```
 
-<!-- => {"WAR-A-000001", "WAR-A-000002", "WAR-A-000003"} -->
+<!-- => Dataset of problem entries whose labels or taxonomies mention shortest path -->
 
 ## Scope
 
-A single criterion lists all entries of one type:
+Search by property criteria alone:
 
 ```wl
-Keys[AlgorithmSearch[<|"Type" -> "Problem"|>]]
+AlgorithmSearch[<|"Language" -> "Rust"|>, "Type" -> "Implementation", MaxItems -> 3]
 ```
 
-<!-- => {"WAR-P-000001", "WAR-P-000002"} -->
+<!-- => Dataset of 3 Rust implementation entries: "Abs (Rust)", "Adam (Rust)", "Aes (Rust)" -->
 
 ---
 
-A pattern criterion selects on the shape of a field, here the implementations not attributed to any registered algorithm:
+Combine a text query with property criteria:
 
 ```wl
-Keys[AlgorithmSearch[<|"Type" -> "Implementation", "Algorithm" -> _Missing|>]]
+AlgorithmSearch["sort", <|"Problem" -> "comparison-sorting"|>, "Type" -> "Algorithm"]
 ```
 
-<!-- => {"WAR-I-builtin", "WAR-I-lookupcheat"} -->
+<!-- => Dataset of sorting algorithms attached to the comparison-sorting problem, including quicksort -->
+
+---
+
+The entity in each row supports the full <code>EntityValue</code> property surface:
+
+```wl
+First[Normal[AlgorithmSearch["quicksort", "Type" -> "Algorithm", MaxItems -> 1][All, "Entity"]]]["Sources"]
+```
+
+<!-- => the quicksort entity's source association, spanning several harvested databases -->
 
 ## Possible Issues
 
-Criteria matching no record give the empty association:
+An unrecognized <code>"Type"</code> gives a <code>Failure</code> after a message:
 
 ```wl
-AlgorithmSearch[<|"Type" -> "Algorithm", "Problem" -> "WAR-P-000002"|>]
+AlgorithmSearch["x", "Type" -> "Nonsense"]
 ```
 
-<!-- => <||> -->
+<!-- => Failure["InvalidType", ...], after the message AlgorithmSearch::type -->
 
 ---
 
-An argument that is not an association is returned unevaluated:
+Out-of-scope input is returned unevaluated:
 
 ```wl
-AlgorithmSearch[{"Type" -> "Problem"}]
+AlgorithmSearch[42]
 ```
 
-<!-- => AlgorithmSearch[{"Type" -> "Problem"}], unevaluated -->
+<!-- => AlgorithmSearch[42] -->

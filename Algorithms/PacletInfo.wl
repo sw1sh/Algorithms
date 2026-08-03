@@ -33,7 +33,6 @@ PacletObject[<|
                 "Wolfram`Algorithms`BehavioralClassify",
                 "Wolfram`Algorithms`AlgorithmData",
                 "Wolfram`Algorithms`AlgorithmEntityStore",
-                "Wolfram`Algorithms`AlgorithmProblem",
                 "Wolfram`Algorithms`AlgorithmSearch",
                 "Wolfram`Algorithms`AlgorithmSelect",
                 "Wolfram`Algorithms`AlgorithmEquivalence",

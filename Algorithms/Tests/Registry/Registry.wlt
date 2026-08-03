@@ -7,15 +7,46 @@ VerificationTest[
 ]
 
 VerificationTest[
-	Length @ AlgorithmProblem["sort"] >= 1,
-	True,
-	TestID -> "Problem-Search-By-Label"
+	With[{results = AlgorithmSearch["quicksort", "Type" -> "Algorithm"]},
+		{Head[results], Length[Normal[results]] >= 1,
+			MemberQ[Normal[results[All, "ID"]], "quicksort"]}
+	],
+	{Dataset, True, True},
+	TestID -> "Search-By-Query-Finds-Canonical-Entity"
 ]
 
 VerificationTest[
-	Keys @ AlgorithmSearch[<|"Type" -> "Algorithm", "Problem" -> "WAR-P-000001"|>],
-	{"WAR-A-000001", "WAR-A-000002", "WAR-A-000003"},
-	TestID -> "Search-Algorithms-By-Problem"
+	Union @ Normal @ AlgorithmSearch["sort", "Type" -> "Problem", MaxItems -> 10][All, "Type"],
+	{"Problem"},
+	TestID -> "Search-Type-Option-Restricts"
+]
+
+VerificationTest[
+	Length @ Normal @ AlgorithmSearch[<|"Language" -> "Rust"|>, "Type" -> "Implementation", MaxItems -> 3],
+	3,
+	TestID -> "Search-By-Criteria-With-MaxItems"
+]
+
+VerificationTest[
+	MemberQ[
+		Normal @ AlgorithmSearch["sort", <|"Problem" -> "comparison-sorting"|>, "Type" -> "Algorithm"][All, "ID"],
+		"quicksort"
+	],
+	True,
+	TestID -> "Search-Combined-Query-And-Criteria"
+]
+
+VerificationTest[
+	FailureQ @ AlgorithmSearch["x", "Type" -> "Nonsense"],
+	True,
+	{AlgorithmSearch::type},
+	TestID -> "Search-Invalid-Type-Failure"
+]
+
+VerificationTest[
+	MatchQ[AlgorithmSearch[42], _AlgorithmSearch],
+	True,
+	TestID -> "Search-Out-Of-Scope-Unevaluated"
 ]
 
 VerificationTest[

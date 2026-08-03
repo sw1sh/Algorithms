@@ -27,8 +27,39 @@ If[ ! FileExistsQ[defNb],
     Exit[1]
 ]
 
-(* Register the paclet so the scrape can resolve it by name and build its archive. *)
-PacletDirectoryLoad[FileNameJoin[{repoRoot, "Algorithms"}]]
+(* Stage a copy of the paclet and rewrite paclet: documentation links to
+   absolute deployed URLs. The cloud notebook viewer resolves paclet: ButtonData
+   through its generic documentation router
+   (reference.wolframcloud.com/cloudplatform/...), which does not know
+   deployed-resource docs, so every in-body SeeAlso/inline chip 404s there.
+   The repo notebooks keep pristine paclet: URIs; only the published bundle
+   carries web links. *)
+
+stagedRoot = CreateDirectory[]
+stagedPaclet = FileNameJoin[{stagedRoot, "Algorithms"}]
+CopyDirectory[FileNameJoin[{repoRoot, "Algorithms"}], stagedPaclet]
+
+$docBase = First @ CloudObject["DeployedResources/Paclet/Wolfram/Algorithms"] <> "/Documentation/"
+
+rewriteCount = 0
+Scan[
+    Function[nb, Module[{text = Import[nb, "Text"], rewritten},
+        rewritten = StringReplace[text,
+            "paclet:Wolfram/Algorithms/" ~~ kind : ("ref" | "guide" | "tutorial") ~~ "/" ~~
+                name : (WordCharacter | "$") .. :>
+                $docBase <> kind <> "/" <> name <> ".html"
+        ];
+        If[rewritten =!= text, rewriteCount++; Export[nb, rewritten, "Text"]]
+    ]],
+    FileNames["*.nb", FileNameJoin[{stagedPaclet, "Documentation"}], Infinity]
+]
+Print["publish: rewrote paclet links to web URLs in ", rewriteCount, " documentation notebooks"]
+
+(* Register the STAGED paclet so the scrape resolves it and bundles the
+   rewritten documentation; scrape from the staged definition notebook, which
+   sits beside the staged paclet exactly as the original does. *)
+PacletDirectoryLoad[stagedPaclet]
+defNb = FileNameJoin[{stagedPaclet, "ResourceDefinition.nb"}]
 
 If[ ! $CloudConnected,
     With[{user = Environment["WOLFRAM_CLOUD_USER"], pass = Environment["WOLFRAM_CLOUD_PASSWORD"]},

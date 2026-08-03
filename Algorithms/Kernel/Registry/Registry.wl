@@ -6,7 +6,6 @@
 
 
 PackageExported[AlgorithmData]
-PackageExported[AlgorithmProblem]
 PackageExported[AlgorithmSearch]
 PackageExported[AlgorithmEquivalence]
 PackageExported[ImplementationHash]
@@ -25,8 +24,7 @@ PackageScoped[registryImplementation]
 
 
 AlgorithmData::usage = "AlgorithmData[] gives all registry entry ids. AlgorithmData[id] gives the registry record for a problem, algorithm or implementation id. AlgorithmData[id, property] gives one field."
-AlgorithmProblem::usage = "AlgorithmProblem[query] gives the problem records whose label or taxonomy matches the string query."
-AlgorithmSearch::usage = "AlgorithmSearch[criteria] gives the registry records matching an association of criteria, such as <|\"Type\" -> \"Algorithm\", \"Problem\" -> \"WAR-P-000001\"|>."
+AlgorithmSearch::usage = "AlgorithmSearch[query] searches the aggregated entity store and the curated registry by label, name and taxonomy, giving a Dataset of matches. AlgorithmSearch[criteria] matches an association of property patterns, such as <|\"Language\" -> \"Rust\"|>. AlgorithmSearch[query, criteria] applies both. Options restrict the entity type and curation tier and cap the result count."
 AlgorithmEquivalence::usage = "AlgorithmEquivalence[a, b, relation] gives an association with \"Result\" (True, False or Indeterminate) and its evidence, for equivalence relation \"Extensional\", \"Operational\", \"Refinement\" or \"Rewrite\". Extensional False is a witnessed refutation; True is never returned for \"Extensional\" (undecidable); agreement on the battery gives Indeterminate with evidence."
 ImplementationHash::usage = "ImplementationHash[HoldComplete[expr]] gives the content-derived implementation id WAR-I-<hash> over the serialized expression. The canonicalizer (alpha-renaming of locals, context normalization) is versioned in the record."
 
@@ -239,22 +237,135 @@ AlgorithmData[id_String] /; KeyExistsQ[$algorithmsRegistry, id] := $algorithmsRe
 AlgorithmData[id_String, property_String] /; KeyExistsQ[$algorithmsRegistry, id] :=
 	Lookup[$algorithmsRegistry[id], property, Missing["NotAvailable", property]]
 
-(* Lookup with defaults, not named slots: a Function with named slots
-   pre-substitutes every slot before && can short-circuit, so #Taxonomy on a
-   record lacking the key emits Function::slota. *)
-AlgorithmProblem[query_String] := Select[
-	$algorithmsRegistry,
-	Function[record,
-		Lookup[record, "Type"] === "Problem" && (
-			StringContainsQ[Lookup[record, "Label", ""], query, IgnoreCase -> True] ||
-			AnyTrue[Lookup[record, "Taxonomy", {}], StringContainsQ[#, query, IgnoreCase -> True] &]
-		)
+(* ---- consolidated search: one function, query and/or property criteria,
+        spanning the aggregated entity store and the curated registry ---- *)
+
+Options[AlgorithmSearch] = {
+	"Type" -> All,        (* All | "Problem" | "Algorithm" | "Implementation" | "Source" *)
+	"Curation" -> All,    (* All | "Curated" | "Harvested" *)
+	MaxItems -> 50,       (* positive integer or All *)
+	IgnoreCase -> True
+}
+
+AlgorithmSearch::type = "Value of option \"Type\" -> `1` should be All or one of `2`."
+AlgorithmSearch::curation = "Value of option \"Curation\" -> `1` should be All, \"Curated\" or \"Harvested\"."
+
+$searchEntityTypes = <|
+	"Problem" -> "AlgorithmProblem",
+	"Algorithm" -> "NamedAlgorithm",
+	"Implementation" -> "AlgorithmImplementation",
+	"Source" -> "AlgorithmSource"
+|>
+
+(* one batched column pull per entity type, memoized for the session *)
+searchColumns[type_String] := searchColumns[type] = Module[{entities},
+	AlgorithmEntityStore[];
+	entities = EntityList[EntityClass[type, All]];
+	<|
+		"Entities" -> entities,
+		"Names" -> CanonicalName /@ entities,
+		"Labels" -> Replace[EntityValue[entities, "Label"], Except[_String] -> "", 1],
+		"Taxonomies" -> Replace[EntityValue[entities, "Taxonomy"], Except[_List] -> {}, 1],
+		"Curations" -> Replace[EntityValue[entities, "Curation"], Except[_String] -> "Harvested", 1]
+	|>
+]
+
+(* rank: exact label, label prefix, label substring, name substring, taxonomy hit *)
+queryScore[query_String, label_String, name_String, taxonomy_List, ignoreCase_] := Which[
+	StringMatchQ[label, query, IgnoreCase -> ignoreCase], 0,
+	StringStartsQ[label, query, IgnoreCase -> ignoreCase], 1,
+	StringContainsQ[label, query, IgnoreCase -> ignoreCase], 2,
+	StringContainsQ[name, query, IgnoreCase -> ignoreCase], 3,
+	AnyTrue[taxonomy, StringContainsQ[#, query, IgnoreCase -> ignoreCase] &], 4,
+	True, Missing["NoMatch"]
+]
+
+AlgorithmSearch[query_String, opts : OptionsPattern[]] := iAlgorithmSearch[query, <||>, opts]
+
+AlgorithmSearch[criteria_Association, opts : OptionsPattern[]] := iAlgorithmSearch[All, criteria, opts]
+
+AlgorithmSearch[query_String, criteria_Association, opts : OptionsPattern[]] := iAlgorithmSearch[query, criteria, opts]
+
+iAlgorithmSearch[query_, criteria_Association, opts : OptionsPattern[AlgorithmSearch]] := Module[{
+	type = OptionValue[AlgorithmSearch, {opts}, "Type"],
+	curation = OptionValue[AlgorithmSearch, {opts}, "Curation"],
+	maxItems = OptionValue[AlgorithmSearch, {opts}, MaxItems],
+	ignoreCase = TrueQ @ OptionValue[AlgorithmSearch, {opts}, IgnoreCase],
+	shortTypes, rows
+},
+	If[! MatchQ[type, All | Alternatives @@ Keys[$searchEntityTypes]],
+		Message[AlgorithmSearch::type, type, Keys[$searchEntityTypes]];
+		Return @ Failure["InvalidType", <|"Value" -> type|>]
+	];
+	If[! MatchQ[curation, All | "Curated" | "Harvested"],
+		Message[AlgorithmSearch::curation, curation];
+		Return @ Failure["InvalidCuration", <|"Value" -> curation|>]
+	];
+	shortTypes = Replace[type, All -> Keys[$searchEntityTypes], {0}] // Replace[t_String :> {t}];
+	rows = Join @@ Map[searchTypeRows[#, query, criteria, curation, ignoreCase] &, shortTypes];
+	(* registry implementation records live outside the store; include them *)
+	If[MemberQ[shortTypes, "Implementation"],
+		rows = Join[rows, registryImplementationRows[query, criteria, curation, ignoreCase]]
+	];
+	rows = SortBy[rows, {#Score &, Replace[#Curation, {"Curated" -> 0, _ -> 1}] &, #Label &}];
+	rows = Take[rows, UpTo @ Replace[maxItems, All -> Length[rows]]];
+	Dataset @ Map[KeyDrop[#, "Score"] &, rows]
+]
+
+searchTypeRows[shortType_String, query_, criteria_Association, curation_, ignoreCase_] := Module[{
+	columns = searchColumns[$searchEntityTypes[shortType]], scores, keep, criteriaValues
+},
+	scores = If[query === All,
+		ConstantArray[0, Length[columns["Entities"]]],
+		MapThread[
+			queryScore[query, #1, #2, #3, ignoreCase] &,
+			{columns["Labels"], columns["Names"], columns["Taxonomies"]}
+		]
+	];
+	keep = Flatten @ Position[scores, _Integer, {1}, Heads -> False];
+	If[curation =!= All,
+		keep = Select[keep, columns["Curations"][[#]] === curation &]
+	];
+	If[criteria =!= <||>,
+		criteriaValues = Map[
+			Function[key, key -> EntityValue[columns["Entities"], key]],
+			Keys[criteria]
+		] // Association;
+		keep = Select[keep,
+			Function[index, AllTrue[Normal[criteria],
+				MatchQ[criteriaValues[First[#]][[index]], Last[#]] &]]
+		]
+	];
+	Map[
+		<|
+			"Label" -> columns["Labels"][[#]],
+			"Type" -> shortType,
+			"ID" -> columns["Names"][[#]],
+			"Curation" -> columns["Curations"][[#]],
+			"Entity" -> columns["Entities"][[#]],
+			"Score" -> scores[[#]]
+		|> &,
+		keep
 	]
 ]
 
-AlgorithmSearch[criteria_Association] := Select[
-	$algorithmsRegistry,
-	Function[record, AllTrue[Normal[criteria], MatchQ[Lookup[record, First[#]], Last[#]] &]]
+registryImplementationRows[query_, criteria_Association, curation_, ignoreCase_] := Module[{records},
+	If[curation === "Harvested", Return[{}]];
+	records = Select[$algorithmsRegistry, Lookup[#, "Type"] === "Implementation" &];
+	records = Select[records,
+		Function[record, AllTrue[Normal[criteria], MatchQ[Lookup[record, First[#]], Last[#]] &]]
+	];
+	KeyValueMap[
+		Function[{id, record},
+			With[{score = If[query === All, 0, queryScore[query, id, id, {}, ignoreCase]]},
+				If[MissingQ[score], Nothing,
+					<|"Label" -> id, "Type" -> "Implementation", "ID" -> id,
+						"Curation" -> "Curated", "Entity" -> Missing["RegistryOnly"], "Score" -> score|>
+				]
+			]
+		],
+		records
+	]
 ]
 
 (* ---- equivalence: named relations as graded claims, never a total boolean ---- *)

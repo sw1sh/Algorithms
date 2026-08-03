@@ -45,8 +45,7 @@ The Wolfram Algorithm Repository makes algorithms computable objects rather than
 ### Registry
 
 - `AlgorithmData` registry records for problems, algorithms and implementations
-- `AlgorithmProblem` find problems by label or taxonomy
-- `AlgorithmSearch` query the registry by criteria
+- `AlgorithmSearch` search the aggregated store and registry by query or property criteria
 - `AlgorithmEquivalence` named equivalence relations with typed evidence
 - `ImplementationHash` content-derived implementation identity
 - `AlgorithmEntityStore` the prior-art entity store aggregated from the harvested algorithm databases
