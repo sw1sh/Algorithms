@@ -1,0 +1,989 @@
+{
+ "meta": {
+  "source": "stonybrook",
+  "sourceLabel": "Stony Brook Algorithm Repository (Skiena)",
+  "url": "https://www.algorist.com/algorist.html",
+  "license": "Proprietary (all rights reserved; site companion to Skiena, The Algorithm Design Manual, Springer)",
+  "licenseNote": "Only problem titles, category taxonomy facts, and URLs are recorded; all prose descriptions omitted because the site is copyrighted and its hosted codes carry research/educational-use terms with commercial use requiring licensing from authors.",
+  "retrieved": "2026-08-03",
+  "count": 75,
+  "method": "Fetched https://www.algorist.com/algorist.html and parsed the 'By Problems' index (section headings and per-problem links) with a Python HTML scrape."
+ },
+ "records": [
+  {
+   "slug": "dictionaries",
+   "label": "Dictionaries",
+   "kind": "Problem",
+   "taxonomy": [
+    "Data Structures"
+   ],
+   "url": "https://www.algorist.com/problems/Dictionaries.html",
+   "extra": {
+    "section": "Data Structures",
+    "sectionUrl": "https://www.algorist.com/sections/Data_Structures.html"
+   }
+  },
+  {
+   "slug": "priority-queues",
+   "label": "Priority Queues",
+   "kind": "Problem",
+   "taxonomy": [
+    "Data Structures"
+   ],
+   "url": "https://www.algorist.com/problems/Priority_Queues.html",
+   "extra": {
+    "section": "Data Structures",
+    "sectionUrl": "https://www.algorist.com/sections/Data_Structures.html"
+   }
+  },
+  {
+   "slug": "suffix-trees-and-arrays",
+   "label": "Suffix Trees and Arrays",
+   "kind": "Problem",
+   "taxonomy": [
+    "Data Structures"
+   ],
+   "url": "https://www.algorist.com/problems/Suffix_Trees_and_Arrays.html",
+   "extra": {
+    "section": "Data Structures",
+    "sectionUrl": "https://www.algorist.com/sections/Data_Structures.html"
+   }
+  },
+  {
+   "slug": "graph-data-structures",
+   "label": "Graph Data Structures",
+   "kind": "Problem",
+   "taxonomy": [
+    "Data Structures"
+   ],
+   "url": "https://www.algorist.com/problems/Graph_Data_Structures.html",
+   "extra": {
+    "section": "Data Structures",
+    "sectionUrl": "https://www.algorist.com/sections/Data_Structures.html"
+   }
+  },
+  {
+   "slug": "set-data-structures",
+   "label": "Set Data Structures",
+   "kind": "Problem",
+   "taxonomy": [
+    "Data Structures"
+   ],
+   "url": "https://www.algorist.com/problems/Set_Data_Structures.html",
+   "extra": {
+    "section": "Data Structures",
+    "sectionUrl": "https://www.algorist.com/sections/Data_Structures.html"
+   }
+  },
+  {
+   "slug": "kd-trees",
+   "label": "Kd-Trees",
+   "kind": "Problem",
+   "taxonomy": [
+    "Data Structures"
+   ],
+   "url": "https://www.algorist.com/problems/Kd-Trees.html",
+   "extra": {
+    "section": "Data Structures",
+    "sectionUrl": "https://www.algorist.com/sections/Data_Structures.html"
+   }
+  },
+  {
+   "slug": "solving-linear-equations",
+   "label": "Solving Linear Equations",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Solving_Linear_Equations.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "bandwidth-reduction",
+   "label": "Bandwidth Reduction",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Bandwidth_Reduction.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "matrix-multiplication",
+   "label": "Matrix Multiplication",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Matrix_Multiplication.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "determinants-and-permanents",
+   "label": "Determinants and Permanents",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Determinants_and_Permanents.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "constrained-and-unconstrained-optimization",
+   "label": "Constrained and Unconstrained Optimization",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Constrained_and_Unconstrained_Optimization.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "linear-programming",
+   "label": "Linear Programming",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Linear_Programming.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "random-number-generation",
+   "label": "Random Number Generation",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Random_Number_Generation.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "factoring-and-primality-testing",
+   "label": "Factoring and Primality Testing",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Factoring_and_Primality_Testing.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "arbitrary-precision-arithmetic",
+   "label": "Arbitrary-Precision Arithmetic",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Arbitrary-Precision_Arithmetic.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "knapsack-problem",
+   "label": "Knapsack Problem",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Knapsack_Problem.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "discrete-fourier-transform",
+   "label": "Discrete Fourier Transform",
+   "kind": "Problem",
+   "taxonomy": [
+    "Numerical Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Discrete_Fourier_Transform.html",
+   "extra": {
+    "section": "Numerical Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Numerical_Problems.html"
+   }
+  },
+  {
+   "slug": "sorting",
+   "label": "Sorting",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Sorting.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "searching",
+   "label": "Searching",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Searching.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "median-and-selection",
+   "label": "Median and Selection",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Median_and_Selection.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "generating-permutations",
+   "label": "Generating Permutations",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Generating_Permutations.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "generating-subsets",
+   "label": "Generating Subsets",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Generating_Subsets.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "generating-partitions",
+   "label": "Generating Partitions",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Generating_Partitions.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "generating-graphs",
+   "label": "Generating Graphs",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Generating_Graphs.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "calendrical-calculations",
+   "label": "Calendrical Calculations",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Calendrical_Calculations.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "job-scheduling",
+   "label": "Job Scheduling",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Job_Scheduling.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "satisfiability",
+   "label": "Satisfiability",
+   "kind": "Problem",
+   "taxonomy": [
+    "Combinatorial Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Satisfiability.html",
+   "extra": {
+    "section": "Combinatorial Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Combinatorial_Problems.html"
+   }
+  },
+  {
+   "slug": "connected-components",
+   "label": "Connected Components",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Connected_Components.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "topological-sorting",
+   "label": "Topological Sorting",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Topological_Sorting.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "minimum-spanning-tree",
+   "label": "Minimum Spanning Tree",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Minimum_Spanning_Tree.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "shortest-path",
+   "label": "Shortest Path",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Shortest_Path.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "transitive-closure-and-reduction",
+   "label": "Transitive Closure and Reduction",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Transitive_Closure_and_Reduction.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "matching",
+   "label": "Matching",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Matching.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "eulerian-cycle-chinese-postman",
+   "label": "Eulerian Cycle/Chinese Postman",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Eulerian_Cycle_Chinese_Postman.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "edge-and-vertex-connectivity",
+   "label": "Edge and Vertex Connectivity",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Edge_and_Vertex_Connectivity.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "network-flow",
+   "label": "Network Flow",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Network_Flow.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "drawing-graphs-nicely",
+   "label": "Drawing Graphs Nicely",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Drawing_Graphs_Nicely.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "drawing-trees",
+   "label": "Drawing Trees",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Drawing_Trees.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "planarity-detection-and-embedding",
+   "label": "Planarity Detection and Embedding",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Polynomial-time Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Planarity_Detection_and_Embedding.html",
+   "extra": {
+    "section": "Graph: Polynomial-time Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Polynomial.html"
+   }
+  },
+  {
+   "slug": "clique",
+   "label": "Clique",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Clique.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "independent-set",
+   "label": "Independent Set",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Independent_Set.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "vertex-cover",
+   "label": "Vertex Cover",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Vertex_Cover.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "traveling-salesman-problem",
+   "label": "Traveling Salesman Problem",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Traveling_Salesman_Problem.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "hamiltonian-cycle",
+   "label": "Hamiltonian Cycle",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Hamiltonian_Cycle.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "graph-partition",
+   "label": "Graph Partition",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Graph_Partition.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "vertex-coloring",
+   "label": "Vertex Coloring",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Vertex_Coloring.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "edge-coloring",
+   "label": "Edge Coloring",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Edge_Coloring.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "graph-isomorphism",
+   "label": "Graph Isomorphism",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Graph_Isomorphism.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "steiner-tree",
+   "label": "Steiner Tree",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Steiner_Tree.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "feedback-edge-vertex-set",
+   "label": "Feedback Edge/Vertex Set",
+   "kind": "Problem",
+   "taxonomy": [
+    "Graph: Hard Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Feedback_Edge_Vertex_Set.html",
+   "extra": {
+    "section": "Graph: Hard Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Graph_Problems_Hard.html"
+   }
+  },
+  {
+   "slug": "robust-geometric-primitives",
+   "label": "Robust Geometric Primitives",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Robust_Geometric_Primitives.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "convex-hull",
+   "label": "Convex Hull",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Convex_Hull.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "triangulation",
+   "label": "Triangulation",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Triangulation.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "voronoi-diagrams",
+   "label": "Voronoi Diagrams",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Voronoi_Diagrams.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "nearest-neighbor-search",
+   "label": "Nearest Neighbor Search",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Nearest_Neighbor_Search.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "range-search",
+   "label": "Range Search",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Range_Search.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "point-location",
+   "label": "Point Location",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Point_Location.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "intersection-detection",
+   "label": "Intersection Detection",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Intersection_Detection.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "bin-packing",
+   "label": "Bin Packing",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Bin_Packing.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "medial-axis-transform",
+   "label": "Medial-Axis Transform",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Medial-Axis_Transform.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "polygon-partitioning",
+   "label": "Polygon Partitioning",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Polygon_Partitioning.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "simplifying-polygons",
+   "label": "Simplifying Polygons",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Simplifying_Polygons.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "shape-similarity",
+   "label": "Shape Similarity",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Shape_Similarity.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "motion-planning",
+   "label": "Motion Planning",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Motion_Planning.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "maintaining-line-arrangements",
+   "label": "Maintaining Line Arrangements",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Maintaining_Line_Arrangements.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "minkowski-sum",
+   "label": "Minkowski Sum",
+   "kind": "Problem",
+   "taxonomy": [
+    "Computational Geometry"
+   ],
+   "url": "https://www.algorist.com/problems/Minkowski_Sum.html",
+   "extra": {
+    "section": "Computational Geometry",
+    "sectionUrl": "https://www.algorist.com/sections/Computational_Geometry.html"
+   }
+  },
+  {
+   "slug": "set-cover",
+   "label": "Set Cover",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Set_Cover.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  },
+  {
+   "slug": "set-packing",
+   "label": "Set Packing",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Set_Packing.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  },
+  {
+   "slug": "string-matching",
+   "label": "String Matching",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/String_Matching.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  },
+  {
+   "slug": "approximate-string-matching",
+   "label": "Approximate String Matching",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Approximate_String_Matching.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  },
+  {
+   "slug": "text-compression",
+   "label": "Text Compression",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Text_Compression.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  },
+  {
+   "slug": "cryptography",
+   "label": "Cryptography",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Cryptography.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  },
+  {
+   "slug": "finite-state-machine-minimization",
+   "label": "Finite State Machine Minimization",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Finite_State_Machine_Minimization.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  },
+  {
+   "slug": "longest-common-substring-subsequence",
+   "label": "Longest Common Substring/Subsequence",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Longest_Common_Substring.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  },
+  {
+   "slug": "shortest-common-superstring",
+   "label": "Shortest Common Superstring",
+   "kind": "Problem",
+   "taxonomy": [
+    "Set and String Problems"
+   ],
+   "url": "https://www.algorist.com/problems/Shortest_Common_Superstring.html",
+   "extra": {
+    "section": "Set and String Problems",
+    "sectionUrl": "https://www.algorist.com/sections/Set_and_String_Problems.html"
+   }
+  }
+ ]
+}

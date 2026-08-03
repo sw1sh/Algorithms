@@ -1,0 +1,5669 @@
+{
+ "meta": {
+  "source": "crosslinks",
+  "sourceLabel": "Curated cross-linkage seeds",
+  "url": "https://mathworld.wolfram.com/topics/Algorithms.html",
+  "license": "CC0-1.0",
+  "licenseNote": "Curated alias/problem-slug seed data authored for this repository (CC0); MathWorld entry names and URLs are uncopyrightable facts harvested from the topic index -- no MathWorld prose is included.",
+  "retrieved": "2026-08-03",
+  "count": 331,
+  "method": "Hand-curated table of famous algorithms with systematic slug-variant generation (apostrophe, suffix-stripping, dash forms); MathWorld Algorithms topic-index subpages harvested for entry names+URLs and 55 additional MathWorld entry pages confirmed by HEAD probe."
+ },
+ "records": [
+  {
+   "slug": "quicksort",
+   "label": "Quicksort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "hoare-s-quicksort",
+     "hoares-quicksort",
+     "partition-exchange-sort",
+     "quick-sort"
+    ],
+    "canonicalProblem": "comparison-sorting",
+    "mathworldUrl": "https://mathworld.wolfram.com/Quicksort.html"
+   }
+  },
+  {
+   "slug": "merge-sort",
+   "label": "Merge sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "mergesort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "heapsort",
+   "label": "Heapsort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "heap-sort"
+    ],
+    "canonicalProblem": "comparison-sorting",
+    "mathworldUrl": "https://mathworld.wolfram.com/Heapsort.html"
+   }
+  },
+  {
+   "slug": "insertion-sort",
+   "label": "Insertion sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "selection-sort",
+   "label": "Selection sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "bubble-sort",
+   "label": "Bubble sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "exchange-sort",
+     "sinking-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "shellsort",
+   "label": "Shellsort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "diminishing-increment-sort",
+     "shell",
+     "shell-method",
+     "shell-s",
+     "shell-s-method",
+     "shell-sort",
+     "shells",
+     "shells-method"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "counting-sort",
+   "label": "Counting sort",
+   "kind": "Term",
+   "problemSlug": "integer-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "count-sort"
+    ],
+    "canonicalProblem": "integer-sorting"
+   }
+  },
+  {
+   "slug": "radix-sort",
+   "label": "Radix sort",
+   "kind": "Term",
+   "problemSlug": "integer-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "digital-sort"
+    ],
+    "canonicalProblem": "integer-sorting"
+   }
+  },
+  {
+   "slug": "bucket-sort",
+   "label": "Bucket sort",
+   "kind": "Term",
+   "problemSlug": "sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "bin-sort"
+    ],
+    "canonicalProblem": "sorting"
+   }
+  },
+  {
+   "slug": "timsort",
+   "label": "Timsort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "tim-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "introsort",
+   "label": "Introsort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "introspective-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "cocktail-shaker-sort",
+   "label": "Cocktail shaker sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "bidirectional-bubble-sort",
+     "cocktail-sort",
+     "shaker-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "comb-sort",
+   "label": "Comb sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "gnome-sort",
+   "label": "Gnome sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "stupid-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "cycle-sort",
+   "label": "Cycle sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "odd-even-sort",
+   "label": "Odd-even sort",
+   "kind": "Term",
+   "problemSlug": "parallel-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "brick-sort",
+     "odd-even-transposition-sort"
+    ],
+    "canonicalProblem": "parallel-sorting"
+   }
+  },
+  {
+   "slug": "bitonic-sorter",
+   "label": "Bitonic sorter",
+   "kind": "Term",
+   "problemSlug": "sorting-network-construction",
+   "taxonomy": [
+    "Sorting",
+    "Sorting networks"
+   ],
+   "extra": {
+    "aliases": [
+     "bitonic-merge-sort",
+     "bitonic-sort"
+    ],
+    "canonicalProblem": "sorting-network-construction"
+   }
+  },
+  {
+   "slug": "bogosort",
+   "label": "Bogosort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "permutation-sort",
+     "random-sort",
+     "shotgun-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "smoothsort",
+   "label": "Smoothsort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "smooth-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "tournament-sort",
+   "label": "Tournament sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "patience-sorting",
+   "label": "Patience sorting",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "patience-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "pancake-sorting",
+   "label": "Pancake sorting",
+   "kind": "Term",
+   "problemSlug": "pancake-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "pancake-sort"
+    ],
+    "canonicalProblem": "pancake-sorting",
+    "mathworldUrl": "https://mathworld.wolfram.com/PancakeSorting.html"
+   }
+  },
+  {
+   "slug": "external-merge-sort",
+   "label": "External merge sort",
+   "kind": "Term",
+   "problemSlug": "external-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "external-sort"
+    ],
+    "canonicalProblem": "external-sorting"
+   }
+  },
+  {
+   "slug": "pigeonhole-sort",
+   "label": "Pigeonhole sort",
+   "kind": "Term",
+   "problemSlug": "integer-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "integer-sorting"
+   }
+  },
+  {
+   "slug": "tree-sort",
+   "label": "Tree sort",
+   "kind": "Term",
+   "problemSlug": "comparison-sorting",
+   "taxonomy": [
+    "Sorting"
+   ],
+   "extra": {
+    "aliases": [
+     "binary-tree-sort"
+    ],
+    "canonicalProblem": "comparison-sorting"
+   }
+  },
+  {
+   "slug": "binary-search",
+   "label": "Binary search",
+   "kind": "Term",
+   "problemSlug": "sorted-array-search",
+   "taxonomy": [
+    "Searching"
+   ],
+   "extra": {
+    "aliases": [
+     "binary-chop",
+     "bisection-search",
+     "half-interval-search",
+     "logarithmic-search"
+    ],
+    "canonicalProblem": "sorted-array-search"
+   }
+  },
+  {
+   "slug": "linear-search",
+   "label": "Linear search",
+   "kind": "Term",
+   "problemSlug": "unordered-search",
+   "taxonomy": [
+    "Searching"
+   ],
+   "extra": {
+    "aliases": [
+     "sequential-search"
+    ],
+    "canonicalProblem": "unordered-search"
+   }
+  },
+  {
+   "slug": "interpolation-search",
+   "label": "Interpolation search",
+   "kind": "Term",
+   "problemSlug": "sorted-array-search",
+   "taxonomy": [
+    "Searching"
+   ],
+   "extra": {
+    "aliases": [
+     "extrapolation-search"
+    ],
+    "canonicalProblem": "sorted-array-search"
+   }
+  },
+  {
+   "slug": "exponential-search",
+   "label": "Exponential search",
+   "kind": "Term",
+   "problemSlug": "sorted-array-search",
+   "taxonomy": [
+    "Searching"
+   ],
+   "extra": {
+    "aliases": [
+     "doubling-search",
+     "galloping-search",
+     "struzik-search"
+    ],
+    "canonicalProblem": "sorted-array-search"
+   }
+  },
+  {
+   "slug": "ternary-search",
+   "label": "Ternary search",
+   "kind": "Term",
+   "problemSlug": "unimodal-function-search",
+   "taxonomy": [
+    "Searching"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "unimodal-function-search"
+   }
+  },
+  {
+   "slug": "jump-search",
+   "label": "Jump search",
+   "kind": "Term",
+   "problemSlug": "sorted-array-search",
+   "taxonomy": [
+    "Searching"
+   ],
+   "extra": {
+    "aliases": [
+     "block-search"
+    ],
+    "canonicalProblem": "sorted-array-search"
+   }
+  },
+  {
+   "slug": "fibonacci-search",
+   "label": "Fibonacci search",
+   "kind": "Term",
+   "problemSlug": "sorted-array-search",
+   "taxonomy": [
+    "Searching"
+   ],
+   "extra": {
+    "aliases": [
+     "fibonacci-search-technique"
+    ],
+    "canonicalProblem": "sorted-array-search"
+   }
+  },
+  {
+   "slug": "quickselect",
+   "label": "Quickselect",
+   "kind": "Term",
+   "problemSlug": "selection",
+   "taxonomy": [
+    "Searching",
+    "Selection"
+   ],
+   "extra": {
+    "aliases": [
+     "hoare-s-selection",
+     "hoare-s-selection-algorithm",
+     "hoares-selection",
+     "hoares-selection-algorithm",
+     "quick-select"
+    ],
+    "canonicalProblem": "selection"
+   }
+  },
+  {
+   "slug": "median-of-medians",
+   "label": "Median of medians",
+   "kind": "Term",
+   "problemSlug": "selection",
+   "taxonomy": [
+    "Searching",
+    "Selection"
+   ],
+   "extra": {
+    "aliases": [
+     "bfprt",
+     "bfprt-algorithm",
+     "blum-floyd-pratt-rivest-tarjan",
+     "blum-floyd-pratt-rivest-tarjan-algorithm"
+    ],
+    "canonicalProblem": "selection"
+   }
+  },
+  {
+   "slug": "depth-first-search",
+   "label": "Depth-first search",
+   "kind": "Term",
+   "problemSlug": "graph-traversal",
+   "taxonomy": [
+    "Graphs",
+    "Traversal"
+   ],
+   "extra": {
+    "aliases": [
+     "dfs"
+    ],
+    "canonicalProblem": "graph-traversal"
+   }
+  },
+  {
+   "slug": "breadth-first-search",
+   "label": "Breadth-first search",
+   "kind": "Term",
+   "problemSlug": "graph-traversal",
+   "taxonomy": [
+    "Graphs",
+    "Traversal"
+   ],
+   "extra": {
+    "aliases": [
+     "bfs"
+    ],
+    "canonicalProblem": "graph-traversal"
+   }
+  },
+  {
+   "slug": "a-search-algorithm",
+   "label": "A* search algorithm",
+   "kind": "Term",
+   "problemSlug": "single-pair-shortest-path",
+   "taxonomy": [
+    "Graphs",
+    "Shortest paths",
+    "Heuristic search"
+   ],
+   "extra": {
+    "aliases": [
+     "a-search",
+     "a-star",
+     "a-star-algorithm",
+     "a-star-search"
+    ],
+    "canonicalProblem": "single-pair-shortest-path"
+   }
+  },
+  {
+   "slug": "iterative-deepening-depth-first-search",
+   "label": "Iterative deepening depth-first search",
+   "kind": "Term",
+   "problemSlug": "graph-traversal",
+   "taxonomy": [
+    "Graphs",
+    "Traversal"
+   ],
+   "extra": {
+    "aliases": [
+     "iddfs",
+     "iterative-deepening-search"
+    ],
+    "canonicalProblem": "graph-traversal"
+   }
+  },
+  {
+   "slug": "iterative-deepening-a",
+   "label": "Iterative deepening A*",
+   "kind": "Term",
+   "problemSlug": "single-pair-shortest-path",
+   "taxonomy": [
+    "Graphs",
+    "Heuristic search"
+   ],
+   "extra": {
+    "aliases": [
+     "ida",
+     "ida-star"
+    ],
+    "canonicalProblem": "single-pair-shortest-path"
+   }
+  },
+  {
+   "slug": "best-first-search",
+   "label": "Best-first search",
+   "kind": "Term",
+   "problemSlug": "heuristic-graph-search",
+   "taxonomy": [
+    "Graphs",
+    "Heuristic search"
+   ],
+   "extra": {
+    "aliases": [
+     "greedy-best-first-search"
+    ],
+    "canonicalProblem": "heuristic-graph-search"
+   }
+  },
+  {
+   "slug": "beam-search",
+   "label": "Beam search",
+   "kind": "Term",
+   "problemSlug": "heuristic-graph-search",
+   "taxonomy": [
+    "Heuristic search"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "heuristic-graph-search"
+   }
+  },
+  {
+   "slug": "hill-climbing",
+   "label": "Hill climbing",
+   "kind": "Term",
+   "problemSlug": "local-search-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Local search"
+   ],
+   "extra": {
+    "aliases": [
+     "hill-climbing-search"
+    ],
+    "canonicalProblem": "local-search-optimization"
+   }
+  },
+  {
+   "slug": "simulated-annealing",
+   "label": "Simulated annealing",
+   "kind": "Term",
+   "problemSlug": "global-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Metaheuristics"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "global-optimization",
+    "mathworldUrl": "https://mathworld.wolfram.com/SimulatedAnnealing.html"
+   }
+  },
+  {
+   "slug": "tabu-search",
+   "label": "Tabu search",
+   "kind": "Term",
+   "problemSlug": "combinatorial-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Metaheuristics"
+   ],
+   "extra": {
+    "aliases": [
+     "taboo-search"
+    ],
+    "canonicalProblem": "combinatorial-optimization"
+   }
+  },
+  {
+   "slug": "genetic-algorithm",
+   "label": "Genetic algorithm",
+   "kind": "Term",
+   "problemSlug": "global-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Metaheuristics"
+   ],
+   "extra": {
+    "aliases": [
+     "evolutionary",
+     "evolutionary-algorithm",
+     "genetic"
+    ],
+    "canonicalProblem": "global-optimization",
+    "mathworldUrl": "https://mathworld.wolfram.com/GeneticAlgorithm.html"
+   }
+  },
+  {
+   "slug": "particle-swarm-optimization",
+   "label": "Particle swarm optimization",
+   "kind": "Term",
+   "problemSlug": "global-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Metaheuristics"
+   ],
+   "extra": {
+    "aliases": [
+     "pso"
+    ],
+    "canonicalProblem": "global-optimization"
+   }
+  },
+  {
+   "slug": "ant-colony-optimization",
+   "label": "Ant colony optimization",
+   "kind": "Term",
+   "problemSlug": "combinatorial-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Metaheuristics"
+   ],
+   "extra": {
+    "aliases": [
+     "aco",
+     "ant-system"
+    ],
+    "canonicalProblem": "combinatorial-optimization"
+   }
+  },
+  {
+   "slug": "minimax",
+   "label": "Minimax",
+   "kind": "Term",
+   "problemSlug": "game-tree-search",
+   "taxonomy": [
+    "Game playing"
+   ],
+   "extra": {
+    "aliases": [
+     "minimax-algorithm",
+     "minmax",
+     "mm",
+     "mm-algorithm"
+    ],
+    "canonicalProblem": "game-tree-search"
+   }
+  },
+  {
+   "slug": "alpha-beta-pruning",
+   "label": "Alpha-beta pruning",
+   "kind": "Term",
+   "problemSlug": "game-tree-search",
+   "taxonomy": [
+    "Game playing"
+   ],
+   "extra": {
+    "aliases": [
+     "alpha-beta",
+     "alpha-beta-algorithm",
+     "alpha-beta-search"
+    ],
+    "canonicalProblem": "game-tree-search"
+   }
+  },
+  {
+   "slug": "monte-carlo-tree-search",
+   "label": "Monte Carlo tree search",
+   "kind": "Term",
+   "problemSlug": "game-tree-search",
+   "taxonomy": [
+    "Game playing"
+   ],
+   "extra": {
+    "aliases": [
+     "mcts"
+    ],
+    "canonicalProblem": "game-tree-search"
+   }
+  },
+  {
+   "slug": "grover-s-algorithm",
+   "label": "Grover's algorithm",
+   "kind": "Term",
+   "problemSlug": "unstructured-search",
+   "taxonomy": [
+    "Quantum",
+    "Searching"
+   ],
+   "extra": {
+    "aliases": [
+     "grover",
+     "grover-algorithm",
+     "grover-s",
+     "grover-search",
+     "grovers",
+     "grovers-algorithm",
+     "quantum",
+     "quantum-search",
+     "quantum-search-algorithm"
+    ],
+    "canonicalProblem": "unstructured-search"
+   }
+  },
+  {
+   "slug": "dijkstra-s-algorithm",
+   "label": "Dijkstra's algorithm",
+   "kind": "Term",
+   "problemSlug": "single-source-shortest-paths",
+   "taxonomy": [
+    "Graphs",
+    "Shortest paths"
+   ],
+   "extra": {
+    "aliases": [
+     "dijkstra",
+     "dijkstra-algorithm",
+     "dijkstra-s",
+     "dijkstra-shortest-path",
+     "dijkstra-shortest-path-algorithm",
+     "dijkstras",
+     "dijkstras-algorithm"
+    ],
+    "canonicalProblem": "single-source-shortest-paths",
+    "mathworldUrl": "https://mathworld.wolfram.com/DijkstrasAlgorithm.html"
+   }
+  },
+  {
+   "slug": "bellman-ford-algorithm",
+   "label": "Bellman-Ford algorithm",
+   "kind": "Term",
+   "problemSlug": "single-source-shortest-paths",
+   "taxonomy": [
+    "Graphs",
+    "Shortest paths"
+   ],
+   "extra": {
+    "aliases": [
+     "bellman-ford",
+     "bellman-ford-moore",
+     "bellman-ford-moore-algorithm",
+     "shortest-path-faster",
+     "shortest-path-faster-algorithm",
+     "spfa"
+    ],
+    "canonicalProblem": "single-source-shortest-paths"
+   }
+  },
+  {
+   "slug": "floyd-warshall-algorithm",
+   "label": "Floyd-Warshall algorithm",
+   "kind": "Term",
+   "problemSlug": "all-pairs-shortest-paths",
+   "taxonomy": [
+    "Graphs",
+    "Shortest paths"
+   ],
+   "extra": {
+    "aliases": [
+     "floyd-warshall",
+     "roy-floyd",
+     "roy-floyd-algorithm",
+     "roy-warshall",
+     "roy-warshall-algorithm",
+     "wfi",
+     "wfi-algorithm"
+    ],
+    "canonicalProblem": "all-pairs-shortest-paths",
+    "mathworldUrl": "https://mathworld.wolfram.com/Floyd-WarshallAlgorithm.html"
+   }
+  },
+  {
+   "slug": "johnson-s-algorithm",
+   "label": "Johnson's algorithm",
+   "kind": "Term",
+   "problemSlug": "all-pairs-shortest-paths",
+   "taxonomy": [
+    "Graphs",
+    "Shortest paths"
+   ],
+   "extra": {
+    "aliases": [
+     "johnson",
+     "johnson-algorithm",
+     "johnson-s",
+     "johnsons",
+     "johnsons-algorithm"
+    ],
+    "canonicalProblem": "all-pairs-shortest-paths"
+   }
+  },
+  {
+   "slug": "yen-s-algorithm",
+   "label": "Yen's algorithm",
+   "kind": "Term",
+   "problemSlug": "k-shortest-paths",
+   "taxonomy": [
+    "Graphs",
+    "Shortest paths"
+   ],
+   "extra": {
+    "aliases": [
+     "yen",
+     "yen-algorithm",
+     "yen-s",
+     "yens",
+     "yens-algorithm"
+    ],
+    "canonicalProblem": "k-shortest-paths"
+   }
+  },
+  {
+   "slug": "kruskal-s-algorithm",
+   "label": "Kruskal's algorithm",
+   "kind": "Term",
+   "problemSlug": "minimum-spanning-tree",
+   "taxonomy": [
+    "Graphs",
+    "Spanning trees"
+   ],
+   "extra": {
+    "aliases": [
+     "kruskal",
+     "kruskal-algorithm",
+     "kruskal-s",
+     "kruskals",
+     "kruskals-algorithm"
+    ],
+    "canonicalProblem": "minimum-spanning-tree",
+    "mathworldUrl": "https://mathworld.wolfram.com/KruskalsAlgorithm.html"
+   }
+  },
+  {
+   "slug": "prim-s-algorithm",
+   "label": "Prim's algorithm",
+   "kind": "Term",
+   "problemSlug": "minimum-spanning-tree",
+   "taxonomy": [
+    "Graphs",
+    "Spanning trees"
+   ],
+   "extra": {
+    "aliases": [
+     "djp",
+     "djp-algorithm",
+     "jarnik",
+     "jarnik-algorithm",
+     "jarnik-prim",
+     "jarnik-prim-algorithm",
+     "jarnik-s",
+     "jarnik-s-algorithm",
+     "jarniks",
+     "jarniks-algorithm",
+     "prim",
+     "prim-algorithm",
+     "prim-jarnik",
+     "prim-jarnik-algorithm",
+     "prim-s",
+     "prims",
+     "prims-algorithm"
+    ],
+    "canonicalProblem": "minimum-spanning-tree"
+   }
+  },
+  {
+   "slug": "boruvka-s-algorithm",
+   "label": "Boruvka's algorithm",
+   "kind": "Term",
+   "problemSlug": "minimum-spanning-tree",
+   "taxonomy": [
+    "Graphs",
+    "Spanning trees"
+   ],
+   "extra": {
+    "aliases": [
+     "boruvka",
+     "boruvka-algorithm",
+     "boruvka-s",
+     "boruvkas",
+     "boruvkas-algorithm",
+     "sollin",
+     "sollin-algorithm",
+     "sollin-s",
+     "sollin-s-algorithm",
+     "sollins",
+     "sollins-algorithm"
+    ],
+    "canonicalProblem": "minimum-spanning-tree"
+   }
+  },
+  {
+   "slug": "chu-liu-edmonds-algorithm",
+   "label": "Chu-Liu/Edmonds' algorithm",
+   "kind": "Term",
+   "problemSlug": "minimum-spanning-arborescence",
+   "taxonomy": [
+    "Graphs",
+    "Spanning trees"
+   ],
+   "extra": {
+    "aliases": [
+     "chu-liu-edmonds",
+     "edmonds-arborescence",
+     "edmonds-arborescence-algorithm"
+    ],
+    "canonicalProblem": "minimum-spanning-arborescence"
+   }
+  },
+  {
+   "slug": "ford-fulkerson-algorithm",
+   "label": "Ford-Fulkerson algorithm",
+   "kind": "Term",
+   "problemSlug": "maximum-flow",
+   "taxonomy": [
+    "Graphs",
+    "Network flow"
+   ],
+   "extra": {
+    "aliases": [
+     "ford-fulkerson",
+     "ford-fulkerson-method"
+    ],
+    "canonicalProblem": "maximum-flow"
+   }
+  },
+  {
+   "slug": "edmonds-karp-algorithm",
+   "label": "Edmonds-Karp algorithm",
+   "kind": "Term",
+   "problemSlug": "maximum-flow",
+   "taxonomy": [
+    "Graphs",
+    "Network flow"
+   ],
+   "extra": {
+    "aliases": [
+     "edmonds-karp"
+    ],
+    "canonicalProblem": "maximum-flow"
+   }
+  },
+  {
+   "slug": "dinic-s-algorithm",
+   "label": "Dinic's algorithm",
+   "kind": "Term",
+   "problemSlug": "maximum-flow",
+   "taxonomy": [
+    "Graphs",
+    "Network flow"
+   ],
+   "extra": {
+    "aliases": [
+     "dinic",
+     "dinic-algorithm",
+     "dinic-s",
+     "dinics",
+     "dinics-algorithm",
+     "dinitz",
+     "dinitz-algorithm",
+     "dinitz-s",
+     "dinitz-s-algorithm",
+     "dinitzs",
+     "dinitzs-algorithm"
+    ],
+    "canonicalProblem": "maximum-flow"
+   }
+  },
+  {
+   "slug": "push-relabel-algorithm",
+   "label": "Push-relabel algorithm",
+   "kind": "Term",
+   "problemSlug": "maximum-flow",
+   "taxonomy": [
+    "Graphs",
+    "Network flow"
+   ],
+   "extra": {
+    "aliases": [
+     "goldberg-tarjan",
+     "goldberg-tarjan-algorithm",
+     "preflow-push",
+     "preflow-push-algorithm",
+     "push-relabel"
+    ],
+    "canonicalProblem": "maximum-flow"
+   }
+  },
+  {
+   "slug": "hopcroft-karp-algorithm",
+   "label": "Hopcroft-Karp algorithm",
+   "kind": "Term",
+   "problemSlug": "maximum-bipartite-matching",
+   "taxonomy": [
+    "Graphs",
+    "Matching"
+   ],
+   "extra": {
+    "aliases": [
+     "hopcroft-karp",
+     "hopcroft-karp-karzanov",
+     "hopcroft-karp-karzanov-algorithm"
+    ],
+    "canonicalProblem": "maximum-bipartite-matching"
+   }
+  },
+  {
+   "slug": "hungarian-algorithm",
+   "label": "Hungarian algorithm",
+   "kind": "Term",
+   "problemSlug": "assignment-problem",
+   "taxonomy": [
+    "Graphs",
+    "Matching",
+    "Optimization"
+   ],
+   "extra": {
+    "aliases": [
+     "hungarian",
+     "hungarian-maximum-matching-algorithm",
+     "hungarian-method",
+     "kuhn-munkres",
+     "kuhn-munkres-algorithm",
+     "munkres-assignment",
+     "munkres-assignment-algorithm"
+    ],
+    "canonicalProblem": "assignment-problem",
+    "mathworldUrl": "https://mathworld.wolfram.com/HungarianMaximumMatchingAlgorithm.html"
+   }
+  },
+  {
+   "slug": "blossom-algorithm",
+   "label": "Blossom algorithm",
+   "kind": "Term",
+   "problemSlug": "maximum-matching",
+   "taxonomy": [
+    "Graphs",
+    "Matching"
+   ],
+   "extra": {
+    "aliases": [
+     "blossom",
+     "edmonds-blossom",
+     "edmonds-blossom-algorithm",
+     "edmonds-matching",
+     "edmonds-matching-algorithm"
+    ],
+    "canonicalProblem": "maximum-matching",
+    "mathworldUrl": "https://mathworld.wolfram.com/BlossomAlgorithm.html"
+   }
+  },
+  {
+   "slug": "gale-shapley-algorithm",
+   "label": "Gale-Shapley algorithm",
+   "kind": "Term",
+   "problemSlug": "stable-matching",
+   "taxonomy": [
+    "Graphs",
+    "Matching"
+   ],
+   "extra": {
+    "aliases": [
+     "deferred-acceptance",
+     "deferred-acceptance-algorithm",
+     "gale-shapley",
+     "propose-and-reject",
+     "propose-and-reject-algorithm",
+     "stable-marriage",
+     "stable-marriage-algorithm"
+    ],
+    "canonicalProblem": "stable-matching"
+   }
+  },
+  {
+   "slug": "tarjan-s-strongly-connected-components-algorithm",
+   "label": "Tarjan's strongly connected components algorithm",
+   "kind": "Term",
+   "problemSlug": "strongly-connected-components",
+   "taxonomy": [
+    "Graphs",
+    "Connectivity"
+   ],
+   "extra": {
+    "aliases": [
+     "tarjan-s-scc",
+     "tarjan-s-scc-algorithm",
+     "tarjan-s-strongly-connected-components",
+     "tarjan-scc",
+     "tarjans-scc",
+     "tarjans-scc-algorithm",
+     "tarjans-strongly-connected-components",
+     "tarjans-strongly-connected-components-algorithm"
+    ],
+    "canonicalProblem": "strongly-connected-components"
+   }
+  },
+  {
+   "slug": "kosaraju-s-algorithm",
+   "label": "Kosaraju's algorithm",
+   "kind": "Term",
+   "problemSlug": "strongly-connected-components",
+   "taxonomy": [
+    "Graphs",
+    "Connectivity"
+   ],
+   "extra": {
+    "aliases": [
+     "kosaraju",
+     "kosaraju-algorithm",
+     "kosaraju-s",
+     "kosaraju-sharir",
+     "kosaraju-sharir-algorithm",
+     "kosarajus",
+     "kosarajus-algorithm"
+    ],
+    "canonicalProblem": "strongly-connected-components"
+   }
+  },
+  {
+   "slug": "topological-sort",
+   "label": "Topological sort",
+   "kind": "Term",
+   "problemSlug": "topological-sorting",
+   "taxonomy": [
+    "Graphs",
+    "Ordering"
+   ],
+   "extra": {
+    "aliases": [
+     "topological-ordering",
+     "topological-sorting",
+     "toposort"
+    ],
+    "canonicalProblem": "topological-sorting"
+   }
+  },
+  {
+   "slug": "kahn-s-algorithm",
+   "label": "Kahn's algorithm",
+   "kind": "Term",
+   "problemSlug": "topological-sorting",
+   "taxonomy": [
+    "Graphs",
+    "Ordering"
+   ],
+   "extra": {
+    "aliases": [
+     "kahn",
+     "kahn-algorithm",
+     "kahn-s",
+     "kahns",
+     "kahns-algorithm"
+    ],
+    "canonicalProblem": "topological-sorting"
+   }
+  },
+  {
+   "slug": "pagerank",
+   "label": "PageRank",
+   "kind": "Term",
+   "problemSlug": "link-analysis-ranking",
+   "taxonomy": [
+    "Graphs",
+    "Link analysis"
+   ],
+   "extra": {
+    "aliases": [
+     "page-rank"
+    ],
+    "canonicalProblem": "link-analysis-ranking"
+   }
+  },
+  {
+   "slug": "hits-algorithm",
+   "label": "HITS algorithm",
+   "kind": "Term",
+   "problemSlug": "link-analysis-ranking",
+   "taxonomy": [
+    "Graphs",
+    "Link analysis"
+   ],
+   "extra": {
+    "aliases": [
+     "hits",
+     "hubs-and-authorities",
+     "hyperlink-induced-topic-search"
+    ],
+    "canonicalProblem": "link-analysis-ranking"
+   }
+  },
+  {
+   "slug": "bron-kerbosch-algorithm",
+   "label": "Bron-Kerbosch algorithm",
+   "kind": "Term",
+   "problemSlug": "maximal-clique-enumeration",
+   "taxonomy": [
+    "Graphs",
+    "Cliques"
+   ],
+   "extra": {
+    "aliases": [
+     "bron-kerbosch"
+    ],
+    "canonicalProblem": "maximal-clique-enumeration"
+   }
+  },
+  {
+   "slug": "union-find",
+   "label": "Union-find",
+   "kind": "Term",
+   "problemSlug": "dynamic-connectivity",
+   "taxonomy": [
+    "Data structures",
+    "Graphs"
+   ],
+   "extra": {
+    "aliases": [
+     "disjoint-set-data-structure",
+     "disjoint-set-union",
+     "dsu",
+     "merge-find-set"
+    ],
+    "canonicalProblem": "dynamic-connectivity"
+   }
+  },
+  {
+   "slug": "hierholzer-s-algorithm",
+   "label": "Hierholzer's algorithm",
+   "kind": "Term",
+   "problemSlug": "eulerian-circuit",
+   "taxonomy": [
+    "Graphs",
+    "Circuits"
+   ],
+   "extra": {
+    "aliases": [
+     "hierholzer",
+     "hierholzer-algorithm",
+     "hierholzer-s",
+     "hierholzers",
+     "hierholzers-algorithm"
+    ],
+    "canonicalProblem": "eulerian-circuit"
+   }
+  },
+  {
+   "slug": "fleury-s-algorithm",
+   "label": "Fleury's algorithm",
+   "kind": "Term",
+   "problemSlug": "eulerian-circuit",
+   "taxonomy": [
+    "Graphs",
+    "Circuits"
+   ],
+   "extra": {
+    "aliases": [
+     "fleury",
+     "fleury-algorithm",
+     "fleury-s",
+     "fleurys",
+     "fleurys-algorithm"
+    ],
+    "canonicalProblem": "eulerian-circuit"
+   }
+  },
+  {
+   "slug": "christofides-algorithm",
+   "label": "Christofides algorithm",
+   "kind": "Term",
+   "problemSlug": "travelling-salesman-problem",
+   "taxonomy": [
+    "Graphs",
+    "TSP",
+    "Approximation"
+   ],
+   "extra": {
+    "aliases": [
+     "christofides",
+     "christofides-serdyukov",
+     "christofides-serdyukov-algorithm"
+    ],
+    "canonicalProblem": "travelling-salesman-problem"
+   }
+  },
+  {
+   "slug": "held-karp-algorithm",
+   "label": "Held-Karp algorithm",
+   "kind": "Term",
+   "problemSlug": "travelling-salesman-problem",
+   "taxonomy": [
+    "Graphs",
+    "TSP",
+    "Dynamic programming"
+   ],
+   "extra": {
+    "aliases": [
+     "bellman-held-karp",
+     "bellman-held-karp-algorithm",
+     "held-karp"
+    ],
+    "canonicalProblem": "travelling-salesman-problem"
+   }
+  },
+  {
+   "slug": "welsh-powell-algorithm",
+   "label": "Welsh-Powell algorithm",
+   "kind": "Term",
+   "problemSlug": "graph-coloring",
+   "taxonomy": [
+    "Graphs",
+    "Coloring"
+   ],
+   "extra": {
+    "aliases": [
+     "welsh-powell"
+    ],
+    "canonicalProblem": "graph-coloring"
+   }
+  },
+  {
+   "slug": "greedy-coloring",
+   "label": "Greedy coloring",
+   "kind": "Term",
+   "problemSlug": "graph-coloring",
+   "taxonomy": [
+    "Graphs",
+    "Coloring"
+   ],
+   "extra": {
+    "aliases": [
+     "greedy-graph-coloring"
+    ],
+    "canonicalProblem": "graph-coloring"
+   }
+  },
+  {
+   "slug": "karger-s-algorithm",
+   "label": "Karger's algorithm",
+   "kind": "Term",
+   "problemSlug": "minimum-cut",
+   "taxonomy": [
+    "Graphs",
+    "Cuts",
+    "Randomized"
+   ],
+   "extra": {
+    "aliases": [
+     "karger",
+     "karger-algorithm",
+     "karger-s",
+     "karger-s-min-cut",
+     "karger-s-min-cut-algorithm",
+     "kargers",
+     "kargers-algorithm",
+     "kargers-min-cut",
+     "kargers-min-cut-algorithm"
+    ],
+    "canonicalProblem": "minimum-cut"
+   }
+  },
+  {
+   "slug": "stoer-wagner-algorithm",
+   "label": "Stoer-Wagner algorithm",
+   "kind": "Term",
+   "problemSlug": "minimum-cut",
+   "taxonomy": [
+    "Graphs",
+    "Cuts"
+   ],
+   "extra": {
+    "aliases": [
+     "stoer-wagner"
+    ],
+    "canonicalProblem": "minimum-cut"
+   }
+  },
+  {
+   "slug": "floyd-s-cycle-detection-algorithm",
+   "label": "Floyd's cycle detection algorithm",
+   "kind": "Term",
+   "problemSlug": "cycle-detection",
+   "taxonomy": [
+    "Sequences",
+    "Cycle detection"
+   ],
+   "extra": {
+    "aliases": [
+     "floyd-s-cycle-detection",
+     "floyd-s-tortoise-and-hare",
+     "floyds-cycle-detection",
+     "floyds-cycle-detection-algorithm",
+     "floyds-tortoise-and-hare",
+     "tortoise-and-hare",
+     "tortoise-and-hare-algorithm"
+    ],
+    "canonicalProblem": "cycle-detection"
+   }
+  },
+  {
+   "slug": "brent-s-cycle-detection-algorithm",
+   "label": "Brent's cycle detection algorithm",
+   "kind": "Term",
+   "problemSlug": "cycle-detection",
+   "taxonomy": [
+    "Sequences",
+    "Cycle detection"
+   ],
+   "extra": {
+    "aliases": [
+     "brent-algorithm",
+     "brent-s-algorithm",
+     "brent-s-cycle-detection",
+     "brents-algorithm",
+     "brents-cycle-detection",
+     "brents-cycle-detection-algorithm"
+    ],
+    "canonicalProblem": "cycle-detection"
+   }
+  },
+  {
+   "slug": "warshall-s-algorithm",
+   "label": "Warshall's algorithm",
+   "kind": "Term",
+   "problemSlug": "transitive-closure",
+   "taxonomy": [
+    "Graphs",
+    "Closure"
+   ],
+   "extra": {
+    "aliases": [
+     "transitive-closure",
+     "transitive-closure-algorithm",
+     "warshall",
+     "warshall-algorithm",
+     "warshall-s",
+     "warshalls",
+     "warshalls-algorithm"
+    ],
+    "canonicalProblem": "transitive-closure"
+   }
+  },
+  {
+   "slug": "viterbi-algorithm",
+   "label": "Viterbi algorithm",
+   "kind": "Term",
+   "problemSlug": "hidden-markov-model-decoding",
+   "taxonomy": [
+    "Dynamic programming",
+    "HMM"
+   ],
+   "extra": {
+    "aliases": [
+     "viterbi"
+    ],
+    "canonicalProblem": "hidden-markov-model-decoding"
+   }
+  },
+  {
+   "slug": "knuth-morris-pratt-algorithm",
+   "label": "Knuth-Morris-Pratt algorithm",
+   "kind": "Term",
+   "problemSlug": "single-pattern-string-matching",
+   "taxonomy": [
+    "Strings",
+    "Pattern matching"
+   ],
+   "extra": {
+    "aliases": [
+     "kmp",
+     "kmp-algorithm",
+     "kmp-string-matching",
+     "knuth-morris-pratt"
+    ],
+    "canonicalProblem": "single-pattern-string-matching"
+   }
+  },
+  {
+   "slug": "boyer-moore-string-search-algorithm",
+   "label": "Boyer-Moore string-search algorithm",
+   "kind": "Term",
+   "problemSlug": "single-pattern-string-matching",
+   "taxonomy": [
+    "Strings",
+    "Pattern matching"
+   ],
+   "extra": {
+    "aliases": [
+     "boyer-moore",
+     "boyer-moore-algorithm",
+     "boyer-moore-string-search"
+    ],
+    "canonicalProblem": "single-pattern-string-matching"
+   }
+  },
+  {
+   "slug": "boyer-moore-horspool-algorithm",
+   "label": "Boyer-Moore-Horspool algorithm",
+   "kind": "Term",
+   "problemSlug": "single-pattern-string-matching",
+   "taxonomy": [
+    "Strings",
+    "Pattern matching"
+   ],
+   "extra": {
+    "aliases": [
+     "boyer-moore-horspool",
+     "horspool",
+     "horspool-algorithm",
+     "horspool-s",
+     "horspool-s-algorithm",
+     "horspools",
+     "horspools-algorithm"
+    ],
+    "canonicalProblem": "single-pattern-string-matching"
+   }
+  },
+  {
+   "slug": "rabin-karp-algorithm",
+   "label": "Rabin-Karp algorithm",
+   "kind": "Term",
+   "problemSlug": "single-pattern-string-matching",
+   "taxonomy": [
+    "Strings",
+    "Pattern matching"
+   ],
+   "extra": {
+    "aliases": [
+     "karp-rabin",
+     "karp-rabin-algorithm",
+     "rabin-karp",
+     "rolling-hash-string-search"
+    ],
+    "canonicalProblem": "single-pattern-string-matching"
+   }
+  },
+  {
+   "slug": "aho-corasick-algorithm",
+   "label": "Aho-Corasick algorithm",
+   "kind": "Term",
+   "problemSlug": "multi-pattern-string-matching",
+   "taxonomy": [
+    "Strings",
+    "Pattern matching"
+   ],
+   "extra": {
+    "aliases": [
+     "aho-corasick"
+    ],
+    "canonicalProblem": "multi-pattern-string-matching"
+   }
+  },
+  {
+   "slug": "z-algorithm",
+   "label": "Z-algorithm",
+   "kind": "Term",
+   "problemSlug": "single-pattern-string-matching",
+   "taxonomy": [
+    "Strings",
+    "Pattern matching"
+   ],
+   "extra": {
+    "aliases": [
+     "z-function",
+     "z-function-algorithm"
+    ],
+    "canonicalProblem": "single-pattern-string-matching"
+   }
+  },
+  {
+   "slug": "ukkonen-s-algorithm",
+   "label": "Ukkonen's algorithm",
+   "kind": "Term",
+   "problemSlug": "suffix-tree-construction",
+   "taxonomy": [
+    "Strings",
+    "Indexing"
+   ],
+   "extra": {
+    "aliases": [
+     "ukkonen",
+     "ukkonen-algorithm",
+     "ukkonen-s",
+     "ukkonens",
+     "ukkonens-algorithm"
+    ],
+    "canonicalProblem": "suffix-tree-construction"
+   }
+  },
+  {
+   "slug": "manacher-s-algorithm",
+   "label": "Manacher's algorithm",
+   "kind": "Term",
+   "problemSlug": "longest-palindromic-substring",
+   "taxonomy": [
+    "Strings"
+   ],
+   "extra": {
+    "aliases": [
+     "manacher",
+     "manacher-algorithm",
+     "manacher-s",
+     "manachers",
+     "manachers-algorithm"
+    ],
+    "canonicalProblem": "longest-palindromic-substring"
+   }
+  },
+  {
+   "slug": "wagner-fischer-algorithm",
+   "label": "Wagner-Fischer algorithm",
+   "kind": "Term",
+   "problemSlug": "edit-distance",
+   "taxonomy": [
+    "Strings",
+    "Dynamic programming"
+   ],
+   "extra": {
+    "aliases": [
+     "edit-distance-dynamic-programming",
+     "levenshtein-distance",
+     "levenshtein-distance-algorithm",
+     "wagner-fischer"
+    ],
+    "canonicalProblem": "edit-distance"
+   }
+  },
+  {
+   "slug": "needleman-wunsch-algorithm",
+   "label": "Needleman-Wunsch algorithm",
+   "kind": "Term",
+   "problemSlug": "global-sequence-alignment",
+   "taxonomy": [
+    "Strings",
+    "Bioinformatics"
+   ],
+   "extra": {
+    "aliases": [
+     "needleman-wunsch"
+    ],
+    "canonicalProblem": "global-sequence-alignment"
+   }
+  },
+  {
+   "slug": "smith-waterman-algorithm",
+   "label": "Smith-Waterman algorithm",
+   "kind": "Term",
+   "problemSlug": "local-sequence-alignment",
+   "taxonomy": [
+    "Strings",
+    "Bioinformatics"
+   ],
+   "extra": {
+    "aliases": [
+     "smith-waterman"
+    ],
+    "canonicalProblem": "local-sequence-alignment"
+   }
+  },
+  {
+   "slug": "hirschberg-s-algorithm",
+   "label": "Hirschberg's algorithm",
+   "kind": "Term",
+   "problemSlug": "global-sequence-alignment",
+   "taxonomy": [
+    "Strings",
+    "Bioinformatics"
+   ],
+   "extra": {
+    "aliases": [
+     "hirschberg",
+     "hirschberg-algorithm",
+     "hirschberg-s",
+     "hirschbergs",
+     "hirschbergs-algorithm"
+    ],
+    "canonicalProblem": "global-sequence-alignment"
+   }
+  },
+  {
+   "slug": "burrows-wheeler-transform",
+   "label": "Burrows-Wheeler transform",
+   "kind": "Term",
+   "problemSlug": "compression-preprocessing-transform",
+   "taxonomy": [
+    "Strings",
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "block-sorting-compression-transform",
+     "bwt"
+    ],
+    "canonicalProblem": "compression-preprocessing-transform"
+   }
+  },
+  {
+   "slug": "soundex",
+   "label": "Soundex",
+   "kind": "Term",
+   "problemSlug": "phonetic-encoding",
+   "taxonomy": [
+    "Strings",
+    "Phonetic"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "phonetic-encoding"
+   }
+  },
+  {
+   "slug": "metaphone",
+   "label": "Metaphone",
+   "kind": "Term",
+   "problemSlug": "phonetic-encoding",
+   "taxonomy": [
+    "Strings",
+    "Phonetic"
+   ],
+   "extra": {
+    "aliases": [
+     "double-metaphone"
+    ],
+    "canonicalProblem": "phonetic-encoding"
+   }
+  },
+  {
+   "slug": "kadane-s-algorithm",
+   "label": "Kadane's algorithm",
+   "kind": "Term",
+   "problemSlug": "maximum-subarray",
+   "taxonomy": [
+    "Sequences",
+    "Dynamic programming"
+   ],
+   "extra": {
+    "aliases": [
+     "kadane",
+     "kadane-algorithm",
+     "kadane-s",
+     "kadanes",
+     "kadanes-algorithm",
+     "maximum-subarray",
+     "maximum-subarray-algorithm"
+    ],
+    "canonicalProblem": "maximum-subarray"
+   }
+  },
+  {
+   "slug": "boyer-moore-majority-vote-algorithm",
+   "label": "Boyer-Moore majority vote algorithm",
+   "kind": "Term",
+   "problemSlug": "majority-element",
+   "taxonomy": [
+    "Sequences",
+    "Streaming"
+   ],
+   "extra": {
+    "aliases": [
+     "boyer-moore-majority-vote",
+     "majority-vote",
+     "majority-vote-algorithm"
+    ],
+    "canonicalProblem": "majority-element"
+   }
+  },
+  {
+   "slug": "euclidean-algorithm",
+   "label": "Euclidean algorithm",
+   "kind": "Term",
+   "problemSlug": "greatest-common-divisor",
+   "taxonomy": [
+    "Number theory"
+   ],
+   "extra": {
+    "aliases": [
+     "euclid",
+     "euclid-algorithm",
+     "euclid-s",
+     "euclid-s-algorithm",
+     "euclidean",
+     "euclids",
+     "euclids-algorithm",
+     "gcd",
+     "gcd-algorithm"
+    ],
+    "canonicalProblem": "greatest-common-divisor",
+    "mathworldUrl": "https://mathworld.wolfram.com/EuclideanAlgorithm.html"
+   }
+  },
+  {
+   "slug": "extended-euclidean-algorithm",
+   "label": "Extended Euclidean algorithm",
+   "kind": "Term",
+   "problemSlug": "bezout-coefficients",
+   "taxonomy": [
+    "Number theory"
+   ],
+   "extra": {
+    "aliases": [
+     "extended-euclidean"
+    ],
+    "canonicalProblem": "bezout-coefficients"
+   }
+  },
+  {
+   "slug": "binary-gcd-algorithm",
+   "label": "Binary GCD algorithm",
+   "kind": "Term",
+   "problemSlug": "greatest-common-divisor",
+   "taxonomy": [
+    "Number theory"
+   ],
+   "extra": {
+    "aliases": [
+     "binary-gcd",
+     "stein",
+     "stein-algorithm",
+     "stein-s",
+     "stein-s-algorithm",
+     "steins",
+     "steins-algorithm"
+    ],
+    "canonicalProblem": "greatest-common-divisor"
+   }
+  },
+  {
+   "slug": "newton-s-method",
+   "label": "Newton's method",
+   "kind": "Term",
+   "problemSlug": "root-finding",
+   "taxonomy": [
+    "Numerical analysis",
+    "Root finding"
+   ],
+   "extra": {
+    "aliases": [
+     "newton",
+     "newton-method",
+     "newton-raphson",
+     "newton-raphson-method",
+     "newton-s",
+     "newtons",
+     "newtons-method"
+    ],
+    "canonicalProblem": "root-finding",
+    "mathworldUrl": "https://mathworld.wolfram.com/NewtonsMethod.html"
+   }
+  },
+  {
+   "slug": "bisection-method",
+   "label": "Bisection method",
+   "kind": "Term",
+   "problemSlug": "root-finding",
+   "taxonomy": [
+    "Numerical analysis",
+    "Root finding"
+   ],
+   "extra": {
+    "aliases": [
+     "binary-search-root-finding",
+     "bisection",
+     "interval-halving",
+     "interval-halving-method"
+    ],
+    "canonicalProblem": "root-finding",
+    "mathworldUrl": "https://mathworld.wolfram.com/Bisection.html"
+   }
+  },
+  {
+   "slug": "secant-method",
+   "label": "Secant method",
+   "kind": "Term",
+   "problemSlug": "root-finding",
+   "taxonomy": [
+    "Numerical analysis",
+    "Root finding"
+   ],
+   "extra": {
+    "aliases": [
+     "secant"
+    ],
+    "canonicalProblem": "root-finding",
+    "mathworldUrl": "https://mathworld.wolfram.com/SecantMethod.html"
+   }
+  },
+  {
+   "slug": "brent-s-method",
+   "label": "Brent's method",
+   "kind": "Term",
+   "problemSlug": "root-finding",
+   "taxonomy": [
+    "Numerical analysis",
+    "Root finding"
+   ],
+   "extra": {
+    "aliases": [
+     "brent-dekker",
+     "brent-dekker-method",
+     "brent-method",
+     "brents-method"
+    ],
+    "canonicalProblem": "root-finding",
+    "mathworldUrl": "https://mathworld.wolfram.com/BrentsMethod.html"
+   }
+  },
+  {
+   "slug": "halley-s-method",
+   "label": "Halley's method",
+   "kind": "Term",
+   "problemSlug": "root-finding",
+   "taxonomy": [
+    "Numerical analysis",
+    "Root finding"
+   ],
+   "extra": {
+    "aliases": [
+     "halley",
+     "halley-method",
+     "halley-s",
+     "halleys",
+     "halleys-method"
+    ],
+    "canonicalProblem": "root-finding",
+    "mathworldUrl": "https://mathworld.wolfram.com/HalleysMethod.html"
+   }
+  },
+  {
+   "slug": "fixed-point-iteration",
+   "label": "Fixed-point iteration",
+   "kind": "Term",
+   "problemSlug": "fixed-point-computation",
+   "taxonomy": [
+    "Numerical analysis"
+   ],
+   "extra": {
+    "aliases": [
+     "fixed-point",
+     "fixed-point-method"
+    ],
+    "canonicalProblem": "fixed-point-computation",
+    "mathworldUrl": "https://mathworld.wolfram.com/FixedPoint.html"
+   }
+  },
+  {
+   "slug": "gaussian-elimination",
+   "label": "Gaussian elimination",
+   "kind": "Term",
+   "problemSlug": "solving-linear-systems",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "gauss-elimination",
+     "row-reduction"
+    ],
+    "canonicalProblem": "solving-linear-systems",
+    "mathworldUrl": "https://mathworld.wolfram.com/GaussianElimination.html"
+   }
+  },
+  {
+   "slug": "gauss-seidel-method",
+   "label": "Gauss-Seidel method",
+   "kind": "Term",
+   "problemSlug": "solving-linear-systems",
+   "taxonomy": [
+    "Linear algebra",
+    "Iterative methods"
+   ],
+   "extra": {
+    "aliases": [
+     "gauss-seidel",
+     "liebmann",
+     "liebmann-method"
+    ],
+    "canonicalProblem": "solving-linear-systems",
+    "mathworldUrl": "https://mathworld.wolfram.com/Gauss-SeidelMethod.html"
+   }
+  },
+  {
+   "slug": "jacobi-method",
+   "label": "Jacobi method",
+   "kind": "Term",
+   "problemSlug": "solving-linear-systems",
+   "taxonomy": [
+    "Linear algebra",
+    "Iterative methods"
+   ],
+   "extra": {
+    "aliases": [
+     "jacobi",
+     "jacobi-iteration"
+    ],
+    "canonicalProblem": "solving-linear-systems",
+    "mathworldUrl": "https://mathworld.wolfram.com/JacobiMethod.html"
+   }
+  },
+  {
+   "slug": "successive-over-relaxation",
+   "label": "Successive over-relaxation",
+   "kind": "Term",
+   "problemSlug": "solving-linear-systems",
+   "taxonomy": [
+    "Linear algebra",
+    "Iterative methods"
+   ],
+   "extra": {
+    "aliases": [
+     "sor",
+     "sor-method"
+    ],
+    "canonicalProblem": "solving-linear-systems"
+   }
+  },
+  {
+   "slug": "conjugate-gradient-method",
+   "label": "Conjugate gradient method",
+   "kind": "Term",
+   "problemSlug": "solving-linear-systems",
+   "taxonomy": [
+    "Linear algebra",
+    "Iterative methods"
+   ],
+   "extra": {
+    "aliases": [
+     "cg",
+     "cg-method",
+     "conjugate-gradient"
+    ],
+    "canonicalProblem": "solving-linear-systems",
+    "mathworldUrl": "https://mathworld.wolfram.com/ConjugateGradientMethod.html"
+   }
+  },
+  {
+   "slug": "gmres",
+   "label": "GMRES",
+   "kind": "Term",
+   "problemSlug": "solving-linear-systems",
+   "taxonomy": [
+    "Linear algebra",
+    "Iterative methods"
+   ],
+   "extra": {
+    "aliases": [
+     "generalized-minimal-residual",
+     "generalized-minimal-residual-method"
+    ],
+    "canonicalProblem": "solving-linear-systems"
+   }
+  },
+  {
+   "slug": "lu-decomposition",
+   "label": "LU decomposition",
+   "kind": "Term",
+   "problemSlug": "matrix-factorization",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "lower-upper-decomposition",
+     "lu-factorization"
+    ],
+    "canonicalProblem": "matrix-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/LUDecomposition.html"
+   }
+  },
+  {
+   "slug": "cholesky-decomposition",
+   "label": "Cholesky decomposition",
+   "kind": "Term",
+   "problemSlug": "matrix-factorization",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "cholesky-factorization"
+    ],
+    "canonicalProblem": "matrix-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/CholeskyDecomposition.html"
+   }
+  },
+  {
+   "slug": "qr-decomposition",
+   "label": "QR decomposition",
+   "kind": "Term",
+   "problemSlug": "matrix-factorization",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "qr-factorization"
+    ],
+    "canonicalProblem": "matrix-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/QRDecomposition.html"
+   }
+  },
+  {
+   "slug": "gram-schmidt-process",
+   "label": "Gram-Schmidt process",
+   "kind": "Term",
+   "problemSlug": "orthogonalization",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "gram-schmidt-orthogonalization",
+     "gram-schmidt-orthonormalization"
+    ],
+    "canonicalProblem": "orthogonalization",
+    "mathworldUrl": "https://mathworld.wolfram.com/Gram-SchmidtOrthonormalization.html"
+   }
+  },
+  {
+   "slug": "householder-transformation",
+   "label": "Householder transformation",
+   "kind": "Term",
+   "problemSlug": "orthogonalization",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "householder-reflection"
+    ],
+    "canonicalProblem": "orthogonalization"
+   }
+  },
+  {
+   "slug": "singular-value-decomposition",
+   "label": "Singular value decomposition",
+   "kind": "Term",
+   "problemSlug": "matrix-factorization",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "svd"
+    ],
+    "canonicalProblem": "matrix-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/SingularValueDecomposition.html"
+   }
+  },
+  {
+   "slug": "power-iteration",
+   "label": "Power iteration",
+   "kind": "Term",
+   "problemSlug": "eigenvalue-computation",
+   "taxonomy": [
+    "Linear algebra",
+    "Eigenvalues"
+   ],
+   "extra": {
+    "aliases": [
+     "power",
+     "power-method",
+     "von-mises-iteration"
+    ],
+    "canonicalProblem": "eigenvalue-computation"
+   }
+  },
+  {
+   "slug": "qr-algorithm",
+   "label": "QR algorithm",
+   "kind": "Term",
+   "problemSlug": "eigenvalue-computation",
+   "taxonomy": [
+    "Linear algebra",
+    "Eigenvalues"
+   ],
+   "extra": {
+    "aliases": [
+     "qr",
+     "qr-eigenvalue",
+     "qr-eigenvalue-algorithm"
+    ],
+    "canonicalProblem": "eigenvalue-computation"
+   }
+  },
+  {
+   "slug": "lanczos-algorithm",
+   "label": "Lanczos algorithm",
+   "kind": "Term",
+   "problemSlug": "eigenvalue-computation",
+   "taxonomy": [
+    "Linear algebra",
+    "Eigenvalues"
+   ],
+   "extra": {
+    "aliases": [
+     "lanczos"
+    ],
+    "canonicalProblem": "eigenvalue-computation"
+   }
+  },
+  {
+   "slug": "arnoldi-iteration",
+   "label": "Arnoldi iteration",
+   "kind": "Term",
+   "problemSlug": "eigenvalue-computation",
+   "taxonomy": [
+    "Linear algebra",
+    "Eigenvalues"
+   ],
+   "extra": {
+    "aliases": [
+     "arnoldi",
+     "arnoldi-method"
+    ],
+    "canonicalProblem": "eigenvalue-computation"
+   }
+  },
+  {
+   "slug": "fast-fourier-transform",
+   "label": "Fast Fourier transform",
+   "kind": "Term",
+   "problemSlug": "discrete-fourier-transform",
+   "taxonomy": [
+    "Numerical analysis",
+    "Transforms"
+   ],
+   "extra": {
+    "aliases": [
+     "cooley-tukey",
+     "cooley-tukey-algorithm",
+     "cooley-tukey-fft",
+     "fft"
+    ],
+    "canonicalProblem": "discrete-fourier-transform",
+    "mathworldUrl": "https://mathworld.wolfram.com/FastFourierTransform.html"
+   }
+  },
+  {
+   "slug": "karatsuba-algorithm",
+   "label": "Karatsuba algorithm",
+   "kind": "Term",
+   "problemSlug": "integer-multiplication",
+   "taxonomy": [
+    "Arithmetic"
+   ],
+   "extra": {
+    "aliases": [
+     "karatsuba",
+     "karatsuba-multiplication"
+    ],
+    "canonicalProblem": "integer-multiplication",
+    "mathworldUrl": "https://mathworld.wolfram.com/KaratsubaMultiplication.html"
+   }
+  },
+  {
+   "slug": "toom-cook-multiplication",
+   "label": "Toom-Cook multiplication",
+   "kind": "Term",
+   "problemSlug": "integer-multiplication",
+   "taxonomy": [
+    "Arithmetic"
+   ],
+   "extra": {
+    "aliases": [
+     "toom-3",
+     "toom-cook",
+     "toom-cook-algorithm"
+    ],
+    "canonicalProblem": "integer-multiplication"
+   }
+  },
+  {
+   "slug": "schonhage-strassen-algorithm",
+   "label": "Schonhage-Strassen algorithm",
+   "kind": "Term",
+   "problemSlug": "integer-multiplication",
+   "taxonomy": [
+    "Arithmetic"
+   ],
+   "extra": {
+    "aliases": [
+     "schonhage-strassen",
+     "schonhage-strassen-multiplication"
+    ],
+    "canonicalProblem": "integer-multiplication"
+   }
+  },
+  {
+   "slug": "strassen-algorithm",
+   "label": "Strassen algorithm",
+   "kind": "Term",
+   "problemSlug": "matrix-multiplication",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "strassen",
+     "strassen-formulas",
+     "strassen-matrix-multiplication"
+    ],
+    "canonicalProblem": "matrix-multiplication",
+    "mathworldUrl": "https://mathworld.wolfram.com/StrassenFormulas.html"
+   }
+  },
+  {
+   "slug": "coppersmith-winograd-algorithm",
+   "label": "Coppersmith-Winograd algorithm",
+   "kind": "Term",
+   "problemSlug": "matrix-multiplication",
+   "taxonomy": [
+    "Linear algebra"
+   ],
+   "extra": {
+    "aliases": [
+     "coppersmith-winograd"
+    ],
+    "canonicalProblem": "matrix-multiplication"
+   }
+  },
+  {
+   "slug": "sieve-of-eratosthenes",
+   "label": "Sieve of Eratosthenes",
+   "kind": "Term",
+   "problemSlug": "prime-enumeration",
+   "taxonomy": [
+    "Number theory",
+    "Primes"
+   ],
+   "extra": {
+    "aliases": [
+     "eratosthenes-sieve"
+    ],
+    "canonicalProblem": "prime-enumeration",
+    "mathworldUrl": "https://mathworld.wolfram.com/SieveofEratosthenes.html"
+   }
+  },
+  {
+   "slug": "sieve-of-atkin",
+   "label": "Sieve of Atkin",
+   "kind": "Term",
+   "problemSlug": "prime-enumeration",
+   "taxonomy": [
+    "Number theory",
+    "Primes"
+   ],
+   "extra": {
+    "aliases": [
+     "atkin-sieve"
+    ],
+    "canonicalProblem": "prime-enumeration"
+   }
+  },
+  {
+   "slug": "miller-rabin-primality-test",
+   "label": "Miller-Rabin primality test",
+   "kind": "Term",
+   "problemSlug": "primality-testing",
+   "taxonomy": [
+    "Number theory",
+    "Primes"
+   ],
+   "extra": {
+    "aliases": [
+     "miller-rabin-test",
+     "rabin-miller-primality-test",
+     "rabin-miller-strong-pseudoprime-test"
+    ],
+    "canonicalProblem": "primality-testing",
+    "mathworldUrl": "https://mathworld.wolfram.com/Rabin-MillerStrongPseudoprimeTest.html"
+   }
+  },
+  {
+   "slug": "aks-primality-test",
+   "label": "AKS primality test",
+   "kind": "Term",
+   "problemSlug": "primality-testing",
+   "taxonomy": [
+    "Number theory",
+    "Primes"
+   ],
+   "extra": {
+    "aliases": [
+     "agrawal-kayal-saxena-primality-test",
+     "cyclotomic-aks-test"
+    ],
+    "canonicalProblem": "primality-testing",
+    "mathworldUrl": "https://mathworld.wolfram.com/AKSPrimalityTest.html"
+   }
+  },
+  {
+   "slug": "fermat-primality-test",
+   "label": "Fermat primality test",
+   "kind": "Term",
+   "problemSlug": "primality-testing",
+   "taxonomy": [
+    "Number theory",
+    "Primes"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "primality-testing"
+   }
+  },
+  {
+   "slug": "solovay-strassen-primality-test",
+   "label": "Solovay-Strassen primality test",
+   "kind": "Term",
+   "problemSlug": "primality-testing",
+   "taxonomy": [
+    "Number theory",
+    "Primes"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "primality-testing"
+   }
+  },
+  {
+   "slug": "baillie-psw-primality-test",
+   "label": "Baillie-PSW primality test",
+   "kind": "Term",
+   "problemSlug": "primality-testing",
+   "taxonomy": [
+    "Number theory",
+    "Primes"
+   ],
+   "extra": {
+    "aliases": [
+     "baillie-psw"
+    ],
+    "canonicalProblem": "primality-testing"
+   }
+  },
+  {
+   "slug": "pollard-s-rho-algorithm",
+   "label": "Pollard's rho algorithm",
+   "kind": "Term",
+   "problemSlug": "integer-factorization",
+   "taxonomy": [
+    "Number theory",
+    "Factorization"
+   ],
+   "extra": {
+    "aliases": [
+     "pollard-rho-factorization",
+     "pollard-rho-factorization-method",
+     "pollard-s-rho",
+     "pollards-rho",
+     "pollards-rho-algorithm"
+    ],
+    "canonicalProblem": "integer-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/PollardRhoFactorizationMethod.html"
+   }
+  },
+  {
+   "slug": "pollard-s-p-1-algorithm",
+   "label": "Pollard's p-1 algorithm",
+   "kind": "Term",
+   "problemSlug": "integer-factorization",
+   "taxonomy": [
+    "Number theory",
+    "Factorization"
+   ],
+   "extra": {
+    "aliases": [
+     "pollard-p-1-factorization-method",
+     "pollard-p-minus-1",
+     "pollard-s-p-1",
+     "pollards-p-1",
+     "pollards-p-1-algorithm"
+    ],
+    "canonicalProblem": "integer-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/Pollardp-1FactorizationMethod.html"
+   }
+  },
+  {
+   "slug": "quadratic-sieve",
+   "label": "Quadratic sieve",
+   "kind": "Term",
+   "problemSlug": "integer-factorization",
+   "taxonomy": [
+    "Number theory",
+    "Factorization"
+   ],
+   "extra": {
+    "aliases": [
+     "qs-factorization"
+    ],
+    "canonicalProblem": "integer-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/QuadraticSieve.html"
+   }
+  },
+  {
+   "slug": "general-number-field-sieve",
+   "label": "General number field sieve",
+   "kind": "Term",
+   "problemSlug": "integer-factorization",
+   "taxonomy": [
+    "Number theory",
+    "Factorization"
+   ],
+   "extra": {
+    "aliases": [
+     "gnfs",
+     "number-field-sieve"
+    ],
+    "canonicalProblem": "integer-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/NumberFieldSieve.html"
+   }
+  },
+  {
+   "slug": "lenstra-elliptic-curve-factorization",
+   "label": "Lenstra elliptic-curve factorization",
+   "kind": "Term",
+   "problemSlug": "integer-factorization",
+   "taxonomy": [
+    "Number theory",
+    "Factorization"
+   ],
+   "extra": {
+    "aliases": [
+     "ecm",
+     "elliptic-curve",
+     "elliptic-curve-factorization",
+     "elliptic-curve-factorization-method",
+     "elliptic-curve-method"
+    ],
+    "canonicalProblem": "integer-factorization",
+    "mathworldUrl": "https://mathworld.wolfram.com/EllipticCurveFactorizationMethod.html"
+   }
+  },
+  {
+   "slug": "shor-s-algorithm",
+   "label": "Shor's algorithm",
+   "kind": "Term",
+   "problemSlug": "integer-factorization",
+   "taxonomy": [
+    "Quantum",
+    "Number theory",
+    "Factorization"
+   ],
+   "extra": {
+    "aliases": [
+     "shor",
+     "shor-algorithm",
+     "shor-s",
+     "shors",
+     "shors-algorithm"
+    ],
+    "canonicalProblem": "integer-factorization"
+   }
+  },
+  {
+   "slug": "exponentiation-by-squaring",
+   "label": "Exponentiation by squaring",
+   "kind": "Term",
+   "problemSlug": "modular-exponentiation",
+   "taxonomy": [
+    "Arithmetic",
+    "Number theory"
+   ],
+   "extra": {
+    "aliases": [
+     "binary-exponentiation",
+     "fast-exponentiation",
+     "fast-power",
+     "fast-power-algorithm",
+     "square-and-multiply",
+     "square-and-multiply-algorithm"
+    ],
+    "canonicalProblem": "modular-exponentiation"
+   }
+  },
+  {
+   "slug": "horner-s-method",
+   "label": "Horner's method",
+   "kind": "Term",
+   "problemSlug": "polynomial-evaluation",
+   "taxonomy": [
+    "Arithmetic",
+    "Polynomials"
+   ],
+   "extra": {
+    "aliases": [
+     "horner",
+     "horner-method",
+     "horner-rule",
+     "horner-s",
+     "horner-s-rule",
+     "horner-s-scheme",
+     "horner-scheme",
+     "horners",
+     "horners-method",
+     "horners-rule",
+     "horners-scheme"
+    ],
+    "canonicalProblem": "polynomial-evaluation",
+    "mathworldUrl": "https://mathworld.wolfram.com/HornersMethod.html"
+   }
+  },
+  {
+   "slug": "runge-kutta-methods",
+   "label": "Runge-Kutta methods",
+   "kind": "Term",
+   "problemSlug": "ordinary-differential-equation-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "ODE"
+   ],
+   "extra": {
+    "aliases": [
+     "fourth-order-runge-kutta",
+     "rk4",
+     "runge-kutta",
+     "runge-kutta-method"
+    ],
+    "canonicalProblem": "ordinary-differential-equation-integration",
+    "mathworldUrl": "https://mathworld.wolfram.com/Runge-KuttaMethod.html"
+   }
+  },
+  {
+   "slug": "euler-method",
+   "label": "Euler method",
+   "kind": "Term",
+   "problemSlug": "ordinary-differential-equation-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "ODE"
+   ],
+   "extra": {
+    "aliases": [
+     "euler",
+     "euler-forward-method",
+     "forward-euler",
+     "forward-euler-method"
+    ],
+    "canonicalProblem": "ordinary-differential-equation-integration",
+    "mathworldUrl": "https://mathworld.wolfram.com/EulerForwardMethod.html"
+   }
+  },
+  {
+   "slug": "backward-euler-method",
+   "label": "Backward Euler method",
+   "kind": "Term",
+   "problemSlug": "ordinary-differential-equation-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "ODE"
+   ],
+   "extra": {
+    "aliases": [
+     "backward-euler",
+     "implicit-euler",
+     "implicit-euler-method"
+    ],
+    "canonicalProblem": "ordinary-differential-equation-integration"
+   }
+  },
+  {
+   "slug": "adams-bashforth-method",
+   "label": "Adams-Bashforth method",
+   "kind": "Term",
+   "problemSlug": "ordinary-differential-equation-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "ODE"
+   ],
+   "extra": {
+    "aliases": [
+     "adams-bashforth",
+     "adams-bashforth-moulton",
+     "adams-bashforth-moulton-method"
+    ],
+    "canonicalProblem": "ordinary-differential-equation-integration"
+   }
+  },
+  {
+   "slug": "verlet-integration",
+   "label": "Verlet integration",
+   "kind": "Term",
+   "problemSlug": "ordinary-differential-equation-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "ODE"
+   ],
+   "extra": {
+    "aliases": [
+     "leapfrog-integration",
+     "stormer-verlet",
+     "stormer-verlet-method"
+    ],
+    "canonicalProblem": "ordinary-differential-equation-integration"
+   }
+  },
+  {
+   "slug": "simpson-s-rule",
+   "label": "Simpson's rule",
+   "kind": "Term",
+   "problemSlug": "numerical-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "Quadrature"
+   ],
+   "extra": {
+    "aliases": [
+     "simpson",
+     "simpson-rule",
+     "simpson-s",
+     "simpsons",
+     "simpsons-rule"
+    ],
+    "canonicalProblem": "numerical-integration",
+    "mathworldUrl": "https://mathworld.wolfram.com/SimpsonsRule.html"
+   }
+  },
+  {
+   "slug": "trapezoidal-rule",
+   "label": "Trapezoidal rule",
+   "kind": "Term",
+   "problemSlug": "numerical-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "Quadrature"
+   ],
+   "extra": {
+    "aliases": [
+     "trapezium",
+     "trapezium-rule",
+     "trapezoid",
+     "trapezoid-rule",
+     "trapezoidal"
+    ],
+    "canonicalProblem": "numerical-integration",
+    "mathworldUrl": "https://mathworld.wolfram.com/TrapezoidalRule.html"
+   }
+  },
+  {
+   "slug": "gaussian-quadrature",
+   "label": "Gaussian quadrature",
+   "kind": "Term",
+   "problemSlug": "numerical-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "Quadrature"
+   ],
+   "extra": {
+    "aliases": [
+     "gauss-legendre-quadrature"
+    ],
+    "canonicalProblem": "numerical-integration",
+    "mathworldUrl": "https://mathworld.wolfram.com/GaussianQuadrature.html"
+   }
+  },
+  {
+   "slug": "romberg-s-method",
+   "label": "Romberg's method",
+   "kind": "Term",
+   "problemSlug": "numerical-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "Quadrature"
+   ],
+   "extra": {
+    "aliases": [
+     "romberg",
+     "romberg-integration",
+     "romberg-method",
+     "romberg-s",
+     "rombergs",
+     "rombergs-method"
+    ],
+    "canonicalProblem": "numerical-integration",
+    "mathworldUrl": "https://mathworld.wolfram.com/RombergIntegration.html"
+   }
+  },
+  {
+   "slug": "monte-carlo-integration",
+   "label": "Monte Carlo integration",
+   "kind": "Term",
+   "problemSlug": "numerical-integration",
+   "taxonomy": [
+    "Numerical analysis",
+    "Monte Carlo"
+   ],
+   "extra": {
+    "aliases": [
+     "monte-carlo-method"
+    ],
+    "canonicalProblem": "numerical-integration",
+    "mathworldUrl": "https://mathworld.wolfram.com/MonteCarloIntegration.html"
+   }
+  },
+  {
+   "slug": "metropolis-hastings-algorithm",
+   "label": "Metropolis-Hastings algorithm",
+   "kind": "Term",
+   "problemSlug": "markov-chain-monte-carlo-sampling",
+   "taxonomy": [
+    "Statistics",
+    "MCMC"
+   ],
+   "extra": {
+    "aliases": [
+     "metropolis",
+     "metropolis-algorithm",
+     "metropolis-hastings"
+    ],
+    "canonicalProblem": "markov-chain-monte-carlo-sampling"
+   }
+  },
+  {
+   "slug": "gibbs-sampling",
+   "label": "Gibbs sampling",
+   "kind": "Term",
+   "problemSlug": "markov-chain-monte-carlo-sampling",
+   "taxonomy": [
+    "Statistics",
+    "MCMC"
+   ],
+   "extra": {
+    "aliases": [
+     "gibbs-sampler"
+    ],
+    "canonicalProblem": "markov-chain-monte-carlo-sampling"
+   }
+  },
+  {
+   "slug": "hamiltonian-monte-carlo",
+   "label": "Hamiltonian Monte Carlo",
+   "kind": "Term",
+   "problemSlug": "markov-chain-monte-carlo-sampling",
+   "taxonomy": [
+    "Statistics",
+    "MCMC"
+   ],
+   "extra": {
+    "aliases": [
+     "hmc",
+     "hybrid-monte-carlo"
+    ],
+    "canonicalProblem": "markov-chain-monte-carlo-sampling"
+   }
+  },
+  {
+   "slug": "box-muller-transform",
+   "label": "Box-Muller transform",
+   "kind": "Term",
+   "problemSlug": "gaussian-random-sampling",
+   "taxonomy": [
+    "Statistics",
+    "Random generation"
+   ],
+   "extra": {
+    "aliases": [
+     "box-muller",
+     "box-muller-method",
+     "box-muller-transformation"
+    ],
+    "canonicalProblem": "gaussian-random-sampling",
+    "mathworldUrl": "https://mathworld.wolfram.com/Box-MullerTransformation.html"
+   }
+  },
+  {
+   "slug": "ziggurat-algorithm",
+   "label": "Ziggurat algorithm",
+   "kind": "Term",
+   "problemSlug": "gaussian-random-sampling",
+   "taxonomy": [
+    "Statistics",
+    "Random generation"
+   ],
+   "extra": {
+    "aliases": [
+     "ziggurat"
+    ],
+    "canonicalProblem": "gaussian-random-sampling"
+   }
+  },
+  {
+   "slug": "mersenne-twister",
+   "label": "Mersenne Twister",
+   "kind": "Term",
+   "problemSlug": "pseudorandom-number-generation",
+   "taxonomy": [
+    "Random generation"
+   ],
+   "extra": {
+    "aliases": [
+     "mt19937"
+    ],
+    "canonicalProblem": "pseudorandom-number-generation"
+   }
+  },
+  {
+   "slug": "xorshift",
+   "label": "Xorshift",
+   "kind": "Term",
+   "problemSlug": "pseudorandom-number-generation",
+   "taxonomy": [
+    "Random generation"
+   ],
+   "extra": {
+    "aliases": [
+     "xorshift-generator"
+    ],
+    "canonicalProblem": "pseudorandom-number-generation"
+   }
+  },
+  {
+   "slug": "linear-congruential-generator",
+   "label": "Linear congruential generator",
+   "kind": "Term",
+   "problemSlug": "pseudorandom-number-generation",
+   "taxonomy": [
+    "Random generation"
+   ],
+   "extra": {
+    "aliases": [
+     "lcg"
+    ],
+    "canonicalProblem": "pseudorandom-number-generation"
+   }
+  },
+  {
+   "slug": "cordic",
+   "label": "CORDIC",
+   "kind": "Term",
+   "problemSlug": "elementary-function-computation",
+   "taxonomy": [
+    "Arithmetic"
+   ],
+   "extra": {
+    "aliases": [
+     "coordinate-rotation-digital-computer",
+     "volder",
+     "volder-algorithm",
+     "volder-s",
+     "volder-s-algorithm",
+     "volders",
+     "volders-algorithm"
+    ],
+    "canonicalProblem": "elementary-function-computation"
+   }
+  },
+  {
+   "slug": "kahan-summation-algorithm",
+   "label": "Kahan summation algorithm",
+   "kind": "Term",
+   "problemSlug": "accurate-floating-point-summation",
+   "taxonomy": [
+    "Numerical analysis"
+   ],
+   "extra": {
+    "aliases": [
+     "compensated-summation",
+     "kahan-summation"
+    ],
+    "canonicalProblem": "accurate-floating-point-summation"
+   }
+  },
+  {
+   "slug": "fisher-yates-shuffle",
+   "label": "Fisher-Yates shuffle",
+   "kind": "Term",
+   "problemSlug": "random-permutation-generation",
+   "taxonomy": [
+    "Random generation"
+   ],
+   "extra": {
+    "aliases": [
+     "fisher-yates-knuth-shuffle",
+     "knuth-shuffle"
+    ],
+    "canonicalProblem": "random-permutation-generation"
+   }
+  },
+  {
+   "slug": "reservoir-sampling",
+   "label": "Reservoir sampling",
+   "kind": "Term",
+   "problemSlug": "random-sampling",
+   "taxonomy": [
+    "Random generation",
+    "Streaming"
+   ],
+   "extra": {
+    "aliases": [
+     "algorithm-r"
+    ],
+    "canonicalProblem": "random-sampling"
+   }
+  },
+  {
+   "slug": "de-casteljau-s-algorithm",
+   "label": "De Casteljau's algorithm",
+   "kind": "Term",
+   "problemSlug": "bezier-curve-evaluation",
+   "taxonomy": [
+    "Geometry",
+    "Curves"
+   ],
+   "extra": {
+    "aliases": [
+     "de-casteljau",
+     "de-casteljau-algorithm",
+     "de-casteljau-s",
+     "de-casteljaus",
+     "de-casteljaus-algorithm"
+    ],
+    "canonicalProblem": "bezier-curve-evaluation"
+   }
+  },
+  {
+   "slug": "bresenham-s-line-algorithm",
+   "label": "Bresenham's line algorithm",
+   "kind": "Term",
+   "problemSlug": "line-rasterization",
+   "taxonomy": [
+    "Computer graphics",
+    "Rasterization"
+   ],
+   "extra": {
+    "aliases": [
+     "bresenham",
+     "bresenham-algorithm",
+     "bresenham-s-line",
+     "bresenhams-line",
+     "bresenhams-line-algorithm"
+    ],
+    "canonicalProblem": "line-rasterization",
+    "mathworldUrl": "https://mathworld.wolfram.com/BresenhamsLineAlgorithm.html"
+   }
+  },
+  {
+   "slug": "midpoint-circle-algorithm",
+   "label": "Midpoint circle algorithm",
+   "kind": "Term",
+   "problemSlug": "circle-rasterization",
+   "taxonomy": [
+    "Computer graphics",
+    "Rasterization"
+   ],
+   "extra": {
+    "aliases": [
+     "bresenham-s-circle",
+     "bresenham-s-circle-algorithm",
+     "bresenhams-circle",
+     "bresenhams-circle-algorithm",
+     "midpoint-circle"
+    ],
+    "canonicalProblem": "circle-rasterization"
+   }
+  },
+  {
+   "slug": "xiaolin-wu-s-line-algorithm",
+   "label": "Xiaolin Wu's line algorithm",
+   "kind": "Term",
+   "problemSlug": "antialiased-line-rasterization",
+   "taxonomy": [
+    "Computer graphics",
+    "Rasterization"
+   ],
+   "extra": {
+    "aliases": [
+     "xiaolin-wu-s-line",
+     "xiaolin-wus-line",
+     "xiaolin-wus-line-algorithm"
+    ],
+    "canonicalProblem": "antialiased-line-rasterization"
+   }
+  },
+  {
+   "slug": "marching-cubes",
+   "label": "Marching cubes",
+   "kind": "Term",
+   "problemSlug": "isosurface-extraction",
+   "taxonomy": [
+    "Computer graphics",
+    "Geometry"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "isosurface-extraction"
+   }
+  },
+  {
+   "slug": "marching-squares",
+   "label": "Marching squares",
+   "kind": "Term",
+   "problemSlug": "isocontour-extraction",
+   "taxonomy": [
+    "Computer graphics",
+    "Geometry"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "isocontour-extraction"
+   }
+  },
+  {
+   "slug": "simplex-algorithm",
+   "label": "Simplex algorithm",
+   "kind": "Term",
+   "problemSlug": "linear-programming",
+   "taxonomy": [
+    "Optimization",
+    "Linear programming"
+   ],
+   "extra": {
+    "aliases": [
+     "dantzig-s-simplex",
+     "dantzig-s-simplex-algorithm",
+     "dantzigs-simplex",
+     "dantzigs-simplex-algorithm",
+     "simplex",
+     "simplex-method"
+    ],
+    "canonicalProblem": "linear-programming",
+    "mathworldUrl": "https://mathworld.wolfram.com/SimplexMethod.html"
+   }
+  },
+  {
+   "slug": "interior-point-method",
+   "label": "Interior-point method",
+   "kind": "Term",
+   "problemSlug": "linear-programming",
+   "taxonomy": [
+    "Optimization",
+    "Linear programming"
+   ],
+   "extra": {
+    "aliases": [
+     "barrier",
+     "barrier-method",
+     "interior-point"
+    ],
+    "canonicalProblem": "linear-programming"
+   }
+  },
+  {
+   "slug": "karmarkar-s-algorithm",
+   "label": "Karmarkar's algorithm",
+   "kind": "Term",
+   "problemSlug": "linear-programming",
+   "taxonomy": [
+    "Optimization",
+    "Linear programming"
+   ],
+   "extra": {
+    "aliases": [
+     "karmarkar",
+     "karmarkar-algorithm",
+     "karmarkar-s",
+     "karmarkars",
+     "karmarkars-algorithm"
+    ],
+    "canonicalProblem": "linear-programming"
+   }
+  },
+  {
+   "slug": "gradient-descent",
+   "label": "Gradient descent",
+   "kind": "Term",
+   "problemSlug": "continuous-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Continuous"
+   ],
+   "extra": {
+    "aliases": [
+     "gradient",
+     "gradient-method",
+     "method-of-steepest-descent",
+     "steepest-descent"
+    ],
+    "canonicalProblem": "continuous-optimization",
+    "mathworldUrl": "https://mathworld.wolfram.com/MethodofSteepestDescent.html"
+   }
+  },
+  {
+   "slug": "stochastic-gradient-descent",
+   "label": "Stochastic gradient descent",
+   "kind": "Term",
+   "problemSlug": "continuous-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Continuous",
+    "Machine learning"
+   ],
+   "extra": {
+    "aliases": [
+     "sgd"
+    ],
+    "canonicalProblem": "continuous-optimization"
+   }
+  },
+  {
+   "slug": "adam-optimizer",
+   "label": "Adam optimizer",
+   "kind": "Term",
+   "problemSlug": "continuous-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Machine learning"
+   ],
+   "extra": {
+    "aliases": [
+     "adaptive-moment-estimation"
+    ],
+    "canonicalProblem": "continuous-optimization"
+   }
+  },
+  {
+   "slug": "bfgs",
+   "label": "BFGS",
+   "kind": "Term",
+   "problemSlug": "unconstrained-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Quasi-Newton"
+   ],
+   "extra": {
+    "aliases": [
+     "broyden-fletcher-goldfarb-shanno",
+     "broyden-fletcher-goldfarb-shanno-algorithm",
+     "l-bfgs",
+     "limited-memory-bfgs"
+    ],
+    "canonicalProblem": "unconstrained-optimization"
+   }
+  },
+  {
+   "slug": "nelder-mead-method",
+   "label": "Nelder-Mead method",
+   "kind": "Term",
+   "problemSlug": "derivative-free-optimization",
+   "taxonomy": [
+    "Optimization"
+   ],
+   "extra": {
+    "aliases": [
+     "amoeba",
+     "amoeba-method",
+     "downhill-simplex",
+     "downhill-simplex-method",
+     "nelder-mead"
+    ],
+    "canonicalProblem": "derivative-free-optimization",
+    "mathworldUrl": "https://mathworld.wolfram.com/Nelder-MeadMethod.html"
+   }
+  },
+  {
+   "slug": "levenberg-marquardt-algorithm",
+   "label": "Levenberg-Marquardt algorithm",
+   "kind": "Term",
+   "problemSlug": "nonlinear-least-squares",
+   "taxonomy": [
+    "Optimization"
+   ],
+   "extra": {
+    "aliases": [
+     "damped-least-squares",
+     "levenberg-marquardt",
+     "levenberg-marquardt-method"
+    ],
+    "canonicalProblem": "nonlinear-least-squares",
+    "mathworldUrl": "https://mathworld.wolfram.com/Levenberg-MarquardtMethod.html"
+   }
+  },
+  {
+   "slug": "branch-and-bound",
+   "label": "Branch and bound",
+   "kind": "Term",
+   "problemSlug": "combinatorial-optimization",
+   "taxonomy": [
+    "Optimization",
+    "Combinatorial"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "combinatorial-optimization"
+   }
+  },
+  {
+   "slug": "dynamic-programming",
+   "label": "Dynamic programming",
+   "kind": "Term",
+   "problemSlug": "optimal-substructure-problems",
+   "taxonomy": [
+    "Paradigms"
+   ],
+   "extra": {
+    "aliases": [
+     "dp"
+    ],
+    "canonicalProblem": "optimal-substructure-problems"
+   }
+  },
+  {
+   "slug": "dancing-links",
+   "label": "Dancing Links",
+   "kind": "Term",
+   "problemSlug": "exact-cover",
+   "taxonomy": [
+    "Combinatorial",
+    "Backtracking"
+   ],
+   "extra": {
+    "aliases": [
+     "algorithm-x",
+     "dlx",
+     "knuth-s-algorithm-x",
+     "knuths-algorithm-x"
+    ],
+    "canonicalProblem": "exact-cover"
+   }
+  },
+  {
+   "slug": "rsa",
+   "label": "RSA",
+   "kind": "Term",
+   "problemSlug": "public-key-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Public key"
+   ],
+   "extra": {
+    "aliases": [
+     "rivest-shamir-adleman",
+     "rsa-algorithm",
+     "rsa-cryptosystem",
+     "rsa-encryption"
+    ],
+    "canonicalProblem": "public-key-encryption",
+    "mathworldUrl": "https://mathworld.wolfram.com/RSAEncryption.html"
+   }
+  },
+  {
+   "slug": "diffie-hellman-key-exchange",
+   "label": "Diffie-Hellman key exchange",
+   "kind": "Term",
+   "problemSlug": "key-exchange",
+   "taxonomy": [
+    "Cryptography",
+    "Key exchange"
+   ],
+   "extra": {
+    "aliases": [
+     "dh-key-exchange",
+     "diffie-hellman-merkle-key-exchange"
+    ],
+    "canonicalProblem": "key-exchange"
+   }
+  },
+  {
+   "slug": "elliptic-curve-diffie-hellman",
+   "label": "Elliptic-curve Diffie-Hellman",
+   "kind": "Term",
+   "problemSlug": "key-exchange",
+   "taxonomy": [
+    "Cryptography",
+    "Key exchange"
+   ],
+   "extra": {
+    "aliases": [
+     "ecdh"
+    ],
+    "canonicalProblem": "key-exchange"
+   }
+  },
+  {
+   "slug": "elgamal-encryption",
+   "label": "ElGamal encryption",
+   "kind": "Term",
+   "problemSlug": "public-key-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Public key"
+   ],
+   "extra": {
+    "aliases": [
+     "el-gamal"
+    ],
+    "canonicalProblem": "public-key-encryption"
+   }
+  },
+  {
+   "slug": "advanced-encryption-standard",
+   "label": "Advanced Encryption Standard",
+   "kind": "Term",
+   "problemSlug": "symmetric-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Block ciphers"
+   ],
+   "extra": {
+    "aliases": [
+     "aes",
+     "rijndael"
+    ],
+    "canonicalProblem": "symmetric-encryption"
+   }
+  },
+  {
+   "slug": "data-encryption-standard",
+   "label": "Data Encryption Standard",
+   "kind": "Term",
+   "problemSlug": "symmetric-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Block ciphers"
+   ],
+   "extra": {
+    "aliases": [
+     "des"
+    ],
+    "canonicalProblem": "symmetric-encryption"
+   }
+  },
+  {
+   "slug": "triple-des",
+   "label": "Triple DES",
+   "kind": "Term",
+   "problemSlug": "symmetric-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Block ciphers"
+   ],
+   "extra": {
+    "aliases": [
+     "3des",
+     "tdea",
+     "triple-data-encryption",
+     "triple-data-encryption-algorithm"
+    ],
+    "canonicalProblem": "symmetric-encryption"
+   }
+  },
+  {
+   "slug": "blowfish",
+   "label": "Blowfish",
+   "kind": "Term",
+   "problemSlug": "symmetric-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Block ciphers"
+   ],
+   "extra": {
+    "aliases": [
+     "blowfish-cipher"
+    ],
+    "canonicalProblem": "symmetric-encryption"
+   }
+  },
+  {
+   "slug": "twofish",
+   "label": "Twofish",
+   "kind": "Term",
+   "problemSlug": "symmetric-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Block ciphers"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "symmetric-encryption"
+   }
+  },
+  {
+   "slug": "rc4",
+   "label": "RC4",
+   "kind": "Term",
+   "problemSlug": "stream-cipher-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Stream ciphers"
+   ],
+   "extra": {
+    "aliases": [
+     "arc4",
+     "arcfour",
+     "rivest-cipher-4"
+    ],
+    "canonicalProblem": "stream-cipher-encryption"
+   }
+  },
+  {
+   "slug": "chacha20",
+   "label": "ChaCha20",
+   "kind": "Term",
+   "problemSlug": "stream-cipher-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Stream ciphers"
+   ],
+   "extra": {
+    "aliases": [
+     "chacha"
+    ],
+    "canonicalProblem": "stream-cipher-encryption"
+   }
+  },
+  {
+   "slug": "salsa20",
+   "label": "Salsa20",
+   "kind": "Term",
+   "problemSlug": "stream-cipher-encryption",
+   "taxonomy": [
+    "Cryptography",
+    "Stream ciphers"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "stream-cipher-encryption"
+   }
+  },
+  {
+   "slug": "md5",
+   "label": "MD5",
+   "kind": "Term",
+   "problemSlug": "cryptographic-hashing",
+   "taxonomy": [
+    "Cryptography",
+    "Hash functions"
+   ],
+   "extra": {
+    "aliases": [
+     "message-digest-5"
+    ],
+    "canonicalProblem": "cryptographic-hashing"
+   }
+  },
+  {
+   "slug": "sha-1",
+   "label": "SHA-1",
+   "kind": "Term",
+   "problemSlug": "cryptographic-hashing",
+   "taxonomy": [
+    "Cryptography",
+    "Hash functions"
+   ],
+   "extra": {
+    "aliases": [
+     "secure-hash-algorithm-1"
+    ],
+    "canonicalProblem": "cryptographic-hashing"
+   }
+  },
+  {
+   "slug": "sha-2",
+   "label": "SHA-2",
+   "kind": "Term",
+   "problemSlug": "cryptographic-hashing",
+   "taxonomy": [
+    "Cryptography",
+    "Hash functions"
+   ],
+   "extra": {
+    "aliases": [
+     "secure-hash-algorithm-2",
+     "sha-256",
+     "sha-512"
+    ],
+    "canonicalProblem": "cryptographic-hashing"
+   }
+  },
+  {
+   "slug": "sha-3",
+   "label": "SHA-3",
+   "kind": "Term",
+   "problemSlug": "cryptographic-hashing",
+   "taxonomy": [
+    "Cryptography",
+    "Hash functions"
+   ],
+   "extra": {
+    "aliases": [
+     "keccak"
+    ],
+    "canonicalProblem": "cryptographic-hashing"
+   }
+  },
+  {
+   "slug": "hmac",
+   "label": "HMAC",
+   "kind": "Term",
+   "problemSlug": "message-authentication",
+   "taxonomy": [
+    "Cryptography",
+    "MAC"
+   ],
+   "extra": {
+    "aliases": [
+     "hash-based-message-authentication-code",
+     "keyed-hash-message-authentication-code"
+    ],
+    "canonicalProblem": "message-authentication"
+   }
+  },
+  {
+   "slug": "bcrypt",
+   "label": "bcrypt",
+   "kind": "Term",
+   "problemSlug": "password-hashing",
+   "taxonomy": [
+    "Cryptography",
+    "Password hashing"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "password-hashing"
+   }
+  },
+  {
+   "slug": "scrypt",
+   "label": "scrypt",
+   "kind": "Term",
+   "problemSlug": "password-hashing",
+   "taxonomy": [
+    "Cryptography",
+    "Password hashing"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "password-hashing"
+   }
+  },
+  {
+   "slug": "argon2",
+   "label": "Argon2",
+   "kind": "Term",
+   "problemSlug": "password-hashing",
+   "taxonomy": [
+    "Cryptography",
+    "Password hashing"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "password-hashing"
+   }
+  },
+  {
+   "slug": "pbkdf2",
+   "label": "PBKDF2",
+   "kind": "Term",
+   "problemSlug": "password-hashing",
+   "taxonomy": [
+    "Cryptography",
+    "Password hashing"
+   ],
+   "extra": {
+    "aliases": [
+     "password-based-key-derivation-function-2"
+    ],
+    "canonicalProblem": "password-hashing"
+   }
+  },
+  {
+   "slug": "digital-signature-algorithm",
+   "label": "Digital Signature Algorithm",
+   "kind": "Term",
+   "problemSlug": "digital-signatures",
+   "taxonomy": [
+    "Cryptography",
+    "Signatures"
+   ],
+   "extra": {
+    "aliases": [
+     "digital-signature",
+     "dsa"
+    ],
+    "canonicalProblem": "digital-signatures"
+   }
+  },
+  {
+   "slug": "ecdsa",
+   "label": "ECDSA",
+   "kind": "Term",
+   "problemSlug": "digital-signatures",
+   "taxonomy": [
+    "Cryptography",
+    "Signatures"
+   ],
+   "extra": {
+    "aliases": [
+     "elliptic-curve-digital-signature",
+     "elliptic-curve-digital-signature-algorithm"
+    ],
+    "canonicalProblem": "digital-signatures"
+   }
+  },
+  {
+   "slug": "eddsa",
+   "label": "EdDSA",
+   "kind": "Term",
+   "problemSlug": "digital-signatures",
+   "taxonomy": [
+    "Cryptography",
+    "Signatures"
+   ],
+   "extra": {
+    "aliases": [
+     "ed25519",
+     "edwards-curve-digital-signature",
+     "edwards-curve-digital-signature-algorithm"
+    ],
+    "canonicalProblem": "digital-signatures"
+   }
+  },
+  {
+   "slug": "huffman-coding",
+   "label": "Huffman coding",
+   "kind": "Term",
+   "problemSlug": "entropy-coding",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "huffman",
+     "huffman-algorithm",
+     "huffman-code",
+     "huffman-encoding",
+     "huffman-s",
+     "huffman-s-algorithm",
+     "huffmans",
+     "huffmans-algorithm"
+    ],
+    "canonicalProblem": "entropy-coding",
+    "mathworldUrl": "https://mathworld.wolfram.com/HuffmanCoding.html"
+   }
+  },
+  {
+   "slug": "arithmetic-coding",
+   "label": "Arithmetic coding",
+   "kind": "Term",
+   "problemSlug": "entropy-coding",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "arithmetic-encoding"
+    ],
+    "canonicalProblem": "entropy-coding"
+   }
+  },
+  {
+   "slug": "shannon-fano-coding",
+   "label": "Shannon-Fano coding",
+   "kind": "Term",
+   "problemSlug": "entropy-coding",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "entropy-coding"
+   }
+  },
+  {
+   "slug": "lz77",
+   "label": "LZ77",
+   "kind": "Term",
+   "problemSlug": "dictionary-compression",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "lempel-ziv-77",
+     "lz1"
+    ],
+    "canonicalProblem": "dictionary-compression"
+   }
+  },
+  {
+   "slug": "lz78",
+   "label": "LZ78",
+   "kind": "Term",
+   "problemSlug": "dictionary-compression",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "lempel-ziv-78",
+     "lz2"
+    ],
+    "canonicalProblem": "dictionary-compression"
+   }
+  },
+  {
+   "slug": "lempel-ziv-welch",
+   "label": "Lempel-Ziv-Welch",
+   "kind": "Term",
+   "problemSlug": "dictionary-compression",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "lzw",
+     "lzw-compression"
+    ],
+    "canonicalProblem": "dictionary-compression"
+   }
+  },
+  {
+   "slug": "deflate",
+   "label": "DEFLATE",
+   "kind": "Term",
+   "problemSlug": "lossless-compression",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "deflate-compression"
+    ],
+    "canonicalProblem": "lossless-compression"
+   }
+  },
+  {
+   "slug": "lzma",
+   "label": "LZMA",
+   "kind": "Term",
+   "problemSlug": "lossless-compression",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "lempel-ziv-markov-chain",
+     "lempel-ziv-markov-chain-algorithm"
+    ],
+    "canonicalProblem": "lossless-compression"
+   }
+  },
+  {
+   "slug": "run-length-encoding",
+   "label": "Run-length encoding",
+   "kind": "Term",
+   "problemSlug": "lossless-compression",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "rle"
+    ],
+    "canonicalProblem": "lossless-compression"
+   }
+  },
+  {
+   "slug": "zstandard",
+   "label": "Zstandard",
+   "kind": "Term",
+   "problemSlug": "lossless-compression",
+   "taxonomy": [
+    "Compression"
+   ],
+   "extra": {
+    "aliases": [
+     "zstd"
+    ],
+    "canonicalProblem": "lossless-compression"
+   }
+  },
+  {
+   "slug": "cyclic-redundancy-check",
+   "label": "Cyclic redundancy check",
+   "kind": "Term",
+   "problemSlug": "error-detection",
+   "taxonomy": [
+    "Coding theory"
+   ],
+   "extra": {
+    "aliases": [
+     "crc",
+     "crc-32"
+    ],
+    "canonicalProblem": "error-detection"
+   }
+  },
+  {
+   "slug": "reed-solomon-error-correction",
+   "label": "Reed-Solomon error correction",
+   "kind": "Term",
+   "problemSlug": "error-correction",
+   "taxonomy": [
+    "Coding theory"
+   ],
+   "extra": {
+    "aliases": [
+     "reed-solomon-codes"
+    ],
+    "canonicalProblem": "error-correction"
+   }
+  },
+  {
+   "slug": "hamming-code",
+   "label": "Hamming code",
+   "kind": "Term",
+   "problemSlug": "error-correction",
+   "taxonomy": [
+    "Coding theory"
+   ],
+   "extra": {
+    "aliases": [
+     "hamming-7-4"
+    ],
+    "canonicalProblem": "error-correction"
+   }
+  },
+  {
+   "slug": "luhn-algorithm",
+   "label": "Luhn algorithm",
+   "kind": "Term",
+   "problemSlug": "checksum-validation",
+   "taxonomy": [
+    "Coding theory",
+    "Checksums"
+   ],
+   "extra": {
+    "aliases": [
+     "luhn",
+     "luhn-formula",
+     "mod-10",
+     "mod-10-algorithm"
+    ],
+    "canonicalProblem": "checksum-validation"
+   }
+  },
+  {
+   "slug": "k-means-clustering",
+   "label": "k-means clustering",
+   "kind": "Term",
+   "problemSlug": "clustering",
+   "taxonomy": [
+    "Machine learning",
+    "Clustering"
+   ],
+   "extra": {
+    "aliases": [
+     "k-means",
+     "k-means-clustering-algorithm",
+     "kmeans",
+     "lloyd",
+     "lloyd-algorithm",
+     "lloyd-s",
+     "lloyd-s-algorithm",
+     "lloyds",
+     "lloyds-algorithm"
+    ],
+    "canonicalProblem": "clustering",
+    "mathworldUrl": "https://mathworld.wolfram.com/K-MeansClusteringAlgorithm.html"
+   }
+  },
+  {
+   "slug": "k-nearest-neighbors",
+   "label": "k-nearest neighbors",
+   "kind": "Term",
+   "problemSlug": "classification",
+   "taxonomy": [
+    "Machine learning",
+    "Classification"
+   ],
+   "extra": {
+    "aliases": [
+     "k-nn",
+     "knn",
+     "nearest-neighbor-classification"
+    ],
+    "canonicalProblem": "classification"
+   }
+  },
+  {
+   "slug": "naive-bayes-classifier",
+   "label": "Naive Bayes classifier",
+   "kind": "Term",
+   "problemSlug": "classification",
+   "taxonomy": [
+    "Machine learning",
+    "Classification"
+   ],
+   "extra": {
+    "aliases": [
+     "naive-bayes"
+    ],
+    "canonicalProblem": "classification"
+   }
+  },
+  {
+   "slug": "id3-algorithm",
+   "label": "ID3 algorithm",
+   "kind": "Term",
+   "problemSlug": "decision-tree-learning",
+   "taxonomy": [
+    "Machine learning",
+    "Decision trees"
+   ],
+   "extra": {
+    "aliases": [
+     "id3",
+     "iterative-dichotomiser-3"
+    ],
+    "canonicalProblem": "decision-tree-learning"
+   }
+  },
+  {
+   "slug": "c4-5-algorithm",
+   "label": "C4.5 algorithm",
+   "kind": "Term",
+   "problemSlug": "decision-tree-learning",
+   "taxonomy": [
+    "Machine learning",
+    "Decision trees"
+   ],
+   "extra": {
+    "aliases": [
+     "c4-5"
+    ],
+    "canonicalProblem": "decision-tree-learning"
+   }
+  },
+  {
+   "slug": "cart",
+   "label": "CART",
+   "kind": "Term",
+   "problemSlug": "decision-tree-learning",
+   "taxonomy": [
+    "Machine learning",
+    "Decision trees"
+   ],
+   "extra": {
+    "aliases": [
+     "classification-and-regression-trees"
+    ],
+    "canonicalProblem": "decision-tree-learning"
+   }
+  },
+  {
+   "slug": "random-forest",
+   "label": "Random forest",
+   "kind": "Term",
+   "problemSlug": "ensemble-classification",
+   "taxonomy": [
+    "Machine learning",
+    "Ensembles"
+   ],
+   "extra": {
+    "aliases": [
+     "random-decision-forests"
+    ],
+    "canonicalProblem": "ensemble-classification"
+   }
+  },
+  {
+   "slug": "support-vector-machine",
+   "label": "Support vector machine",
+   "kind": "Term",
+   "problemSlug": "classification",
+   "taxonomy": [
+    "Machine learning",
+    "Classification"
+   ],
+   "extra": {
+    "aliases": [
+     "support-vector-network",
+     "svm"
+    ],
+    "canonicalProblem": "classification"
+   }
+  },
+  {
+   "slug": "sequential-minimal-optimization",
+   "label": "Sequential minimal optimization",
+   "kind": "Term",
+   "problemSlug": "support-vector-machine-training",
+   "taxonomy": [
+    "Machine learning",
+    "Optimization"
+   ],
+   "extra": {
+    "aliases": [
+     "smo"
+    ],
+    "canonicalProblem": "support-vector-machine-training"
+   }
+  },
+  {
+   "slug": "perceptron",
+   "label": "Perceptron",
+   "kind": "Term",
+   "problemSlug": "binary-classification",
+   "taxonomy": [
+    "Machine learning",
+    "Neural networks"
+   ],
+   "extra": {
+    "aliases": [
+     "perceptron-learning",
+     "perceptron-learning-algorithm"
+    ],
+    "canonicalProblem": "binary-classification"
+   }
+  },
+  {
+   "slug": "backpropagation",
+   "label": "Backpropagation",
+   "kind": "Term",
+   "problemSlug": "neural-network-training",
+   "taxonomy": [
+    "Machine learning",
+    "Neural networks"
+   ],
+   "extra": {
+    "aliases": [
+     "backprop",
+     "backward-propagation-of-errors"
+    ],
+    "canonicalProblem": "neural-network-training"
+   }
+  },
+  {
+   "slug": "ordinary-least-squares",
+   "label": "Ordinary least squares",
+   "kind": "Term",
+   "problemSlug": "linear-regression",
+   "taxonomy": [
+    "Statistics",
+    "Regression"
+   ],
+   "extra": {
+    "aliases": [
+     "linear-least-squares-regression",
+     "ols"
+    ],
+    "canonicalProblem": "linear-regression"
+   }
+  },
+  {
+   "slug": "logistic-regression",
+   "label": "Logistic regression",
+   "kind": "Term",
+   "problemSlug": "classification",
+   "taxonomy": [
+    "Machine learning",
+    "Statistics"
+   ],
+   "extra": {
+    "aliases": [
+     "logit-regression"
+    ],
+    "canonicalProblem": "classification"
+   }
+  },
+  {
+   "slug": "expectation-maximization-algorithm",
+   "label": "Expectation-maximization algorithm",
+   "kind": "Term",
+   "problemSlug": "maximum-likelihood-estimation",
+   "taxonomy": [
+    "Statistics",
+    "Machine learning"
+   ],
+   "extra": {
+    "aliases": [
+     "em",
+     "em-algorithm",
+     "expectation-maximization"
+    ],
+    "canonicalProblem": "maximum-likelihood-estimation"
+   }
+  },
+  {
+   "slug": "principal-component-analysis",
+   "label": "Principal component analysis",
+   "kind": "Term",
+   "problemSlug": "dimensionality-reduction",
+   "taxonomy": [
+    "Machine learning",
+    "Statistics"
+   ],
+   "extra": {
+    "aliases": [
+     "karhunen-loeve-transform",
+     "pca"
+    ],
+    "canonicalProblem": "dimensionality-reduction"
+   }
+  },
+  {
+   "slug": "t-sne",
+   "label": "t-SNE",
+   "kind": "Term",
+   "problemSlug": "dimensionality-reduction",
+   "taxonomy": [
+    "Machine learning",
+    "Visualization"
+   ],
+   "extra": {
+    "aliases": [
+     "t-distributed-stochastic-neighbor-embedding"
+    ],
+    "canonicalProblem": "dimensionality-reduction"
+   }
+  },
+  {
+   "slug": "dbscan",
+   "label": "DBSCAN",
+   "kind": "Term",
+   "problemSlug": "clustering",
+   "taxonomy": [
+    "Machine learning",
+    "Clustering"
+   ],
+   "extra": {
+    "aliases": [
+     "density-based-spatial-clustering-of-applications-with-noise"
+    ],
+    "canonicalProblem": "clustering"
+   }
+  },
+  {
+   "slug": "hierarchical-clustering",
+   "label": "Hierarchical clustering",
+   "kind": "Term",
+   "problemSlug": "clustering",
+   "taxonomy": [
+    "Machine learning",
+    "Clustering"
+   ],
+   "extra": {
+    "aliases": [
+     "agglomerative-clustering",
+     "divisive-clustering"
+    ],
+    "canonicalProblem": "clustering"
+   }
+  },
+  {
+   "slug": "adaboost",
+   "label": "AdaBoost",
+   "kind": "Term",
+   "problemSlug": "ensemble-classification",
+   "taxonomy": [
+    "Machine learning",
+    "Ensembles"
+   ],
+   "extra": {
+    "aliases": [
+     "adaptive-boosting"
+    ],
+    "canonicalProblem": "ensemble-classification"
+   }
+  },
+  {
+   "slug": "gradient-boosting",
+   "label": "Gradient boosting",
+   "kind": "Term",
+   "problemSlug": "ensemble-classification",
+   "taxonomy": [
+    "Machine learning",
+    "Ensembles"
+   ],
+   "extra": {
+    "aliases": [
+     "gbm",
+     "gradient-boosted-trees",
+     "gradient-boosting-machine"
+    ],
+    "canonicalProblem": "ensemble-classification"
+   }
+  },
+  {
+   "slug": "q-learning",
+   "label": "Q-learning",
+   "kind": "Term",
+   "problemSlug": "reinforcement-learning",
+   "taxonomy": [
+    "Machine learning",
+    "Reinforcement learning"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "reinforcement-learning"
+   }
+  },
+  {
+   "slug": "apriori-algorithm",
+   "label": "Apriori algorithm",
+   "kind": "Term",
+   "problemSlug": "association-rule-mining",
+   "taxonomy": [
+    "Machine learning",
+    "Data mining"
+   ],
+   "extra": {
+    "aliases": [
+     "apriori"
+    ],
+    "canonicalProblem": "association-rule-mining"
+   }
+  },
+  {
+   "slug": "baum-welch-algorithm",
+   "label": "Baum-Welch algorithm",
+   "kind": "Term",
+   "problemSlug": "hidden-markov-model-parameter-estimation",
+   "taxonomy": [
+    "Statistics",
+    "HMM"
+   ],
+   "extra": {
+    "aliases": [
+     "baum-welch"
+    ],
+    "canonicalProblem": "hidden-markov-model-parameter-estimation"
+   }
+  },
+  {
+   "slug": "forward-backward-algorithm",
+   "label": "Forward-backward algorithm",
+   "kind": "Term",
+   "problemSlug": "hidden-markov-model-inference",
+   "taxonomy": [
+    "Statistics",
+    "HMM"
+   ],
+   "extra": {
+    "aliases": [
+     "forward-backward"
+    ],
+    "canonicalProblem": "hidden-markov-model-inference"
+   }
+  },
+  {
+   "slug": "kalman-filter",
+   "label": "Kalman filter",
+   "kind": "Term",
+   "problemSlug": "state-estimation",
+   "taxonomy": [
+    "Control",
+    "Estimation"
+   ],
+   "extra": {
+    "aliases": [
+     "linear-quadratic-estimation"
+    ],
+    "canonicalProblem": "state-estimation"
+   }
+  },
+  {
+   "slug": "particle-filter",
+   "label": "Particle filter",
+   "kind": "Term",
+   "problemSlug": "state-estimation",
+   "taxonomy": [
+    "Control",
+    "Estimation"
+   ],
+   "extra": {
+    "aliases": [
+     "sequential-monte-carlo"
+    ],
+    "canonicalProblem": "state-estimation"
+   }
+  },
+  {
+   "slug": "ransac",
+   "label": "RANSAC",
+   "kind": "Term",
+   "problemSlug": "robust-model-fitting",
+   "taxonomy": [
+    "Computer vision",
+    "Estimation"
+   ],
+   "extra": {
+    "aliases": [
+     "random-sample-consensus"
+    ],
+    "canonicalProblem": "robust-model-fitting"
+   }
+  },
+  {
+   "slug": "word2vec",
+   "label": "Word2vec",
+   "kind": "Term",
+   "problemSlug": "word-embedding",
+   "taxonomy": [
+    "Machine learning",
+    "NLP"
+   ],
+   "extra": {
+    "aliases": [
+     "cbow",
+     "skip-gram",
+     "word-to-vec"
+    ],
+    "canonicalProblem": "word-embedding"
+   }
+  },
+  {
+   "slug": "graham-scan",
+   "label": "Graham scan",
+   "kind": "Term",
+   "problemSlug": "convex-hull",
+   "taxonomy": [
+    "Geometry",
+    "Convex hulls"
+   ],
+   "extra": {
+    "aliases": [
+     "graham-s-scan",
+     "grahams-scan"
+    ],
+    "canonicalProblem": "convex-hull"
+   }
+  },
+  {
+   "slug": "jarvis-march",
+   "label": "Jarvis march",
+   "kind": "Term",
+   "problemSlug": "convex-hull",
+   "taxonomy": [
+    "Geometry",
+    "Convex hulls"
+   ],
+   "extra": {
+    "aliases": [
+     "gift-wrapping",
+     "gift-wrapping-algorithm"
+    ],
+    "canonicalProblem": "convex-hull"
+   }
+  },
+  {
+   "slug": "chan-s-algorithm",
+   "label": "Chan's algorithm",
+   "kind": "Term",
+   "problemSlug": "convex-hull",
+   "taxonomy": [
+    "Geometry",
+    "Convex hulls"
+   ],
+   "extra": {
+    "aliases": [
+     "chan",
+     "chan-algorithm",
+     "chan-s",
+     "chans",
+     "chans-algorithm"
+    ],
+    "canonicalProblem": "convex-hull"
+   }
+  },
+  {
+   "slug": "quickhull",
+   "label": "Quickhull",
+   "kind": "Term",
+   "problemSlug": "convex-hull",
+   "taxonomy": [
+    "Geometry",
+    "Convex hulls"
+   ],
+   "extra": {
+    "aliases": [
+     "quick-hull"
+    ],
+    "canonicalProblem": "convex-hull"
+   }
+  },
+  {
+   "slug": "andrew-s-monotone-chain-algorithm",
+   "label": "Andrew's monotone chain algorithm",
+   "kind": "Term",
+   "problemSlug": "convex-hull",
+   "taxonomy": [
+    "Geometry",
+    "Convex hulls"
+   ],
+   "extra": {
+    "aliases": [
+     "andrew-s-monotone-chain",
+     "andrews-monotone-chain",
+     "andrews-monotone-chain-algorithm",
+     "monotone-chain",
+     "monotone-chain-algorithm"
+    ],
+    "canonicalProblem": "convex-hull"
+   }
+  },
+  {
+   "slug": "fortune-s-algorithm",
+   "label": "Fortune's algorithm",
+   "kind": "Term",
+   "problemSlug": "voronoi-diagram-construction",
+   "taxonomy": [
+    "Geometry",
+    "Voronoi"
+   ],
+   "extra": {
+    "aliases": [
+     "fortune",
+     "fortune-algorithm",
+     "fortune-s",
+     "fortunes",
+     "fortunes-algorithm"
+    ],
+    "canonicalProblem": "voronoi-diagram-construction"
+   }
+  },
+  {
+   "slug": "bowyer-watson-algorithm",
+   "label": "Bowyer-Watson algorithm",
+   "kind": "Term",
+   "problemSlug": "delaunay-triangulation",
+   "taxonomy": [
+    "Geometry",
+    "Triangulation"
+   ],
+   "extra": {
+    "aliases": [
+     "bowyer-watson"
+    ],
+    "canonicalProblem": "delaunay-triangulation"
+   }
+  },
+  {
+   "slug": "bentley-ottmann-algorithm",
+   "label": "Bentley-Ottmann algorithm",
+   "kind": "Term",
+   "problemSlug": "line-segment-intersection",
+   "taxonomy": [
+    "Geometry",
+    "Intersection"
+   ],
+   "extra": {
+    "aliases": [
+     "bentley-ottmann"
+    ],
+    "canonicalProblem": "line-segment-intersection"
+   }
+  },
+  {
+   "slug": "ray-casting-algorithm",
+   "label": "Ray casting algorithm",
+   "kind": "Term",
+   "problemSlug": "point-in-polygon",
+   "taxonomy": [
+    "Geometry"
+   ],
+   "extra": {
+    "aliases": [
+     "crossing-number",
+     "crossing-number-algorithm",
+     "even-odd-rule",
+     "even-odd-rule-algorithm",
+     "ray-casting"
+    ],
+    "canonicalProblem": "point-in-polygon"
+   }
+  },
+  {
+   "slug": "ramer-douglas-peucker-algorithm",
+   "label": "Ramer-Douglas-Peucker algorithm",
+   "kind": "Term",
+   "problemSlug": "polyline-simplification",
+   "taxonomy": [
+    "Geometry"
+   ],
+   "extra": {
+    "aliases": [
+     "douglas-peucker",
+     "douglas-peucker-algorithm",
+     "iterative-end-point-fit",
+     "iterative-end-point-fit-algorithm",
+     "ramer-douglas-peucker"
+    ],
+    "canonicalProblem": "polyline-simplification"
+   }
+  },
+  {
+   "slug": "bloom-filter",
+   "label": "Bloom filter",
+   "kind": "Term",
+   "problemSlug": "approximate-set-membership",
+   "taxonomy": [
+    "Data structures",
+    "Probabilistic"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "approximate-set-membership"
+   }
+  },
+  {
+   "slug": "hyperloglog",
+   "label": "HyperLogLog",
+   "kind": "Term",
+   "problemSlug": "cardinality-estimation",
+   "taxonomy": [
+    "Streaming",
+    "Probabilistic"
+   ],
+   "extra": {
+    "aliases": [
+     "hyper-log-log"
+    ],
+    "canonicalProblem": "cardinality-estimation"
+   }
+  },
+  {
+   "slug": "minhash",
+   "label": "MinHash",
+   "kind": "Term",
+   "problemSlug": "set-similarity-estimation",
+   "taxonomy": [
+    "Streaming",
+    "Probabilistic"
+   ],
+   "extra": {
+    "aliases": [
+     "min-wise-independent-permutations"
+    ],
+    "canonicalProblem": "set-similarity-estimation"
+   }
+  },
+  {
+   "slug": "count-min-sketch",
+   "label": "Count-min sketch",
+   "kind": "Term",
+   "problemSlug": "frequency-estimation",
+   "taxonomy": [
+    "Streaming",
+    "Probabilistic"
+   ],
+   "extra": {
+    "aliases": [
+     "cm-sketch"
+    ],
+    "canonicalProblem": "frequency-estimation"
+   }
+  },
+  {
+   "slug": "consistent-hashing",
+   "label": "Consistent hashing",
+   "kind": "Term",
+   "problemSlug": "distributed-hashing",
+   "taxonomy": [
+    "Distributed systems"
+   ],
+   "extra": {
+    "aliases": [],
+    "canonicalProblem": "distributed-hashing"
+   }
+  },
+  {
+   "slug": "paxos",
+   "label": "Paxos",
+   "kind": "Term",
+   "problemSlug": "distributed-consensus",
+   "taxonomy": [
+    "Distributed systems",
+    "Consensus"
+   ],
+   "extra": {
+    "aliases": [
+     "paxos-consensus",
+     "paxos-consensus-algorithm"
+    ],
+    "canonicalProblem": "distributed-consensus"
+   }
+  },
+  {
+   "slug": "raft",
+   "label": "Raft",
+   "kind": "Term",
+   "problemSlug": "distributed-consensus",
+   "taxonomy": [
+    "Distributed systems",
+    "Consensus"
+   ],
+   "extra": {
+    "aliases": [
+     "raft-consensus",
+     "raft-consensus-algorithm"
+    ],
+    "canonicalProblem": "distributed-consensus"
+   }
+  },
+  {
+   "slug": "lamport-timestamps",
+   "label": "Lamport timestamps",
+   "kind": "Term",
+   "problemSlug": "event-ordering",
+   "taxonomy": [
+    "Distributed systems"
+   ],
+   "extra": {
+    "aliases": [
+     "lamport-clocks",
+     "logical-clocks",
+     "logical-clocks-algorithm"
+    ],
+    "canonicalProblem": "event-ordering"
+   }
+  },
+  {
+   "slug": "chandy-lamport-algorithm",
+   "label": "Chandy-Lamport algorithm",
+   "kind": "Term",
+   "problemSlug": "distributed-snapshots",
+   "taxonomy": [
+    "Distributed systems"
+   ],
+   "extra": {
+    "aliases": [
+     "chandy-lamport",
+     "distributed-snapshot",
+     "distributed-snapshot-algorithm"
+    ],
+    "canonicalProblem": "distributed-snapshots"
+   }
+  },
+  {
+   "slug": "banker-s-algorithm",
+   "label": "Banker's algorithm",
+   "kind": "Term",
+   "problemSlug": "deadlock-avoidance",
+   "taxonomy": [
+    "Operating systems"
+   ],
+   "extra": {
+    "aliases": [
+     "banker",
+     "banker-algorithm",
+     "banker-s",
+     "bankers",
+     "bankers-algorithm",
+     "deadlock-avoidance",
+     "deadlock-avoidance-algorithm"
+    ],
+    "canonicalProblem": "deadlock-avoidance"
+   }
+  },
+  {
+   "slug": "round-robin-scheduling",
+   "label": "Round-robin scheduling",
+   "kind": "Term",
+   "problemSlug": "process-scheduling",
+   "taxonomy": [
+    "Operating systems",
+    "Scheduling"
+   ],
+   "extra": {
+    "aliases": [
+     "round-robin"
+    ],
+    "canonicalProblem": "process-scheduling"
+   }
+  },
+  {
+   "slug": "lru-cache-replacement",
+   "label": "LRU cache replacement",
+   "kind": "Term",
+   "problemSlug": "cache-replacement",
+   "taxonomy": [
+    "Operating systems",
+    "Caching"
+   ],
+   "extra": {
+    "aliases": [
+     "least-recently-used",
+     "lru",
+     "lru-algorithm"
+    ],
+    "canonicalProblem": "cache-replacement"
+   }
+  },
+  {
+   "slug": "token-bucket",
+   "label": "Token bucket",
+   "kind": "Term",
+   "problemSlug": "rate-limiting",
+   "taxonomy": [
+    "Networking"
+   ],
+   "extra": {
+    "aliases": [
+     "token-bucket-algorithm"
+    ],
+    "canonicalProblem": "rate-limiting"
+   }
+  },
+  {
+   "slug": "leaky-bucket",
+   "label": "Leaky bucket",
+   "kind": "Term",
+   "problemSlug": "rate-limiting",
+   "taxonomy": [
+    "Networking"
+   ],
+   "extra": {
+    "aliases": [
+     "leaky-bucket-algorithm"
+    ],
+    "canonicalProblem": "rate-limiting"
+   }
+  },
+  {
+   "slug": "nagle-s-algorithm",
+   "label": "Nagle's algorithm",
+   "kind": "Term",
+   "problemSlug": "small-packet-coalescing",
+   "taxonomy": [
+    "Networking"
+   ],
+   "extra": {
+    "aliases": [
+     "nagle",
+     "nagle-algorithm",
+     "nagle-s",
+     "nagles",
+     "nagles-algorithm"
+    ],
+    "canonicalProblem": "small-packet-coalescing"
+   }
+  },
+  {
+   "slug": "exponential-backoff",
+   "label": "Exponential backoff",
+   "kind": "Term",
+   "problemSlug": "contention-resolution",
+   "taxonomy": [
+    "Networking"
+   ],
+   "extra": {
+    "aliases": [
+     "binary-exponential-backoff"
+    ],
+    "canonicalProblem": "contention-resolution"
+   }
+  },
+  {
+   "slug": "algorithm",
+   "label": "Algorithm",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/Algorithm.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/Algorithm.html"
+   }
+  },
+  {
+   "slug": "archimedes-algorithm",
+   "label": "Archimedes Algorithm",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/ArchimedesAlgorithm.html",
+   "extra": {
+    "aliases": [
+     "archimedes"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/ArchimedesAlgorithm.html"
+   }
+  },
+  {
+   "slug": "archimedes-recurrence-formula",
+   "label": "Archimedes' Recurrence Formula",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/ArchimedesRecurrenceFormula.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/ArchimedesRecurrenceFormula.html"
+   }
+  },
+  {
+   "slug": "backward-stability",
+   "label": "Backward Stability",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/BackwardStability.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/BackwardStability.html"
+   }
+  },
+  {
+   "slug": "computable-function",
+   "label": "Computable Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/ComputableFunction.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/ComputableFunction.html"
+   }
+  },
+  {
+   "slug": "digit-extraction-algorithm",
+   "label": "Digit-Extraction Algorithm",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/Digit-ExtractionAlgorithm.html",
+   "extra": {
+    "aliases": [
+     "digit-extraction"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/Digit-ExtractionAlgorithm.html"
+   }
+  },
+  {
+   "slug": "greedy-algorithm",
+   "label": "Greedy Algorithm",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/GreedyAlgorithm.html",
+   "extra": {
+    "aliases": [
+     "greedy"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/GreedyAlgorithm.html"
+   }
+  },
+  {
+   "slug": "iterated-map",
+   "label": "Iterated Map",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/IteratedMap.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/IteratedMap.html"
+   }
+  },
+  {
+   "slug": "iteration",
+   "label": "Iteration",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/Iteration.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/Iteration.html"
+   }
+  },
+  {
+   "slug": "newton-s-iteration",
+   "label": "Newton's Iteration",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/NewtonsIteration.html",
+   "extra": {
+    "aliases": [
+     "newtons-iteration"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/NewtonsIteration.html"
+   }
+  },
+  {
+   "slug": "numerical-stability",
+   "label": "Numerical Stability",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/NumericalStability.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/NumericalStability.html"
+   }
+  },
+  {
+   "slug": "program",
+   "label": "Program",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/Program.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/Program.html"
+   }
+  },
+  {
+   "slug": "quasi-monte-carlo-method",
+   "label": "Quasi-Monte Carlo Method",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/Quasi-MonteCarloMethod.html",
+   "extra": {
+    "aliases": [
+     "quasi-monte-carlo"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/Quasi-MonteCarloMethod.html"
+   }
+  },
+  {
+   "slug": "quotient-difference-algorithm",
+   "label": "Quotient-Difference Algorithm",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/Quotient-DifferenceAlgorithm.html",
+   "extra": {
+    "aliases": [
+     "quotient-difference"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/Quotient-DifferenceAlgorithm.html"
+   }
+  },
+  {
+   "slug": "schrage-s-algorithm",
+   "label": "Schrage's Algorithm",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/SchragesAlgorithm.html",
+   "extra": {
+    "aliases": [
+     "schrage",
+     "schrage-algorithm",
+     "schrage-s",
+     "schrages",
+     "schrages-algorithm"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/SchragesAlgorithm.html"
+   }
+  },
+  {
+   "slug": "spigot-algorithm",
+   "label": "Spigot Algorithm",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/SpigotAlgorithm.html",
+   "extra": {
+    "aliases": [
+     "spigot"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/SpigotAlgorithm.html"
+   }
+  },
+  {
+   "slug": "trapdoor-one-way-function",
+   "label": "Trapdoor One-Way Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/TrapdoorOne-WayFunction.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/TrapdoorOne-WayFunction.html"
+   }
+  },
+  {
+   "slug": "trapdoor-one-way-hash-function",
+   "label": "Trapdoor One-Way Hash Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "General Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/TrapdoorOne-WayHashFunction.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/TrapdoorOne-WayHashFunction.html"
+   }
+  },
+  {
+   "slug": "bit-complexity",
+   "label": "Bit Complexity",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/BitComplexity.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/BitComplexity.html"
+   }
+  },
+  {
+   "slug": "bit-length",
+   "label": "Bit Length",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/BitLength.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/BitLength.html"
+   }
+  },
+  {
+   "slug": "closest-vector-problem",
+   "label": "Closest Vector Problem",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/ClosestVectorProblem.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/ClosestVectorProblem.html"
+   }
+  },
+  {
+   "slug": "complexity-theory",
+   "label": "Complexity Theory",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/ComplexityTheory.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/ComplexityTheory.html"
+   }
+  },
+  {
+   "slug": "exhaustive-search",
+   "label": "Exhaustive Search",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/ExhaustiveSearch.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/ExhaustiveSearch.html"
+   }
+  },
+  {
+   "slug": "graph-isomorphism-complete",
+   "label": "Graph Isomorphism Complete",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/GraphIsomorphismComplete.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/GraphIsomorphismComplete.html"
+   }
+  },
+  {
+   "slug": "kolmogorov-complexity",
+   "label": "Kolmogorov Complexity",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/KolmogorovComplexity.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/KolmogorovComplexity.html"
+   }
+  },
+  {
+   "slug": "np-complete-problem",
+   "label": "NP-Complete Problem",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/NP-CompleteProblem.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/NP-CompleteProblem.html"
+   }
+  },
+  {
+   "slug": "np-hard-problem",
+   "label": "NP-Hard Problem",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/NP-HardProblem.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/NP-HardProblem.html"
+   }
+  },
+  {
+   "slug": "np-problem",
+   "label": "NP-Problem",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/NP-Problem.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/NP-Problem.html"
+   }
+  },
+  {
+   "slug": "p-problem",
+   "label": "P-Problem",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/P-Problem.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/P-Problem.html"
+   }
+  },
+  {
+   "slug": "p-versus-np-problem",
+   "label": "P Versus NP Problem",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/PVersusNPProblem.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/PVersusNPProblem.html"
+   }
+  },
+  {
+   "slug": "polynomial-time",
+   "label": "Polynomial Time",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/PolynomialTime.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/PolynomialTime.html"
+   }
+  },
+  {
+   "slug": "projection-games-conjecture",
+   "label": "Projection Games Conjecture",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/ProjectionGamesConjecture.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/ProjectionGamesConjecture.html"
+   }
+  },
+  {
+   "slug": "syndrome-decoding-problem",
+   "label": "Syndrome Decoding Problem",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Complexity of Algorithms"
+   ],
+   "url": "https://mathworld.wolfram.com/SyndromeDecodingProblem.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/SyndromeDecodingProblem.html"
+   }
+  },
+  {
+   "slug": "ackermann-function",
+   "label": "Ackermann Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/AckermannFunction.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/AckermannFunction.html"
+   }
+  },
+  {
+   "slug": "ackermann-number",
+   "label": "Ackermann Number",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/AckermannNumber.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/AckermannNumber.html"
+   }
+  },
+  {
+   "slug": "general-recursive-function",
+   "label": "General Recursive Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/GeneralRecursiveFunction.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/GeneralRecursiveFunction.html"
+   }
+  },
+  {
+   "slug": "mccarthy-91-function",
+   "label": "McCarthy 91-Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/McCarthy91-Function.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/McCarthy91-Function.html"
+   }
+  },
+  {
+   "slug": "primitive-recursive-function",
+   "label": "Primitive Recursive Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/PrimitiveRecursiveFunction.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/PrimitiveRecursiveFunction.html"
+   }
+  },
+  {
+   "slug": "recurrence-plot",
+   "label": "Recurrence Plot",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/RecurrencePlot.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/RecurrencePlot.html"
+   }
+  },
+  {
+   "slug": "recursion",
+   "label": "Recursion",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/Recursion.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/Recursion.html"
+   }
+  },
+  {
+   "slug": "recursive-function",
+   "label": "Recursive Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/RecursiveFunction.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/RecursiveFunction.html"
+   }
+  },
+  {
+   "slug": "recursive-sequence",
+   "label": "Recursive Sequence",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/RecursiveSequence.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/RecursiveSequence.html"
+   }
+  },
+  {
+   "slug": "self-recursion",
+   "label": "Self-Recursion",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/Self-Recursion.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/Self-Recursion.html"
+   }
+  },
+  {
+   "slug": "tak-function",
+   "label": "TAK Function",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/TAKFunction.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/TAKFunction.html"
+   }
+  },
+  {
+   "slug": "takeuchi-number",
+   "label": "Takeuchi Number",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/TakeuchiNumber.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/TakeuchiNumber.html"
+   }
+  },
+  {
+   "slug": "tupper-s-self-referential-formula",
+   "label": "Tupper's Self-Referential Formula",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Recursion"
+   ],
+   "url": "https://mathworld.wolfram.com/TuppersSelf-ReferentialFormula.html",
+   "extra": {
+    "aliases": [
+     "tuppers-self-referential-formula"
+    ],
+    "mathworldUrl": "https://mathworld.wolfram.com/TuppersSelf-ReferentialFormula.html"
+   }
+  },
+  {
+   "slug": "computational-complexity",
+   "label": "Computational Complexity",
+   "kind": "Term",
+   "taxonomy": [
+    "MathWorld",
+    "Computational Complexity"
+   ],
+   "url": "https://mathworld.wolfram.com/ComputationalComplexity.html",
+   "extra": {
+    "aliases": [],
+    "mathworldUrl": "https://mathworld.wolfram.com/ComputationalComplexity.html"
+   }
+  }
+ ]
+}

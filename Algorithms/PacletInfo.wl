@@ -32,6 +32,7 @@ PacletObject[<|
                 "Wolfram`Algorithms`BehavioralFingerprint",
                 "Wolfram`Algorithms`BehavioralClassify",
                 "Wolfram`Algorithms`AlgorithmData",
+                "Wolfram`Algorithms`AlgorithmEntityStore",
                 "Wolfram`Algorithms`AlgorithmProblem",
                 "Wolfram`Algorithms`AlgorithmSearch",
                 "Wolfram`Algorithms`AlgorithmSelect",
@@ -48,6 +49,7 @@ PacletObject[<|
             }
         },
         {"Documentation", "Language" -> "English"},
+        {"Asset", "Root" -> "Data", "Assets" -> {{"PriorArt", "PriorArt.wxf"}}},
         {
             "Test",
             "Root" -> "Tests",

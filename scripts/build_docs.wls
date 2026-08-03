@@ -11,6 +11,7 @@
        docs/symbols/X.md   -> Algorithms/Documentation/English/ReferencePages/Symbols/X.nb
        docs/Tutorials/X.md -> Algorithms/Documentation/English/Tutorials/X.nb
        docs/ResourceDefinition.md -> Algorithms/ResourceDefinition.nb
+       docs/DataResourceDefinition.md -> Algorithms/DataResourceDefinition.nb
 
    NO DocumentationBuild stage: the repository wants AUTHORING notebooks in
    place (a page already built in place does not survive PacletBuild — the
@@ -52,6 +53,10 @@ tasks = Join[
 	],
 	If[FileExistsQ[FileNameJoin[{docsDir, "ResourceDefinition.md"}]],
 		{{FileNameJoin[{docsDir, "ResourceDefinition.md"}], FileNameJoin[{pacletDir, "ResourceDefinition.nb"}]}},
+		{}
+	],
+	If[FileExistsQ[FileNameJoin[{docsDir, "DataResourceDefinition.md"}]],
+		{{FileNameJoin[{docsDir, "DataResourceDefinition.md"}], FileNameJoin[{pacletDir, "DataResourceDefinition.nb"}]}},
 		{}
 	]
 ];

@@ -1,0 +1,3845 @@
+{
+ "meta": {
+  "source": "quantum-zoo",
+  "sourceLabel": "Quantum Algorithm Zoo",
+  "url": "https://quantumalgorithmzoo.org/",
+  "license": "No license stated (all rights reserved by default)",
+  "licenseNote": "Neither the site nor its GitHub mirror (stephenjordan/stephenjordan.github.io) carries any license, so prose descriptions are omitted and only non-copyrightable facts are recorded: entry names, speedup labels, category, reference numbers/arXiv ids, implementation links, and URLs.",
+  "retrieved": "2026-08-03",
+  "count": 74,
+  "method": "Fetched https://quantumalgorithmzoo.org/ with curl and parsed the single HTML page's 'Algorithm:/Speedup:/Implementation:/Description:' entry blocks and its numbered reference list with a Python regex script."
+ },
+ "records": [
+  {
+   "slug": "factoring",
+   "label": "Factoring",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/shor"
+     },
+     {
+      "label": "Cirq",
+      "url": "https://github.com/quantumlib/Cirq/blob/main/examples/shor.py"
+     },
+     {
+      "label": "PennyLane",
+      "url": "https://pennylane.ai/codebook/shors-algorithm"
+     },
+     {
+      "label": "Qrisp",
+      "url": "https://qrisp.eu/reference/Algorithms/Shor.html#shor"
+     }
+    ],
+    "references": [
+     {
+      "ref": 82,
+      "arxiv": "quant-ph/9508027"
+     },
+     {
+      "ref": 125
+     },
+     {
+      "ref": 542,
+      "arxiv": "2105.11105"
+     },
+     {
+      "ref": 252
+     },
+     {
+      "ref": 362
+     },
+     {
+      "ref": 271,
+      "arxiv": "1511.04385"
+     },
+     {
+      "ref": 366
+     },
+     {
+      "ref": 384
+     },
+     {
+      "ref": 386
+     },
+     {
+      "ref": 431,
+      "arxiv": "1905.09749"
+     },
+     {
+      "ref": 248
+     },
+     {
+      "ref": 253
+     },
+     {
+      "ref": 254,
+      "arxiv": "1403.2975"
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "abelian_HSP",
+      "label": "Abelian hidden subgroup problem"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "discrete-log",
+   "label": "Discrete-log",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/discrete_log"
+     },
+     {
+      "label": "Qrisp",
+      "url": "https://github.com/diehoq/quantum-elliptic-curve-logarithm"
+     }
+    ],
+    "references": [
+     {
+      "ref": 82,
+      "arxiv": "quant-ph/9508027"
+     },
+     {
+      "ref": 109,
+      "arxiv": "quant-ph/0301141"
+     },
+     {
+      "ref": 14
+     },
+     {
+      "ref": 385
+     },
+     {
+      "ref": 432,
+      "arxiv": "1706.06752"
+     },
+     {
+      "ref": 203,
+      "arxiv": "1310.6238"
+     },
+     {
+      "ref": 204,
+      "arxiv": "1310.7903"
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "abelian_HSP",
+      "label": "Abelian hidden subgroup"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "pell-s-equation",
+   "label": "Pell's Equation",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 49
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "abelian_HSP",
+      "label": "Abelian hidden subgroup"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "principal-ideal",
+   "label": "Principal Ideal",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 49
+     },
+     {
+      "ref": 131,
+      "arxiv": "0912.4807"
+     },
+     {
+      "ref": 329
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "abelian_HSP",
+      "label": "Abelian hidden subgroup"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "unit-group",
+   "label": "Unit Group",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 50
+     },
+     {
+      "ref": 116
+     },
+     {
+      "ref": 213
+     },
+     {
+      "ref": 329
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "class-group",
+   "label": "Class Group",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 50
+     },
+     {
+      "ref": 329
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "abelian_HSP",
+      "label": "Abelian hidden subgroup"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "gauss-sums",
+   "label": "Gauss Sums",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 90,
+      "arxiv": "quant-ph/0207131"
+     },
+     {
+      "ref": 47,
+      "arxiv": "quant-ph/0703023"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "primality-proving",
+   "label": "Primality Proving",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 393
+     },
+     {
+      "ref": 394
+     },
+     {
+      "ref": 395
+     },
+     {
+      "ref": 396,
+      "arxiv": "1711.02616"
+     },
+     {
+      "ref": 397,
+      "arxiv": "quant-ph/9508005"
+     },
+     {
+      "ref": 398
+     },
+     {
+      "ref": 399
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "solving-exponential-congruences",
+   "label": "Solving Exponential Congruences",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 111,
+      "arxiv": "0804.1109"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "matrix-elements-and-multiplicity-coefficients-of-group-representations",
+   "label": "Matrix Elements and Multiplicity Coefficients of Group Representations",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 196
+     },
+     {
+      "ref": 197,
+      "arxiv": "quant-ph/0601001"
+     },
+     {
+      "ref": 106,
+      "arxiv": "0811.0562"
+     },
+     {
+      "ref": 460,
+      "arxiv": "2302.11454"
+     },
+     {
+      "ref": 516,
+      "arxiv": "2407.17649"
+     },
+     {
+      "ref": 515,
+      "arxiv": "2502.20253"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "verifying-matrix-products",
+   "label": "Verifying Matrix Products",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 6
+     },
+     {
+      "ref": 19,
+      "arxiv": "quant-ph/0409035"
+     },
+     {
+      "ref": 85
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "subset-sum",
+   "label": "Subset-sum",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 178
+     },
+     {
+      "ref": 7,
+      "arxiv": "quant-ph/0311001"
+     },
+     {
+      "ref": 404
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "decoding",
+   "label": "Decoding",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 238,
+      "arxiv": "1405.7479"
+     },
+     {
+      "ref": 239
+     }
+    ]
+   },
+   "quantumSpeedup": "Varies"
+  },
+  {
+   "slug": "quantum-cryptanalysis",
+   "label": "Quantum Cryptanalysis",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Algebraic and Number Theoretic Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#algebraic",
+   "extra": {
+    "category": "Algebraic and Number Theoretic Algorithms",
+    "references": [
+     {
+      "ref": 82,
+      "arxiv": "quant-ph/9508027"
+     },
+     {
+      "ref": 125
+     },
+     {
+      "ref": 109,
+      "arxiv": "quant-ph/0301141"
+     },
+     {
+      "ref": 14
+     },
+     {
+      "ref": 283,
+      "arxiv": "1012.4019"
+     },
+     {
+      "ref": 537,
+      "arxiv": "2201.13450"
+     },
+     {
+      "ref": 538
+     },
+     {
+      "ref": 539,
+      "arxiv": "1712.06239"
+     },
+     {
+      "ref": 540,
+      "arxiv": "1802.03856"
+     },
+     {
+      "ref": 541,
+      "arxiv": "2111.00405"
+     },
+     {
+      "ref": 284,
+      "arxiv": "1512.04965"
+     },
+     {
+      "ref": 285,
+      "arxiv": "1603.09383"
+     },
+     {
+      "ref": 288,
+      "arxiv": "1410.1434"
+     },
+     {
+      "ref": 315
+     },
+     {
+      "ref": 316
+     },
+     {
+      "ref": 262,
+      "arxiv": "1301.6176"
+     },
+     {
+      "ref": 287
+     },
+     {
+      "ref": 536,
+      "arxiv": "2105.05608"
+     },
+     {
+      "ref": 286,
+      "arxiv": "1510.05836"
+     },
+     {
+      "ref": 289
+     },
+     {
+      "ref": 290
+     },
+     {
+      "ref": 291,
+      "arxiv": "1306.2301"
+     },
+     {
+      "ref": 292,
+      "arxiv": "1603.07856"
+     }
+    ]
+   },
+   "quantumSpeedup": "Various"
+  },
+  {
+   "slug": "searching",
+   "label": "Searching",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/quantum_counting"
+     },
+     {
+      "label": "Cirq",
+      "url": "https://github.com/quantumlib/Cirq/blob/main/examples/grover.py"
+     },
+     {
+      "label": "PennyLane",
+      "url": "https://pennylane.ai/qml/demos/tutorial_grovers_algorithm"
+     },
+     {
+      "label": "Cirq",
+      "url": "https://github.com/quantumlib/Cirq/blob/main/examples/grover.py"
+     },
+     {
+      "label": "Qrisp (Grover)",
+      "url": "https://qrisp.eu/reference/Algorithms/Grover.html"
+     },
+     {
+      "label": "Qrisp (Quantum Counting)",
+      "url": "https://qrisp.eu/reference/Algorithms/quantum_counting.html"
+     },
+     {
+      "label": "Qrisp (Amplitude Amplification)",
+      "url": "https://qrisp.eu/reference/Primitives/amplitude_amplification.html"
+     }
+    ],
+    "references": [
+     {
+      "ref": 48,
+      "arxiv": "quant-ph/9605043"
+     },
+     {
+      "ref": 216,
+      "arxiv": "quant-ph/9701001"
+     },
+     {
+      "ref": 15
+     },
+     {
+      "ref": 16,
+      "arxiv": "quant-ph/9805082"
+     },
+     {
+      "ref": 73
+     },
+     {
+      "ref": 35,
+      "arxiv": "quant-ph/9607014"
+     },
+     {
+      "ref": 75,
+      "arxiv": "quant-ph/9804066"
+     },
+     {
+      "ref": 255
+     },
+     {
+      "ref": 465,
+      "arxiv": "2208.07544"
+     },
+     {
+      "ref": 472,
+      "arxiv": "2111.09787"
+     },
+     {
+      "ref": 100,
+      "arxiv": "quant-ph/9807027"
+     },
+     {
+      "ref": 123,
+      "arxiv": "0908.3066"
+     },
+     {
+      "ref": 138,
+      "arxiv": "1010.4458"
+     },
+     {
+      "ref": 77,
+      "arxiv": "quant-ph/0008124"
+     },
+     {
+      "ref": 208,
+      "arxiv": "quant-ph/0503205"
+     },
+     {
+      "ref": 209,
+      "arxiv": "quant-ph/0505007"
+     },
+     {
+      "ref": 433,
+      "arxiv": "1806.01838"
+     },
+     {
+      "ref": 405,
+      "arxiv": "1908.04171"
+     },
+     {
+      "ref": 17,
+      "arxiv": "quant-ph/0005055"
+     },
+     {
+      "ref": 133,
+      "arxiv": "quant-ph/0504012"
+     },
+     {
+      "ref": 134
+     },
+     {
+      "ref": 493,
+      "arxiv": "1802.10124"
+     },
+     {
+      "ref": 492,
+      "arxiv": "2212.01513"
+     },
+     {
+      "ref": 261,
+      "arxiv": "1406.0190"
+     },
+     {
+      "ref": 262,
+      "arxiv": "1301.6176"
+     },
+     {
+      "ref": 274,
+      "arxiv": "quant-ph/0306054"
+     },
+     {
+      "ref": 275,
+      "arxiv": "1508.01327"
+     },
+     {
+      "ref": 303,
+      "arxiv": "1601.04212"
+     },
+     {
+      "ref": 304,
+      "arxiv": "1403.2228"
+     },
+     {
+      "ref": 305,
+      "arxiv": "1409.5876"
+     },
+     {
+      "ref": 306,
+      "arxiv": "1409.5876"
+     },
+     {
+      "ref": 330,
+      "arxiv": "1612.08958"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "abelian-hidden-subgroup",
+   "label": "Abelian Hidden Subgroup",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#abelian_HSP",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "anchor": "abelian_HSP",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/simon"
+     },
+     {
+      "label": "Cirq",
+      "url": "https://github.com/quantumlib/Cirq/blob/main/examples/simon_algorithm.py"
+     }
+    ],
+    "references": [
+     {
+      "ref": 14
+     },
+     {
+      "ref": 76
+     },
+     {
+      "ref": 108
+     },
+     {
+      "ref": 30,
+      "arxiv": "quant-ph/0011065"
+     },
+     {
+      "ref": 388
+     },
+     {
+      "ref": 389
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "non-abelian-hidden-subgroup",
+   "label": "Non-Abelian Hidden Subgroup",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#nonabelian_HSP",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "anchor": "nonabelian_HSP",
+    "references": [
+     {
+      "ref": 37,
+      "arxiv": "quant-ph/0401083"
+     },
+     {
+      "ref": 51
+     },
+     {
+      "ref": 81,
+      "arxiv": "quant-ph/9812070"
+     },
+     {
+      "ref": 55,
+      "arxiv": "quant-ph/0102014"
+     },
+     {
+      "ref": 72,
+      "arxiv": "quant-ph/0211124"
+     },
+     {
+      "ref": 53,
+      "arxiv": "quant-ph/0412033"
+     },
+     {
+      "ref": 9,
+      "arxiv": "quant-ph/0504083"
+     },
+     {
+      "ref": 22,
+      "arxiv": "quant-ph/0604172"
+     },
+     {
+      "ref": 56,
+      "arxiv": "quant-ph/0701235"
+     },
+     {
+      "ref": 71,
+      "arxiv": "quant-ph/0703223"
+     },
+     {
+      "ref": 57,
+      "arxiv": "0707.1260"
+     },
+     {
+      "ref": 43,
+      "arxiv": "quant-ph/0211091"
+     },
+     {
+      "ref": 44
+     },
+     {
+      "ref": 28,
+      "arxiv": "quant-ph/0507190"
+     },
+     {
+      "ref": 126,
+      "arxiv": "0809.2445"
+     },
+     {
+      "ref": 207,
+      "arxiv": "1308.1415"
+     },
+     {
+      "ref": 273,
+      "arxiv": "1509.05806"
+     },
+     {
+      "ref": 69,
+      "arxiv": "quant-ph/0411037"
+     },
+     {
+      "ref": 78,
+      "arxiv": "cs/0304005"
+     },
+     {
+      "ref": 312,
+      "arxiv": "1608.02005"
+     },
+     {
+      "ref": 66,
+      "arxiv": "quant-ph/0302112"
+     },
+     {
+      "ref": 79,
+      "arxiv": "quant-ph/0406151"
+     },
+     {
+      "ref": 218,
+      "arxiv": "1112.3333"
+     },
+     {
+      "ref": 311,
+      "arxiv": "1607.03236"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "bernstein-vazirani",
+   "label": "Bernstein-Vazirani",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/bernstein_vazirani"
+     },
+     {
+      "label": "Cirq",
+      "url": "https://github.com/quantumlib/Cirq/blob/main/examples/bernstein_vazirani.py"
+     },
+     {
+      "label": "PennyLane",
+      "url": "https://pennylane.ai/qml/demos/tutorial_qutrits_bernstein_vazirani"
+     }
+    ],
+    "references": [
+     {
+      "ref": 11
+     },
+     {
+      "ref": 256,
+      "arxiv": "0805.0007"
+     },
+     {
+      "ref": 257,
+      "arxiv": "1010.3654"
+     },
+     {
+      "ref": 258,
+      "arxiv": "1411.5729"
+     },
+     {
+      "ref": 270,
+      "arxiv": "1511.01937"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial Directly, Superpolynomial Recursively"
+  },
+  {
+   "slug": "deutsch-jozsa",
+   "label": "Deutsch-Jozsa",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/deutsch_josza"
+     },
+     {
+      "label": "PennyLane",
+      "url": "https://pennylane.ai/codebook/basic-quantum-algorithms/deutsch-jozsa"
+     }
+    ],
+    "references": [
+     {
+      "ref": 32
+     },
+     {
+      "ref": 259,
+      "arxiv": "1403.5861"
+     },
+     {
+      "ref": 33
+     }
+    ]
+   },
+   "quantumSpeedup": "Exponential over P, none over BPP"
+  },
+  {
+   "slug": "formula-evaluation",
+   "label": "Formula Evaluation",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 158,
+      "arxiv": "1005.1601"
+     },
+     {
+      "ref": 27,
+      "arxiv": "quant-ph/0702160"
+     },
+     {
+      "ref": 8,
+      "arxiv": "quant-ph/0703015"
+     },
+     {
+      "ref": 80,
+      "arxiv": "0710.2630"
+     },
+     {
+      "ref": 159,
+      "arxiv": "0907.1622"
+     },
+     {
+      "ref": 160,
+      "arxiv": "0907.1623"
+     },
+     {
+      "ref": 38,
+      "arxiv": "quant-ph/0702144"
+     },
+     {
+      "ref": 149,
+      "arxiv": "0904.2759"
+     },
+     {
+      "ref": 29,
+      "arxiv": "0710.5794"
+     },
+     {
+      "ref": 101,
+      "arxiv": "1112.0548"
+     },
+     {
+      "ref": 164,
+      "arxiv": "1101.0796"
+     },
+     {
+      "ref": 165,
+      "arxiv": "1101.0797"
+     },
+     {
+      "ref": 269,
+      "arxiv": "1511.02235"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "hidden-shift",
+   "label": "Hidden Shift",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/hidden_shift"
+     },
+     {
+      "label": "Cirq",
+      "url": "https://github.com/quantumlib/Cirq/blob/main/examples/hidden_shift_algorithm.py"
+     }
+    ],
+    "references": [
+     {
+      "ref": 89,
+      "arxiv": "quant-ph/0211140"
+     },
+     {
+      "ref": 88,
+      "arxiv": "quant-ph/0011067"
+     },
+     {
+      "ref": 86,
+      "arxiv": "quant-ph/0008059"
+     },
+     {
+      "ref": 312,
+      "arxiv": "1608.02005"
+     },
+     {
+      "ref": 105,
+      "arxiv": "0811.3208"
+     },
+     {
+      "ref": 130,
+      "arxiv": "0911.4724"
+     },
+     {
+      "ref": 142,
+      "arxiv": "1103.3017"
+     },
+     {
+      "ref": 143,
+      "arxiv": "quant-ph/9807029"
+     },
+     {
+      "ref": 66,
+      "arxiv": "quant-ph/0302112"
+     },
+     {
+      "ref": 408,
+      "arxiv": "0704.2988"
+     },
+     {
+      "ref": 43,
+      "arxiv": "quant-ph/0211091"
+     },
+     {
+      "ref": 407,
+      "arxiv": "1806.09660"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "polynomial-interpolation",
+   "label": "Polynomial interpolation",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 360
+     },
+     {
+      "ref": 361,
+      "arxiv": "1509.09271"
+     },
+     {
+      "ref": 387,
+      "arxiv": "1701.03990"
+     },
+     {
+      "ref": 390
+     },
+     {
+      "ref": 392
+     },
+     {
+      "ref": 89,
+      "arxiv": "quant-ph/0211140"
+     },
+     {
+      "ref": 391
+     }
+    ]
+   },
+   "quantumSpeedup": "Varies"
+  },
+  {
+   "slug": "pattern-matching",
+   "label": "Pattern matching",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 216,
+      "arxiv": "quant-ph/9701001"
+     },
+     {
+      "ref": 217,
+      "arxiv": "quant-ph/0011049"
+     },
+     {
+      "ref": 215,
+      "arxiv": "1408.1816"
+     },
+     {
+      "ref": 66,
+      "arxiv": "quant-ph/0302112"
+     },
+     {
+      "ref": 435
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "ordered-search",
+   "label": "Ordered Search",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 39,
+      "arxiv": "quant-ph/9901059"
+     },
+     {
+      "ref": 103,
+      "arxiv": "quant-ph/0608161"
+     },
+     {
+      "ref": 219,
+      "arxiv": "quant-ph/0102078"
+     },
+     {
+      "ref": 24,
+      "arxiv": "0708.3396"
+     },
+     {
+      "ref": 10,
+      "arxiv": "quant-ph/0703231"
+     }
+    ]
+   },
+   "quantumSpeedup": "Constant factor"
+  },
+  {
+   "slug": "graph-properties-in-the-adjacency-matrix-model",
+   "label": "Graph Properties in the Adjacency Matrix Model",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 35,
+      "arxiv": "quant-ph/9607014"
+     },
+     {
+      "ref": 52,
+      "arxiv": "quant-ph/0303131"
+     },
+     {
+      "ref": 36,
+      "arxiv": "quant-ph/0303169"
+     },
+     {
+      "ref": 34,
+      "arxiv": "quant-ph/0401091"
+     },
+     {
+      "ref": 317,
+      "arxiv": "1610.00581"
+     },
+     {
+      "ref": 13
+     },
+     {
+      "ref": 272,
+      "arxiv": "1510.07825"
+     },
+     {
+      "ref": 318,
+      "arxiv": "1203.2603"
+     },
+     {
+      "ref": 240,
+      "arxiv": "1309.7713"
+     },
+     {
+      "ref": 140,
+      "arxiv": "1011.1443"
+     },
+     {
+      "ref": 141,
+      "arxiv": "quant-ph/0608026"
+     },
+     {
+      "ref": 319,
+      "arxiv": "1609.07786"
+     },
+     {
+      "ref": 276,
+      "arxiv": "1407.0085"
+     },
+     {
+      "ref": 175,
+      "arxiv": "1210.1014"
+     },
+     {
+      "ref": 171,
+      "arxiv": "1210.1199"
+     },
+     {
+      "ref": 70,
+      "arxiv": "quant-ph/0310134"
+     },
+     {
+      "ref": 152,
+      "arxiv": "1105.4024"
+     },
+     {
+      "ref": 21,
+      "arxiv": "quant-ph/0007016"
+     },
+     {
+      "ref": 320
+     },
+     {
+      "ref": 153,
+      "arxiv": "1109.5135"
+     },
+     {
+      "ref": 241,
+      "arxiv": "1310.4127"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "graph-properties-in-the-adjacency-list-model",
+   "label": "Graph Properties in the Adjacency List Model",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 144,
+      "arxiv": "1012.3174"
+     },
+     {
+      "ref": 34,
+      "arxiv": "quant-ph/0401091"
+     },
+     {
+      "ref": 317,
+      "arxiv": "1610.00581"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "welded-tree",
+   "label": "Welded Tree",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/glued_trees"
+     }
+    ],
+    "references": [
+     {
+      "ref": 26,
+      "arxiv": "quant-ph/0209131"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "collision-finding-and-element-distinctness",
+   "label": "Collision Finding and Element Distinctness",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 18,
+      "arxiv": "quant-ph/9705002"
+     },
+     {
+      "ref": 315
+     },
+     {
+      "ref": 21,
+      "arxiv": "quant-ph/0007016"
+     },
+     {
+      "ref": 7,
+      "arxiv": "quant-ph/0311001"
+     },
+     {
+      "ref": 374,
+      "arxiv": "1711.11336"
+     },
+     {
+      "ref": 535,
+      "arxiv": "2205.14023"
+     },
+     {
+      "ref": 154,
+      "arxiv": "1108.3022"
+     },
+     {
+      "ref": 172,
+      "arxiv": "1205.1534"
+     },
+     {
+      "ref": 173,
+      "arxiv": "1302.7316"
+     },
+     {
+      "ref": 363
+     },
+     {
+      "ref": 464,
+      "arxiv": "2208.13492"
+     },
+     {
+      "ref": 364,
+      "arxiv": "0708.2584"
+     },
+     {
+      "ref": 365
+     },
+     {
+      "ref": 277,
+      "arxiv": "1505.00113"
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "graph_collision",
+      "label": "graph collision"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "graph-collision",
+   "label": "Graph Collision",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#graph_collision",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "anchor": "graph_collision",
+    "references": [
+     {
+      "ref": 70,
+      "arxiv": "quant-ph/0310134"
+     },
+     {
+      "ref": 161,
+      "arxiv": "1112.5855"
+     },
+     {
+      "ref": 172,
+      "arxiv": "1205.1534"
+     },
+     {
+      "ref": 200,
+      "arxiv": "1204.1527"
+     },
+     {
+      "ref": 201,
+      "arxiv": "1305.1021"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "matrix-commutativity",
+   "label": "Matrix Commutativity",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 54,
+      "arxiv": "quant-ph/0509206"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "group-commutativity",
+   "label": "Group Commutativity",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 139,
+      "arxiv": "quant-ph/0506265"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "hidden-nonlinear-structures",
+   "label": "Hidden Nonlinear Structures",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 23,
+      "arxiv": "0705.2784"
+     },
+     {
+      "ref": 31,
+      "arxiv": "0706.1219"
+     },
+     {
+      "ref": 212,
+      "arxiv": "1305.1543"
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "nonabelian_HSP",
+      "label": "non-Abelian hidden subgroup"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "center-of-radial-function",
+   "label": "Center of Radial Function",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 110,
+      "arxiv": "0810.4968"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "group-order-and-membership",
+   "label": "Group Order and Membership",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 74
+     },
+     {
+      "ref": 91,
+      "arxiv": "quant-ph/0011023"
+     },
+     {
+      "ref": 124
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "group_isomorphism",
+      "label": "group isomorphism"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "group-isomorphism",
+   "label": "Group Isomorphism",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#group_isomorphism",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "anchor": "group_isomorphism",
+    "references": [
+     {
+      "ref": 127,
+      "arxiv": "cs/0101004"
+     },
+     {
+      "ref": 128,
+      "arxiv": "1001.0608"
+     },
+     {
+      "ref": 202,
+      "arxiv": "1305.1327"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "statistical-difference",
+   "label": "Statistical Difference",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 117,
+      "arxiv": "0907.3920"
+     },
+     {
+      "ref": 16,
+      "arxiv": "quant-ph/9805082"
+     },
+     {
+      "ref": 265,
+      "arxiv": "1504.06987"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "finite-rings-and-ideals",
+   "label": "Finite Rings and Ideals",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 119
+     },
+     {
+      "ref": 118,
+      "arxiv": "0908.0022"
+     },
+     {
+      "ref": 120
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "counterfeit-coins",
+   "label": "Counterfeit Coins",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 137,
+      "arxiv": "quant-ph/9705041"
+     },
+     {
+      "ref": 136,
+      "arxiv": "1009.0416"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "matrix-rank",
+   "label": "Matrix Rank",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 149,
+      "arxiv": "0904.2759"
+     },
+     {
+      "ref": 150,
+      "arxiv": "1103.0842"
+     },
+     {
+      "ref": 151
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "matrix-multiplication-over-semirings",
+   "label": "Matrix Multiplication over Semirings",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 206,
+      "arxiv": "1310.3898"
+     },
+     {
+      "ref": 19,
+      "arxiv": "quant-ph/0409035"
+     },
+     {
+      "ref": 155
+     },
+     {
+      "ref": 157
+     },
+     {
+      "ref": 161,
+      "arxiv": "1112.5855"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "subset-finding",
+   "label": "Subset finding",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 7,
+      "arxiv": "quant-ph/0311001"
+     },
+     {
+      "ref": 162,
+      "arxiv": "quant-ph/0311038"
+     },
+     {
+      "ref": 163,
+      "arxiv": "1206.6528"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "search-with-wildcards",
+   "label": "Search with Wildcards",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 167,
+      "arxiv": "1210.1148"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "network-flows",
+   "label": "Network flows",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 168,
+      "arxiv": "quant-ph/0508205"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "electrical-resistance",
+   "label": "Electrical Resistance",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 210,
+      "arxiv": "1311.1851"
+     },
+     {
+      "ref": 104,
+      "arxiv": "0811.3171"
+     },
+     {
+      "ref": 280,
+      "arxiv": "1507.00432"
+     }
+    ]
+   },
+   "quantumSpeedup": "Exponential"
+  },
+  {
+   "slug": "junta-testing-and-group-testing",
+   "label": "Junta Testing and Group Testing",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Oracular Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#oracular",
+   "extra": {
+    "category": "Oracular Algorithms",
+    "references": [
+     {
+      "ref": 266,
+      "arxiv": "1507.03126"
+     },
+     {
+      "ref": 267,
+      "arxiv": "0707.3479"
+     },
+     {
+      "ref": 167,
+      "arxiv": "1210.1148"
+     },
+     {
+      "ref": 268,
+      "arxiv": "1311.6777"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "simulating-quantum-hamiltonian-dynamics",
+   "label": "Simulating Quantum Hamiltonian Dynamics",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "implementations": [
+     {
+      "label": "Classiq (Hamiltonian)",
+      "url": "https://short.classiq.io/simulation"
+     },
+     {
+      "label": "Classiq (Thermal)",
+      "url": "https://short.classiq.io/thermal_state_preparation"
+     },
+     {
+      "label": "PennyLane",
+      "url": "https://pennylane.ai/codebook/hamiltonian-simulation"
+     },
+     {
+      "label": "Qrisp",
+      "url": "https://qrisp.eu/general/tutorial/H2.html#ham-sim-fundamentals"
+     }
+    ],
+    "references": [
+     {
+      "ref": 40
+     },
+     {
+      "ref": 95,
+      "arxiv": "quant-ph/9603026"
+     },
+     {
+      "ref": 92,
+      "arxiv": "quant-ph/9603028"
+     },
+     {
+      "ref": 372,
+      "arxiv": "quant-ph/9701019"
+     },
+     {
+      "ref": 278,
+      "arxiv": "1503.06319"
+     },
+     {
+      "ref": 5,
+      "arxiv": "quant-ph/0301023"
+     },
+     {
+      "ref": 25
+     },
+     {
+      "ref": 12,
+      "arxiv": "quant-ph/0508139"
+     },
+     {
+      "ref": 205,
+      "arxiv": "1308.5424"
+     },
+     {
+      "ref": 211,
+      "arxiv": "1312.1414"
+     },
+     {
+      "ref": 245,
+      "arxiv": "1501.01715"
+     },
+     {
+      "ref": 294,
+      "arxiv": "1606.02685"
+     },
+     {
+      "ref": 295,
+      "arxiv": "1606.03443"
+     },
+     {
+      "ref": 170,
+      "arxiv": "1202.5822"
+     },
+     {
+      "ref": 244,
+      "arxiv": "1412.4687"
+     },
+     {
+      "ref": 382,
+      "arxiv": "1610.06546"
+     },
+     {
+      "ref": 293,
+      "arxiv": "1512.03416"
+     },
+     {
+      "ref": 470,
+      "arxiv": "1805.00675"
+     },
+     {
+      "ref": 496,
+      "arxiv": "2102.12655"
+     },
+     {
+      "ref": 468,
+      "arxiv": "1102.1360"
+     },
+     {
+      "ref": 469,
+      "arxiv": "1805.00582"
+     },
+     {
+      "ref": 467,
+      "arxiv": "1906.07115"
+     },
+     {
+      "ref": 466,
+      "arxiv": "2209.05048"
+     },
+     {
+      "ref": 478,
+      "arxiv": "1801.03922"
+     },
+     {
+      "ref": 479,
+      "arxiv": "1901.00564"
+     },
+     {
+      "ref": 480,
+      "arxiv": "2206.14736"
+     },
+     {
+      "ref": 481,
+      "arxiv": "2006.02660"
+     },
+     {
+      "ref": 482,
+      "arxiv": "2312.08867"
+     },
+     {
+      "ref": 483,
+      "arxiv": "2402.10362"
+     },
+     {
+      "ref": 63,
+      "arxiv": "0801.2986"
+     },
+     {
+      "ref": 68,
+      "arxiv": "quant-ph/9807009"
+     },
+     {
+      "ref": 227,
+      "arxiv": "1403.1539"
+     },
+     {
+      "ref": 310,
+      "arxiv": "1605.03590"
+     },
+     {
+      "ref": 375,
+      "arxiv": "1712.00446"
+     },
+     {
+      "ref": 1,
+      "arxiv": "quant-ph/9703054"
+     },
+     {
+      "ref": 99,
+      "arxiv": "quant-ph/0108110"
+     },
+     {
+      "ref": 145,
+      "arxiv": "cond-mat/0012334"
+     },
+     {
+      "ref": 367,
+      "arxiv": "1611.05484"
+     },
+     {
+      "ref": 369,
+      "arxiv": "1711.05394"
+     },
+     {
+      "ref": 370,
+      "arxiv": "1711.05394"
+     },
+     {
+      "ref": 371,
+      "arxiv": "1307.3595"
+     },
+     {
+      "ref": 376,
+      "arxiv": "1612.09512"
+     },
+     {
+      "ref": 377,
+      "arxiv": "1105.3986"
+     },
+     {
+      "ref": 378,
+      "arxiv": "1611.05543"
+     },
+     {
+      "ref": 379
+     },
+     {
+      "ref": 458,
+      "arxiv": "2303.01029"
+     },
+     {
+      "ref": 499,
+      "arxiv": "2401.17255"
+     },
+     {
+      "ref": 501
+     },
+     {
+      "ref": 503,
+      "arxiv": "2312.05371"
+     },
+     {
+      "ref": 504
+     },
+     {
+      "ref": 505
+     },
+     {
+      "ref": 506
+     },
+     {
+      "ref": 507
+     },
+     {
+      "ref": 107,
+      "arxiv": "quant-ph/0510027"
+     },
+     {
+      "ref": 166,
+      "arxiv": "1111.3633"
+     },
+     {
+      "ref": 228,
+      "arxiv": "1112.4833"
+     },
+     {
+      "ref": 229,
+      "arxiv": "1404.7115"
+     },
+     {
+      "ref": 230,
+      "arxiv": "1412.0750"
+     },
+     {
+      "ref": 368,
+      "arxiv": "1711.04006"
+     },
+     {
+      "ref": 484,
+      "arxiv": "2110.06942"
+     },
+     {
+      "ref": 495,
+      "arxiv": "2109.14214"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "preparing-eigenstates-and-thermal-states",
+   "label": "Preparing Eigenstates and Thermal States",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 102,
+      "arxiv": "quant-ph/0604193"
+     },
+     {
+      "ref": 231,
+      "arxiv": "0907.0854"
+     },
+     {
+      "ref": 232,
+      "arxiv": "0908.1921"
+     },
+     {
+      "ref": 233,
+      "arxiv": "1001.3855"
+     },
+     {
+      "ref": 234,
+      "arxiv": "1312.2579"
+     },
+     {
+      "ref": 235,
+      "arxiv": "1306.1147"
+     },
+     {
+      "ref": 308,
+      "arxiv": "1603.06985"
+     },
+     {
+      "ref": 321,
+      "arxiv": "1310.7766"
+     },
+     {
+      "ref": 322,
+      "arxiv": "1311.6474"
+     },
+     {
+      "ref": 373,
+      "arxiv": "1712.03193"
+     },
+     {
+      "ref": 380,
+      "arxiv": "1711.10460"
+     },
+     {
+      "ref": 381,
+      "arxiv": "1711.11025"
+     },
+     {
+      "ref": 463,
+      "arxiv": "2302.03394"
+     },
+     {
+      "ref": 132,
+      "arxiv": "0911.3635"
+     },
+     {
+      "ref": 121,
+      "arxiv": "0905.2199"
+     },
+     {
+      "ref": 281,
+      "arxiv": "1102.2389"
+     },
+     {
+      "ref": 282,
+      "arxiv": "1409.3435"
+     },
+     {
+      "ref": 307,
+      "arxiv": "1603.02940"
+     },
+     {
+      "ref": 456,
+      "arxiv": "2311.03408"
+     },
+     {
+      "ref": 491,
+      "arxiv": "2203.08882"
+     },
+     {
+      "ref": 500,
+      "arxiv": "2311.09207"
+     },
+     {
+      "ref": 502,
+      "arxiv": "2406.16023"
+     },
+     {
+      "ref": 430,
+      "arxiv": "2008.07133"
+     },
+     {
+      "ref": 323,
+      "arxiv": "quant-ph/0501096"
+     },
+     {
+      "ref": 324,
+      "arxiv": "quant-ph/0612101"
+     },
+     {
+      "ref": 325,
+      "arxiv": "1508.00570"
+     },
+     {
+      "ref": 326,
+      "arxiv": "1104.1410"
+     },
+     {
+      "ref": 327,
+      "arxiv": "1211.4050"
+     },
+     {
+      "ref": 328,
+      "arxiv": "1606.06301"
+     },
+     {
+      "ref": 433,
+      "arxiv": "1806.01838"
+     },
+     {
+      "ref": 533,
+      "arxiv": "1901.07653"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "knot-invariants",
+   "label": "Knot Invariants",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 42,
+      "arxiv": "quant-ph/0001108"
+     },
+     {
+      "ref": 41
+     },
+     {
+      "ref": 4,
+      "arxiv": "quant-ph/0511096"
+     },
+     {
+      "ref": 2,
+      "arxiv": "quant-ph/0605181"
+     },
+     {
+      "ref": 93,
+      "arxiv": "quant-ph/0603069"
+     },
+     {
+      "ref": 510,
+      "arxiv": "2107.00011"
+     },
+     {
+      "ref": 511,
+      "arxiv": "2501.12378"
+     },
+     {
+      "ref": 3,
+      "arxiv": "quant-ph/0702008"
+     },
+     {
+      "ref": 174,
+      "arxiv": "1210.1550"
+     },
+     {
+      "ref": 83,
+      "arxiv": "0707.2831"
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "ML",
+      "label": "machine learning"
+     },
+     {
+      "anchor": "part_func",
+      "label": "partition functions"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "three-manifold-invariants",
+   "label": "Three-manifold Invariants",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 129,
+      "arxiv": "1003.0923"
+     },
+     {
+      "ref": 114,
+      "arxiv": "quant-ph/0703037"
+     },
+     {
+      "ref": 115,
+      "arxiv": "quant-ph/0606114"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "partition-functions",
+   "label": "Partition Functions",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#part_func",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "anchor": "part_func",
+    "references": [
+     {
+      "ref": 3,
+      "arxiv": "quant-ph/0702008"
+     },
+     {
+      "ref": 67,
+      "arxiv": "quant-ph/0309064"
+     },
+     {
+      "ref": 112,
+      "arxiv": "0805.0040"
+     },
+     {
+      "ref": 113,
+      "arxiv": "0805.1214"
+     },
+     {
+      "ref": 45,
+      "arxiv": "0801.4833"
+     },
+     {
+      "ref": 47,
+      "arxiv": "quant-ph/0703023"
+     },
+     {
+      "ref": 121,
+      "arxiv": "0905.2199"
+     },
+     {
+      "ref": 122,
+      "arxiv": "0811.0596"
+     },
+     {
+      "ref": 471,
+      "arxiv": "2207.08643"
+     },
+     {
+      "ref": 265,
+      "arxiv": "1504.06987"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "zeta-functions",
+   "label": "Zeta Functions",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 64,
+      "arxiv": "math/0411623"
+     },
+     {
+      "ref": 87,
+      "arxiv": "quant-ph/0405081"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "weight-enumerators",
+   "label": "Weight Enumerators",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 65,
+      "arxiv": "quant-ph/9909094"
+     },
+     {
+      "ref": 67,
+      "arxiv": "quant-ph/0309064"
+     },
+     {
+      "ref": 45,
+      "arxiv": "0801.4833"
+     },
+     {
+      "ref": 46,
+      "arxiv": "cs/0703129"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "simulated-annealing",
+   "label": "Simulated Annealing",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 135,
+      "arxiv": "quant-ph/0401053"
+     },
+     {
+      "ref": 85
+     },
+     {
+      "ref": 84,
+      "arxiv": "0712.1008"
+     },
+     {
+      "ref": 177,
+      "arxiv": "0804.1571"
+     },
+     {
+      "ref": 265,
+      "arxiv": "1504.06987"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "string-rewriting",
+   "label": "String Rewriting",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 59,
+      "arxiv": "0705.1180"
+     },
+     {
+      "ref": 58,
+      "arxiv": "quant-ph/0610235"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "matrix-powers",
+   "label": "Matrix Powers",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 60,
+      "arxiv": "quant-ph/0606229"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "probabilistic-sampling",
+   "label": "Probabilistic Sampling",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Approximation and Simulation Algorithms"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#BQP",
+   "extra": {
+    "category": "Approximation and Simulation Algorithms",
+    "references": [
+     {
+      "ref": 474,
+      "arxiv": "0809.0847"
+     },
+     {
+      "ref": 473,
+      "arxiv": "1011.3245"
+     },
+     {
+      "ref": 475,
+      "arxiv": "2210.06539"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "polynomial-quantum-speedups-for-constraint-satisfaction-problems",
+   "label": "Polynomial Quantum Speedups for Constraint Satisfaction Problems",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/grover"
+     },
+     {
+      "label": "PennyLane",
+      "url": "https://pennylane.ai/qml/demos/tutorial_QUBO"
+     },
+     {
+      "label": "Qrisp (Quantum Backtracking)",
+      "url": "https://qrisp.eu/reference/Algorithms/QuantumBacktrackingTree.html"
+     }
+    ],
+    "references": [
+     {
+      "ref": 133,
+      "arxiv": "quant-ph/0504012"
+     },
+     {
+      "ref": 134
+     },
+     {
+      "ref": 298,
+      "arxiv": "1512.00859"
+     },
+     {
+      "ref": 493,
+      "arxiv": "1802.10124"
+     },
+     {
+      "ref": 492,
+      "arxiv": "2212.01513"
+     },
+     {
+      "ref": 423,
+      "arxiv": "1909.04613"
+     },
+     {
+      "ref": 264,
+      "arxiv": "1509.02374"
+     },
+     {
+      "ref": 422,
+      "arxiv": "1704.06774"
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "adiabatic",
+      "label": "adiabatic algorithms"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "adiabatic-algorithms",
+   "label": "Adiabatic Algorithms",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#adiabatic",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "anchor": "adiabatic",
+    "implementations": [
+     {
+      "label": "Classiq (Linear Solver)",
+      "url": "https://short.classiq.io/adiabatic_qlsp"
+     }
+    ],
+    "references": [
+     {
+      "ref": 185,
+      "arxiv": "quant-ph/0603175"
+     },
+     {
+      "ref": 247,
+      "arxiv": "1204.2318"
+     },
+     {
+      "ref": 96,
+      "arxiv": "quant-ph/0001106"
+     },
+     {
+      "ref": 186,
+      "arxiv": "quant-ph/0104129"
+     },
+     {
+      "ref": 199
+     },
+     {
+      "ref": 198
+     },
+     {
+      "ref": 509,
+      "arxiv": "cond-mat/9804280"
+     },
+     {
+      "ref": 97,
+      "arxiv": "quant-ph/0405098"
+     },
+     {
+      "ref": 183,
+      "arxiv": "quant-ph/0606140"
+     },
+     {
+      "ref": 429,
+      "arxiv": "2005.03791"
+     },
+     {
+      "ref": 179,
+      "arxiv": "0912.0746"
+     },
+     {
+      "ref": 180
+     },
+     {
+      "ref": 181,
+      "arxiv": "quant-ph/0201031"
+     },
+     {
+      "ref": 182,
+      "arxiv": "0909.4766"
+     },
+     {
+      "ref": 187,
+      "arxiv": "quant-ph/0512159"
+     },
+     {
+      "ref": 188,
+      "arxiv": "1010.0009"
+     },
+     {
+      "ref": 189,
+      "arxiv": "quant-ph/0208135"
+     },
+     {
+      "ref": 190,
+      "arxiv": "quant-ph/0206003"
+     },
+     {
+      "ref": 191,
+      "arxiv": "1208.3757"
+     },
+     {
+      "ref": 226,
+      "arxiv": "1405.7552"
+     },
+     {
+      "ref": 508
+     },
+     {
+      "ref": 529,
+      "arxiv": "2303.01471"
+     },
+     {
+      "ref": 530,
+      "arxiv": "2311.00811"
+     },
+     {
+      "ref": 98,
+      "arxiv": "quant-ph/0107015"
+     },
+     {
+      "ref": 184,
+      "arxiv": "1110.2494"
+     },
+     {
+      "ref": 85
+     },
+     {
+      "ref": 176
+     },
+     {
+      "ref": 192,
+      "arxiv": "1109.0325"
+     },
+     {
+      "ref": 195,
+      "arxiv": "0811.0416"
+     },
+     {
+      "ref": 406,
+      "arxiv": "1902.07890"
+     },
+     {
+      "ref": 517,
+      "arxiv": "1909.05500"
+     },
+     {
+      "ref": 518,
+      "arxiv": "2111.08152"
+     },
+     {
+      "ref": 193,
+      "arxiv": "1103.1345"
+     },
+     {
+      "ref": 194,
+      "arxiv": "1304.5773"
+     }
+    ]
+   },
+   "quantumSpeedup": "A plausible example of superpolynomial speedup appears in [530]"
+  },
+  {
+   "slug": "quantum-approximate-optimization",
+   "label": "Quantum Approximate Optimization",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/qaoa"
+     },
+     {
+      "label": "Cirq",
+      "url": "https://github.com/quantumlib/Cirq/blob/main/examples/qaoa.py"
+     },
+     {
+      "label": "PennyLane",
+      "url": "https://pennylane.ai/qml/demos/tutorial_qaoa_intro"
+     },
+     {
+      "label": "Qrisp",
+      "url": "https://qrisp.eu/reference/Algorithms/qaoa/QAOA.html#qaoa"
+     }
+    ],
+    "references": [
+     {
+      "ref": 242,
+      "arxiv": "1411.4028"
+     },
+     {
+      "ref": 243,
+      "arxiv": "1412.6062"
+     },
+     {
+      "ref": 260,
+      "arxiv": "1505.03424"
+     },
+     {
+      "ref": 300,
+      "arxiv": "1601.01744"
+     },
+     {
+      "ref": 301,
+      "arxiv": "1605.05370"
+     },
+     {
+      "ref": 302,
+      "arxiv": "1602.07674"
+     },
+     {
+      "ref": 314,
+      "arxiv": "1607.06473"
+     },
+     {
+      "ref": 451,
+      "arxiv": "2308.02342"
+     },
+     {
+      "ref": 452,
+      "arxiv": "2110.14206"
+     },
+     {
+      "ref": 476,
+      "arxiv": "2208.06909"
+     },
+     {
+      "ref": 531,
+      "arxiv": "2503.12789"
+     },
+     {
+      "ref": 532,
+      "arxiv": "2505.07929"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "gradient-estimation-and-learning-polynomials",
+   "label": "Gradient Estimation and Learning Polynomials",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#gradients",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "anchor": "gradients",
+    "references": [
+     {
+      "ref": 61,
+      "arxiv": "quant-ph/0405146"
+     },
+     {
+      "ref": 436,
+      "arxiv": "1711.00465"
+     },
+     {
+      "ref": 437,
+      "arxiv": "1909.13528"
+     },
+     {
+      "ref": 438,
+      "arxiv": "2004.11086"
+     },
+     {
+      "ref": 439,
+      "arxiv": "2407.03833"
+     },
+     {
+      "ref": 20,
+      "arxiv": "quant-ph/0507193"
+     },
+     {
+      "ref": 62,
+      "arxiv": "0809.2307"
+     },
+     {
+      "ref": 94
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "convex_optimization",
+      "label": "convex optimization"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "semidefinite-programming",
+   "label": "Semidefinite Programming",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#semidefinite",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "anchor": "semidefinite",
+    "references": [
+     {
+      "ref": 313,
+      "arxiv": "1609.05537"
+     },
+     {
+      "ref": 383,
+      "arxiv": "1710.02581"
+     },
+     {
+      "ref": 425,
+      "arxiv": "1705.01843"
+     },
+     {
+      "ref": 121,
+      "arxiv": "0905.2199"
+     },
+     {
+      "ref": 307,
+      "arxiv": "1603.02940"
+     },
+     {
+      "ref": 421,
+      "arxiv": "1910.06151"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial (with some exceptions)"
+  },
+  {
+   "slug": "convex-optimization",
+   "label": "Convex Optimization",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#convex_optimization",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "anchor": "convex_optimization",
+    "references": [
+     {
+      "ref": 418,
+      "arxiv": "1809.01731"
+     },
+     {
+      "ref": 419,
+      "arxiv": "1908.03903"
+     },
+     {
+      "ref": 420,
+      "arxiv": "1809.00643"
+     },
+     {
+      "ref": 130,
+      "arxiv": "0911.4724"
+     },
+     {
+      "ref": 146,
+      "arxiv": "1105.3310"
+     },
+     {
+      "ref": 461,
+      "arxiv": "2311.03215"
+     },
+     {
+      "ref": 147
+     },
+     {
+      "ref": 148
+     },
+     {
+      "ref": 223,
+      "arxiv": "0912.0583"
+     },
+     {
+      "ref": 477,
+      "arxiv": "2010.01801"
+     },
+     {
+      "ref": 497,
+      "arxiv": "2110.13086"
+     }
+    ],
+    "seeAlso": [
+     {
+      "anchor": "gradients",
+      "label": "Gradient Estimation"
+     },
+     {
+      "anchor": "semidefinite",
+      "label": "Semidefinite Programming"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "optimization-by-decoded-quantum-interferometry",
+   "label": "Optimization by Decoded Quantum Interferometry",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/dqi"
+     }
+    ],
+    "references": [
+     {
+      "ref": 453,
+      "arxiv": "2408.08292"
+     },
+     {
+      "ref": 534,
+      "arxiv": "2411.12553"
+     },
+     {
+      "ref": 544,
+      "arxiv": "2510.08061"
+     },
+     {
+      "ref": 545,
+      "arxiv": "2509.19966"
+     },
+     {
+      "ref": 546,
+      "arxiv": "2510.07913"
+     },
+     {
+      "ref": 454,
+      "arxiv": "2406.19378"
+     },
+     {
+      "ref": 455,
+      "arxiv": "2204.02063"
+     },
+     {
+      "ref": 78,
+      "arxiv": "cs/0304005"
+     },
+     {
+      "ref": 5,
+      "arxiv": "quant-ph/0301023"
+     },
+     {
+      "ref": 448,
+      "arxiv": "1805.00109"
+     },
+     {
+      "ref": 449,
+      "arxiv": "2101.04023"
+     },
+     {
+      "ref": 550,
+      "arxiv": "2510.06097"
+     },
+     {
+      "ref": 551,
+      "arxiv": "2510.07298"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "linear-systems",
+   "label": "Linear Systems",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "implementations": [
+     {
+      "label": "Classiq (HHL)",
+      "url": "https://short.classiq.io/hhl"
+     },
+     {
+      "label": "Classiq (QSVT)",
+      "url": "https://short.classiq.io/qsvt_inversion"
+     },
+     {
+      "label": "Cirq (HHL)",
+      "url": "https://github.com/quantumlib/Cirq/blob/main/examples/grover.py"
+     },
+     {
+      "label": "Qrisp/Pennylane (HHL)",
+      "url": "https://pennylane.ai/qml/demos/linear_equations_hhl_qrisp_catalyst"
+     }
+    ],
+    "references": [
+     {
+      "ref": 104,
+      "arxiv": "0811.3171"
+     },
+     {
+      "ref": 138,
+      "arxiv": "1010.4458"
+     },
+     {
+      "ref": 263,
+      "arxiv": "1511.02306"
+     },
+     {
+      "ref": 494,
+      "arxiv": "2111.08152"
+     },
+     {
+      "ref": 309,
+      "arxiv": "1603.08675"
+     },
+     {
+      "ref": 402,
+      "arxiv": "1704.06174"
+     },
+     {
+      "ref": 249,
+      "arxiv": "1301.2340"
+     },
+     {
+      "ref": 369,
+      "arxiv": "1711.05394"
+     },
+     {
+      "ref": 156,
+      "arxiv": "1010.2745"
+     },
+     {
+      "ref": 296,
+      "arxiv": "1512.05903"
+     },
+     {
+      "ref": 210,
+      "arxiv": "1311.1851"
+     },
+     {
+      "ref": 543,
+      "arxiv": "2212.14781"
+     },
+     {
+      "ref": 169,
+      "arxiv": "1204.5242"
+     },
+     {
+      "ref": 297,
+      "arxiv": "1608.02184"
+     },
+     {
+      "ref": 214,
+      "arxiv": "1307.0411"
+     },
+     {
+      "ref": 222,
+      "arxiv": "1408.3106"
+     },
+     {
+      "ref": 250,
+      "arxiv": "1307.0401"
+     },
+     {
+      "ref": 251,
+      "arxiv": "1307.0471"
+     },
+     {
+      "ref": 400,
+      "arxiv": "1807.04271"
+     },
+     {
+      "ref": 401,
+      "arxiv": "1811.00414"
+     },
+     {
+      "ref": 246
+     },
+     {
+      "ref": 220
+     },
+     {
+      "ref": 279,
+      "arxiv": "1604.01384"
+     },
+     {
+      "ref": 433,
+      "arxiv": "1806.01838"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "estimating-determinants-and-other-spectral-sums",
+   "label": "Estimating Determinants and Other Spectral Sums",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "references": [
+     {
+      "ref": 527,
+      "arxiv": "2011.06475"
+     },
+     {
+      "ref": 528,
+      "arxiv": "2504.11049"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "machine-learning",
+   "label": "Machine Learning",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "anchor": "ML",
+    "implementations": [
+     {
+      "label": "Classiq (QSVM)",
+      "url": "https://short.classiq.io/qsvm"
+     },
+     {
+      "label": "Classiq (Autoencoder)",
+      "url": "https://short.classiq.io/autoencoder"
+     },
+     {
+      "label": "PennyLane",
+      "url": "https://pennylane.ai/qml/demos/tutorial_variational_classifier"
+     }
+    ],
+    "references": [
+     {
+      "ref": 214,
+      "arxiv": "1307.0411"
+     },
+     {
+      "ref": 250,
+      "arxiv": "1307.0401"
+     },
+     {
+      "ref": 251,
+      "arxiv": "1307.0471"
+     },
+     {
+      "ref": 309,
+      "arxiv": "1603.08675"
+     },
+     {
+      "ref": 338,
+      "arxiv": "1601.07823"
+     },
+     {
+      "ref": 339,
+      "arxiv": "1512.03929"
+     },
+     {
+      "ref": 359,
+      "arxiv": "1704.04992"
+     },
+     {
+      "ref": 403,
+      "arxiv": "1806.11463"
+     },
+     {
+      "ref": 104,
+      "arxiv": "0811.3171"
+     },
+     {
+      "ref": 433,
+      "arxiv": "1806.01838"
+     },
+     {
+      "ref": 400,
+      "arxiv": "1807.04271"
+     },
+     {
+      "ref": 401,
+      "arxiv": "1811.00414"
+     },
+     {
+      "ref": 222,
+      "arxiv": "1408.3106"
+     },
+     {
+      "ref": 487,
+      "arxiv": "2209.12887"
+     },
+     {
+      "ref": 488,
+      "arxiv": "2202.12965"
+     },
+     {
+      "ref": 490,
+      "arxiv": "2209.13581"
+     },
+     {
+      "ref": 336,
+      "arxiv": "1401.2142"
+     },
+     {
+      "ref": 192,
+      "arxiv": "1109.0325"
+     },
+     {
+      "ref": 195,
+      "arxiv": "0811.0416"
+     },
+     {
+      "ref": 344,
+      "arxiv": "1612.05695"
+     },
+     {
+      "ref": 345,
+      "arxiv": "1510.06356"
+     },
+     {
+      "ref": 346,
+      "arxiv": "1609.02542"
+     },
+     {
+      "ref": 348,
+      "arxiv": "1601.02036"
+     },
+     {
+      "ref": 456,
+      "arxiv": "2311.03408"
+     },
+     {
+      "ref": 221,
+      "arxiv": "1412.3489"
+     },
+     {
+      "ref": 358
+     },
+     {
+      "ref": 340
+     },
+     {
+      "ref": 341,
+      "arxiv": "1602.04799"
+     },
+     {
+      "ref": 342,
+      "arxiv": "1401.4997"
+     },
+     {
+      "ref": 343
+     },
+     {
+      "ref": 337,
+      "arxiv": "1303.6055"
+     },
+     {
+      "ref": 349,
+      "arxiv": "1611.08104"
+     },
+     {
+      "ref": 246
+     },
+     {
+      "ref": 146,
+      "arxiv": "1105.3310"
+     },
+     {
+      "ref": 23,
+      "arxiv": "0705.2784"
+     },
+     {
+      "ref": 11
+     },
+     {
+      "ref": 31,
+      "arxiv": "0706.1219"
+     },
+     {
+      "ref": 212,
+      "arxiv": "1305.1543"
+     },
+     {
+      "ref": 224,
+      "arxiv": "quant-ph/0309059"
+     },
+     {
+      "ref": 236,
+      "arxiv": "1407.5088"
+     },
+     {
+      "ref": 237,
+      "arxiv": "1111.1462"
+     },
+     {
+      "ref": 428,
+      "arxiv": "2010.02174"
+     },
+     {
+      "ref": 299,
+      "arxiv": "1512.02900"
+     },
+     {
+      "ref": 332,
+      "arxiv": "1409.3097"
+     },
+     {
+      "ref": 333,
+      "arxiv": "1611.09347"
+     },
+     {
+      "ref": 331
+     },
+     {
+      "ref": 350
+     },
+     {
+      "ref": 334
+     },
+     {
+      "ref": 335
+     },
+     {
+      "ref": 351,
+      "arxiv": "1701.06806"
+     },
+     {
+      "ref": 352
+     },
+     {
+      "ref": 353,
+      "arxiv": "1607.00932"
+     },
+     {
+      "ref": 354,
+      "arxiv": "1605.07541"
+     },
+     {
+      "ref": 355,
+      "arxiv": "0903.0543"
+     },
+     {
+      "ref": 356,
+      "arxiv": "quant-ph/0102020"
+     },
+     {
+      "ref": 357,
+      "arxiv": "quant-ph/0202173"
+     }
+    ]
+   },
+   "quantumSpeedup": "Varies"
+  },
+  {
+   "slug": "tensor-principal-component-analysis",
+   "label": "Tensor Principal Component Analysis",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "references": [
+     {
+      "ref": 424,
+      "arxiv": "1907.12724"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial (quartic)"
+  },
+  {
+   "slug": "solving-linear-differential-equations",
+   "label": "Solving Linear Differential Equations",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "implementations": [
+     {
+      "label": "Classiq",
+      "url": "https://short.classiq.io/time_marching"
+     }
+    ],
+    "references": [
+     {
+      "ref": 156,
+      "arxiv": "1010.2745"
+     },
+     {
+      "ref": 104,
+      "arxiv": "0811.3171"
+     },
+     {
+      "ref": 410,
+      "arxiv": "1701.03684"
+     },
+     {
+      "ref": 459,
+      "arxiv": "2401.06240"
+     },
+     {
+      "ref": 440,
+      "arxiv": "2303.13012"
+     },
+     {
+      "ref": 513,
+      "arxiv": "2409.04550"
+     },
+     {
+      "ref": 514,
+      "arxiv": "2407.06290"
+     },
+     {
+      "ref": 512,
+      "arxiv": "2407.21775"
+     },
+     {
+      "ref": 442,
+      "arxiv": "2002.07868"
+     },
+     {
+      "ref": 249,
+      "arxiv": "1301.2340"
+     },
+     {
+      "ref": 369,
+      "arxiv": "1711.05394"
+     },
+     {
+      "ref": 245,
+      "arxiv": "1501.01715"
+     },
+     {
+      "ref": 412,
+      "arxiv": "1207.2485"
+     },
+     {
+      "ref": 413,
+      "arxiv": "1910.09756"
+     },
+     {
+      "ref": 414,
+      "arxiv": "1505.06552"
+     },
+     {
+      "ref": 415,
+      "arxiv": "1809.02622"
+     },
+     {
+      "ref": 296,
+      "arxiv": "1512.05903"
+     },
+     {
+      "ref": 416,
+      "arxiv": "1901.00961"
+     },
+     {
+      "ref": 446,
+      "arxiv": "2004.06516"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "solving-nonlinear-differential-equations",
+   "label": "Solving Nonlinear Differential Equations",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "references": [
+     {
+      "ref": 411,
+      "arxiv": "0812.4423"
+     },
+     {
+      "ref": 426,
+      "arxiv": "2011.03185"
+     },
+     {
+      "ref": 434,
+      "arxiv": "2205.01141"
+     },
+     {
+      "ref": 441,
+      "arxiv": "2202.01054"
+     },
+     {
+      "ref": 427,
+      "arxiv": "2011.06571"
+     },
+     {
+      "ref": 417,
+      "arxiv": "1907.09418"
+     },
+     {
+      "ref": 443,
+      "arxiv": "2012.06283"
+     },
+     {
+      "ref": 447,
+      "arxiv": "2011.02165"
+     },
+     {
+      "ref": 448,
+      "arxiv": "1805.00109"
+     },
+     {
+      "ref": 450,
+      "arxiv": "2011.06492"
+     },
+     {
+      "ref": 444
+     },
+     {
+      "ref": 445
+     },
+     {
+      "ref": 449,
+      "arxiv": "2101.04023"
+     }
+    ]
+   },
+   "quantumSpeedup": "Superpolynomial"
+  },
+  {
+   "slug": "quantum-dynamic-programming-for-path-in-the-hypercube",
+   "label": "Quantum Dynamic Programming for path-in-the-hypercube",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "references": [
+     {
+      "ref": 409,
+      "arxiv": "1807.05209"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "computing-the-principal-eigenvector",
+   "label": "Computing the Principal Eigenvector",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "references": [
+     {
+      "ref": 462,
+      "arxiv": "2405.14765"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "approximating-nash-equilibria",
+   "label": "Approximating Nash Equilibria",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "references": [
+     {
+      "ref": 485,
+      "arxiv": "2301.03763"
+     },
+     {
+      "ref": 486,
+      "arxiv": "1904.03180"
+     }
+    ]
+   },
+   "quantumSpeedup": "Polynomial"
+  },
+  {
+   "slug": "lattice-problems-by-filtering",
+   "label": "Lattice Problems by Filtering",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "references": [
+     {
+      "ref": 498,
+      "arxiv": "2108.11015"
+     },
+     {
+      "ref": 78,
+      "arxiv": "cs/0304005"
+     },
+     {
+      "ref": 5,
+      "arxiv": "quant-ph/0301023"
+     }
+    ]
+   },
+   "quantumSpeedup": "Exponential"
+  },
+  {
+   "slug": "double-bracket-quantum-algorithms",
+   "label": "Double-bracket quantum algorithms",
+   "kind": "Algorithm",
+   "taxonomy": [
+    "Optimization, Numerics, and Machine Learning"
+   ],
+   "url": "https://quantumalgorithmzoo.org/#ONML",
+   "extra": {
+    "category": "Optimization, Numerics, and Machine Learning",
+    "implementations": [
+     {
+      "label": "Numpy",
+      "url": "https://github.com/marekgluza/DBQITE/blob/main/README.md"
+     },
+     {
+      "label": "Qibo",
+      "url": "https://github.com/qiboteam/boostvqe"
+     },
+     {
+      "label": "Qrisp",
+      "url": "https://qrisp.eu/reference/Algorithms/QITE.html"
+     }
+    ],
+    "references": [
+     {
+      "ref": 321,
+      "arxiv": "1310.7766"
+     },
+     {
+      "ref": 522,
+      "arxiv": "2206.11772"
+     },
+     {
+      "ref": 524,
+      "arxiv": "2412.04554"
+     },
+     {
+      "ref": 523,
+      "arxiv": "2408.03987"
+     },
+     {
+      "ref": 526,
+      "arxiv": "2504.01077"
+     },
+     {
+      "ref": 525,
+      "arxiv": "2504.01065"
+     },
+     {
+      "ref": 519,
+      "arxiv": "2403.09187"
+     },
+     {
+      "ref": 250,
+      "arxiv": "1307.0401"
+     },
+     {
+      "ref": 520,
+      "arxiv": "2308.07956"
+     }
+    ]
+   },
+   "quantumSpeedup": "Unknown"
+  }
+ ]
+}
