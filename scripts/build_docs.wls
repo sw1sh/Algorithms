@@ -77,7 +77,14 @@ Scan[
 			If[! DirectoryQ[DirectoryName[out]], CreateDirectory[DirectoryName[out], CreateIntermediateDirectories -> True]];
 			result = mtn[src, out];
 			If[FileExistsQ[out] && result =!= $Failed,
-				Print["  ", FileNameTake[src], " -> ", FileNameDrop[out, FileNameDepth[pacletDir]]],
+				(* Gate: a General:: message cell baked into a built page is always
+				   an accident (intentional expected-message examples use specific
+				   tags); a page once shipped with General::zfname cells frozen in. *)
+				If[StringContainsQ[Import[out, "Text"], "General::"],
+					$failures++;
+					Print["  FAILED\t", FileNameTake[src], "\tbuilt notebook contains General:: message cells"],
+					Print["  ", FileNameTake[src], " -> ", FileNameDrop[out, FileNameDepth[pacletDir]]]
+				],
 				$failures++;
 				Print["  FAILED\t", FileNameTake[src]]
 			]
