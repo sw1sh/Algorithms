@@ -22,7 +22,7 @@ Load the paclet and get the comparison-sorting problem record, whose verificatio
 AlgorithmData["WAR-P-000001"]
 ```
 
-<!-- => <|"Type" -> "Problem", "Label" -> "Comparison sorting", "VerificationPredicate" -> Function[...], "MachineModel" -> "WordRAM", "CostMeasure" -> "Comparisons", "Parameters" -> <|"n" -> "ElementCount"|>, "InputEncoding" -> "WAR-ENC-List-v1", "Taxonomy" -> {"Sorting", "Comparison"}, "Completeness" -> "Characterized", "Status" -> "Active"|> -->
+<!-- => <|"Type" -> "Problem", "Label" -> "Comparison sorting", "VerificationPredicate" -> sortedPermutationQ, "MachineModel" -> "WordRAM", "CostMeasure" -> "Comparisons", "Parameters" -> <|"n" -> "ElementCount"|>, "InputEncoding" -> "WAR-ENC-List-v1", "Taxonomy" -> {"Sorting", "Comparison"}, "Completeness" -> "Characterized", "Status" -> "Active"|> -->
 
 ---
 

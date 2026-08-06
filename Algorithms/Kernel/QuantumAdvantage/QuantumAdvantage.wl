@@ -27,7 +27,7 @@ QuantumAdvantageClaim::usage = "QuantumAdvantageClaim[\"Task\" -> \[Ellipsis], \
 QuantumAdvantageStatus::usage = "QuantumAdvantageStatus[claimID] derives the claim's current status from the stored claim, edge and assumption records at query time; advantage is never stored as a fact. The result carries the as-of timestamp, admission tier, edge evidence and assumption health."
 QuantumAdvantageAssumption::usage = "QuantumAdvantageAssumption[\"Name\" -> \[Ellipsis], \"Kind\" -> \[Ellipsis], \[Ellipsis]] registers a hardness assumption as a first-class versioned object with Kind (\"B1\" information-theoretic, \"B2\" standard-assumption, \"B3\" time-bounded, \"B4\" planted-secret), AttackModel and AdversaryBound; status changes propagate to dependent claims. The available fields are listed by Options[QuantumAdvantageAssumption], and a whole association or rule list is accepted in place of the option sequence."
 QuantumCircuitProfile::usage = "QuantumCircuitProfile[circuit] gives the structural statics of a Wolfram/QuantumFramework QuantumCircuitOperator relevant to claim screening: gate count, depth, width, per-arity census and a circuit hash. Requires the Wolfram/QuantumFramework paclet."
-QuantumJobMeasurement::usage = "QuantumJobMeasurement[job] gives a measurement record for a Wolfram/QuantumFramework IBMJob, carrying the quantum-side cost fields the ledger needs: quantum seconds, cost, duration, timestamps, shots and backend."
+QuantumJobMeasurement::usage = "QuantumJobMeasurement[job] gives a measurement record for a Wolfram/QuantumFramework IBMJob, carrying the quantum-side cost fields the ledger needs: quantum time, cost and duration as quantities, plus timestamps, shots and backend. A field the vendor withheld is Missing, never a quantity."
 
 
 (* ::Section:: *)
@@ -37,8 +37,8 @@ QuantumJobMeasurement::usage = "QuantumJobMeasurement[job] gives a measurement r
 (* The advantage ledger as a specialization of the general model
    (docs/DESIGN.md 7, docs/QUANTUM-ADVANTAGE.md 6): claims, refutations and assumptions
    are records; "has advantage" is derived at query time against the store and
-   carries its as-of date. Tiered admission with a missingness vocabulary —
-   the review round's dry-runs showed every 2024–26 flagship claim fails a
+   carries its as-of date. Tiered admission with a missingness vocabulary:
+   the review round's dry-runs showed every 2024 to 2026 flagship claim fails a
    mandatory-field linter, so absence is queryable data, not a rejection.
 
    Wolfram/QuantumFramework is a dependency of the interop functions only:
@@ -58,7 +58,7 @@ $missingnessKinds = {"NotMeasured", "VendorWithheld", "PhysicallyUnobtainable", 
 
 $edgeKinds = {"Contests", "Narrows", "Supersedes", "Dequantizes", "Attempted", "Corroborates"}
 
-(* an internal predicate must be total — without the catch-all, a concrete
+(* an internal predicate must be total: without the catch-all, a concrete
    value left missingnessQ unevaluated inside the tier Which, storing an
    unevaluated Which as AdmissionTier and making the EvidenceComplete and
    AuditGrade tiers unreachable (found by the doc-authoring agents) *)
@@ -123,7 +123,7 @@ QuantumAdvantageClaim[fields_Association] /; ! KeyExistsQ[fields, "Edge"] := Mod
 		"Type" -> "Claim",
 		"AdmissionTier" -> tier,
 		(* coverage axes freeze at registration; post-hoc axes mint a NEW claim
-		   linked by a narrows edge — the D-Wave lesson *)
+		   linked by a narrows edge, the D-Wave lesson *)
 		"CoverageAxes" -> Lookup[fields, "CoverageAxes", Missing["NotMeasured"]],
 		"Registered" -> DateObject[TimeZone -> "UTC"]
 	|>];
@@ -192,7 +192,7 @@ QuantumAdvantageStatus[claimID_String] := Module[{records, claim, edges, assumpt
 ]
 
 (* staleness: no registered executable attempt within the window; per-class
-   windows derived from the ledger's own survival curves once it has them —
+   windows derived from the ledger's own survival curves once it has them,
    until then a two-year default *)
 staleQ[claim_Association, edges_List] := With[{
 	attempts = Select[edges, #Kind === "Attempted" || #Kind === "Corroborates" &],
@@ -225,18 +225,33 @@ QuantumCircuitProfile[circuit_ /; SymbolName[Head[circuit]] === "QuantumCircuitO
 		|>
 	]
 
-(* the quantum-side cost fields the ledger needs, straight off an IBMJob *)
+(* The quantum-side cost fields the ledger needs, straight off an IBMJob, in the
+   units of docs/dev/units.md: the time a job spent on the processor, the
+   verification-side cost the vendor bills it at, and its wall-clock duration are
+   all times and are all quantities, while shots, qubit counts and every other
+   census stay plain numbers.
+
+   A field the vendor withheld stays the Missing it arrived as. There is no
+   quantity of nothing: giving a unit to an absent number would turn a
+   missingness the ledger deliberately keeps queryable into a measurement that
+   was never taken. *)
 QuantumJobMeasurement[job_ /; SymbolName[Head[job]] === "IBMJob"] := <|
-	"SchemaVersion" -> 1,
+	"SchemaVersion" -> 2,
 	"MachineClass" -> "QPU",
 	"Backend" -> job["Backend"],
 	"Status" -> job["Status"],
-	"QuantumSeconds" -> Quiet @ Check[job["QuantumSeconds"], Missing["VendorWithheld"]],
-	"Cost" -> Quiet @ Check[job["Cost"], Missing["VendorWithheld"]],
-	"DurationSeconds" -> Quiet @ Check[job["Duration"], Missing["VendorWithheld"]],
+	"QuantumTime" -> jobTime @ Quiet @ Check[job["QuantumSeconds"], Missing["VendorWithheld"]],
+	"Cost" -> jobTime @ Quiet @ Check[job["Cost"], Missing["VendorWithheld"]],
+	"Duration" -> jobTime @ Quiet @ Check[job["Duration"], Missing["VendorWithheld"]],
 	"Timestamps" -> Quiet @ Check[job["Timestamps"], Missing["VendorWithheld"]],
 	"Shots" -> Quiet @ Check[job["Shots"], Missing["VendorWithheld"]],
 	"Primitive" -> Quiet @ Check[job["Primitive"], Missing["NotMeasured"]],
 	"CostBasis" -> "Measured",
 	"Timestamp" -> DateObject[TimeZone -> "UTC"]
 |>
+
+(* A reported time is normalized to seconds whether it arrives as a quantity or
+   as the bare number an older vendor accessor gave; anything else, a Missing
+   above all, is carried through untouched. *)
+jobTime[time : (_Quantity | _?NumericQ)] := toTimeQuantity[time]
+jobTime[other_] := other

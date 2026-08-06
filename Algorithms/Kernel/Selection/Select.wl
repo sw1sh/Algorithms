@@ -29,11 +29,23 @@ AlgorithmSelect::usage = "AlgorithmSelect[\"WAR-P-000002\", {matrix, rhs}] races
 (* v0 selection: an honest race with full evidence, stored as measurements so
    the corpus accumulates. The interesting derived fact this immediately
    enables is the platform x method availability matrix and the
-   Method -> Automatic disagreement rate (docs/DESIGN.md 8, first findings) —
+   Method -> Automatic disagreement rate (docs/DESIGN.md 8, first findings):
    Pardiso fails on macOS-ARM64 today, Krylov hits krymit; both are data,
-   not errors. *)
+   not errors.
+
+   Units follow docs/dev/units.md: a median of the recorded Timings is a time
+   quantity, so the reported per-method median is one, while the sort key and
+   MarginOverNext are ratios and stay plain numbers. *)
 
 $linearSolveMethods = {"Multifrontal", "Krylov", "Cholesky", "Pardiso"}
+
+(* Median of the recorded Timings is a time quantity; the race is ordered and
+   the margin is taken on the magnitude in seconds, so the comparison and the
+   ratio are plain arithmetic whatever unit a median comes back in
+   (docs/dev/units.md rule 9) *)
+medianTime[record_Association] := Median[record["Timings"]]
+
+medianSeconds[record_Association] := medianTime[record] / Quantity[1, "Seconds"]
 
 Options[AlgorithmSelect] = {
 	"Explain" -> False,
@@ -41,7 +53,7 @@ Options[AlgorithmSelect] = {
 }
 
 AlgorithmSelect["WAR-P-000002", {matrix_ ? MatrixQ, rhs_ ? VectorQ}, OptionsPattern[]] :=
-	Module[{verifier, races, viable, winner, explanation},
+	Module[{verifier, races, viable, ordered, winner, explanation},
 		verifier = AlgorithmData["WAR-P-000002", "VerificationPredicate"];
 		races = Association @ Map[
 			Function[method,
@@ -67,16 +79,16 @@ AlgorithmSelect["WAR-P-000002", {matrix_ ? MatrixQ, rhs_ ? VectorQ}, OptionsPatt
 				"AsOf" -> DateObject[TimeZone -> "UTC"]
 			|>
 		];
-		winner = First @ Keys @ SortBy[viable, Median[#Timings] &];
+		ordered = SortBy[viable, medianSeconds];
+		winner = First @ Keys @ ordered;
 		explanation = <|
 			"Problem" -> "WAR-P-000002",
 			"Recommendation" -> <|"Method" -> winner|>,
 			"Basis" -> "Race",
-			"MarginOverNext" -> With[{ordered = SortBy[viable, Median[#Timings] &]},
-				If[Length[ordered] > 1,
-					Round[Median[ordered[[2]]["Timings"]] / Median[ordered[[1]]["Timings"]], 0.01],
-					Missing["SingleViableMethod"]
-				]
+			(* a ratio of two times: dimensionless, so a plain number *)
+			"MarginOverNext" -> If[Length[ordered] > 1,
+				Round[medianSeconds[ordered[[2]]] / medianSeconds[ordered[[1]]], 0.01],
+				Missing["SingleViableMethod"]
 			],
 			"Statuses" -> Map[#Status &, races],
 			"Evidence" -> DeleteMissing @ Map[Lookup[#, "ID", Missing[]] &, races],
@@ -84,7 +96,7 @@ AlgorithmSelect["WAR-P-000002", {matrix_ ? MatrixQ, rhs_ ? VectorQ}, OptionsPatt
 			"AsOf" -> DateObject[TimeZone -> "UTC"]
 		|>;
 		If[TrueQ[OptionValue["Explain"]],
-			Append[explanation, "Timings" -> Map[<|"MedianSeconds" -> If[#Timings === {}, Missing[], Median[#Timings]], "Status" -> #Status|> &, races]],
+			Append[explanation, "Timings" -> Map[<|"MedianTime" -> If[#Timings === {}, Missing[], medianTime[#]], "Status" -> #Status|> &, races]],
 			explanation
 		]
 	]

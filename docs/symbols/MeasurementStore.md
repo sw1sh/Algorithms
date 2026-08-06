@@ -26,7 +26,9 @@ RelatedGuides: [WolframAlgorithms]
 - <code>[MeasurementStore]()[*record*]</code> accepts any association; <code>[AlgorithmBenchmark]()</code> with `"Store" -> True` appends its measurement record automatically.
 - The record read back by id carries its `"ID"` as a field.
 - Reading an id absent from the store gives `Missing["NotFound", id]`.
-- The JSON index is lossy: dates become ISO strings, and values without a JSON form are stored as their `InputForm` strings; the WXF file is the authoritative form of a record.
+- A record is read back in the current schema form, `"SchemaVersion" -> 2`, whatever form it was written in: records written before the timing fields carried units are normalized on the way out, with `"ColdSeconds"` becoming `"ColdTime"` holding a <code>[Quantity]()</code> in seconds and `"Timings"` becoming a <code>[QuantityArray]()</code> in seconds. Nothing on disk is rewritten, so a record's own `"SchemaVersion"` states the form it was written in.
+- The JSON index is lossy: dates become ISO strings, a <code>[Quantity]()</code> becomes its magnitude and unit string, and values without a JSON form are stored as their `InputForm` strings; the WXF file is the authoritative form of a record.
+- <code>[MeasurementStore]()["Dataset"]</code> rows go through the same normalization, so the index rows carry quantities too.
 - Only strings starting `"WAR-MS-"` are read as ids; any other argument is returned unevaluated.
 
 ## Basic Examples
@@ -47,7 +49,7 @@ Read the record back by its id:
 MeasurementStore[id]
 ```
 
-<!-- => <|"Status" -> "OK", "Note" -> "manual", "ID" -> "WAR-MS-c25e718dc14e6474f9bf0b0585a2ee58"|> -->
+<!-- => <|"SchemaVersion" -> 2, "Status" -> "OK", "Note" -> "manual", "ID" -> "WAR-MS-c25e718dc14e6474f9bf0b0585a2ee58"|> -->
 
 ---
 
@@ -68,7 +70,7 @@ stored = AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5, "Store" -> Tr
 stored["ID"]
 ```
 
-<!-- => "WAR-MS-58dfce7404d975b1d2d4ddc0a3a8a91d" (content-derived; varies) -->
+<!-- => "WAR-MS-8dcefa4ee4573fbd3a33251d1fd0b105" (content-derived; varies) -->
 
 The full measurement record round-trips through the store:
 
@@ -77,6 +79,14 @@ MeasurementStore[stored["ID"]]["Status"]
 ```
 
 <!-- => "OK" -->
+
+A timing distribution survives the round trip with its unit attached:
+
+```wl
+Median[MeasurementStore[stored["ID"]]["Timings"]]
+```
+
+<!-- => Quantity[2.408*^-7, "Seconds"] (varies) -->
 
 ---
 

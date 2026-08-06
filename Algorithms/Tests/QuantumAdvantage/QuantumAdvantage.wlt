@@ -127,4 +127,44 @@ VerificationTest[
 	TestID -> "Claim-Options-Populated"
 ]
 
+(* The quantum-side cost fields of a hardware job, against a stand-in job whose
+   accessors answer the way a vendor does: a time reported as a quantity, a time
+   reported as the bare number of seconds an older accessor gave, and a field the
+   vendor withheld. The first two become seconds, the third stays the Missing it
+   arrived as, and the shot count stays a plain integer. A Quantity of nothing
+   would turn a missingness the ledger keeps queryable into a measurement that
+   was never taken. *)
+Begin["QuantumJobMeasurementTest`"];
+IBMJob[_]["Backend"] := "stub_backend";
+IBMJob[_]["Status"] := "DONE";
+IBMJob[_]["QuantumSeconds"] := Missing["VendorWithheld"];
+IBMJob[_]["Cost"] := 120.;
+IBMJob[_]["Duration"] := Quantity[2, "Minutes"];
+IBMJob[_]["Timestamps"] := <|"running" -> DateObject[{2026, 2, 1}]|>;
+IBMJob[_]["Shots"] := 4096;
+IBMJob[_]["Primitive"] := "sampler";
+End[];
+
+VerificationTest[
+	Module[{record = QuantumJobMeasurement[QuantumJobMeasurementTest`IBMJob[<||>]]},
+		{
+			record["SchemaVersion"],
+			record["QuantumTime"],
+			record["Cost"],
+			record["Duration"],
+			record["Shots"],
+			KeyExistsQ[record, "QuantumSeconds"] || KeyExistsQ[record, "DurationSeconds"]
+		}
+	],
+	{
+		2,
+		Missing["VendorWithheld"],
+		Quantity[120., "Seconds"],
+		Quantity[120, "Seconds"],
+		4096,
+		False
+	},
+	TestID -> "Quantum-Job-Cost-Fields-Carry-Their-Units"
+]
+
 EndTestSection[]

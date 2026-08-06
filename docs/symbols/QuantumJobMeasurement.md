@@ -4,7 +4,7 @@ Name: QuantumJobMeasurement
 Context: Wolfram`Algorithms`
 Paclet: Wolfram/Algorithms
 URI: Wolfram/Algorithms/ref/QuantumJobMeasurement
-Keywords: [quantum job, QPU cost, quantum seconds, shots, measurement record, IBM Quantum]
+Keywords: [quantum job, QPU cost, quantum time, shots, measurement record, IBM Quantum]
 SeeAlso: [QuantumAdvantageClaim, QuantumAdvantageStatus, QuantumAdvantageAssumption, QuantumCircuitProfile]
 RelatedGuides: [WolframAlgorithms]
 ---
@@ -20,20 +20,21 @@ RelatedGuides: [WolframAlgorithms]
 
 | key | value |
 |---|---|
-| <code>"SchemaVersion"</code> | `1` |
+| <code>"SchemaVersion"</code> | `2` |
 | <code>"MachineClass"</code> | `"QPU"` |
 | <code>"Backend"</code> | the backend the job ran on |
 | <code>"Status"</code> | the job's status |
-| <code>"QuantumSeconds"</code> | billed quantum execution time |
-| <code>"Cost"</code> | the job's reported cost |
-| <code>"DurationSeconds"</code> | wall-clock duration |
+| <code>"QuantumTime"</code> | billed quantum execution time |
+| <code>"Cost"</code> | the processor time the vendor bills the job at |
+| <code>"Duration"</code> | wall-clock duration |
 | <code>"Timestamps"</code> | the job's lifecycle timestamps |
 | <code>"Shots"</code> | number of shots executed |
 | <code>"Primitive"</code> | the primitive the job ran (`"sampler"` or `"estimator"`) |
 | <code>"CostBasis"</code> | `"Measured"` |
 | <code>"Timestamp"</code> | the UTC time the record was taken |
 
-- A cost field the vendor API does not return is recorded as `Missing["VendorWithheld"]`, and an unavailable primitive as `Missing["NotMeasured"]`, so absence stays queryable data.
+- `"QuantumTime"`, `"Cost"` and `"Duration"` are times and are recorded as <code>[Quantity]()</code> objects in seconds, whether the vendor reported a quantity or a bare number. `"Shots"` is a count and stays a plain number.
+- A cost field the vendor API does not return is recorded as `Missing["VendorWithheld"]`, and an unavailable primitive as `Missing["NotMeasured"]`, so absence stays queryable data. A withheld field keeps its `Missing` and is never given a unit: there is no quantity of a measurement that was not taken.
 - `"CostBasis"` is always `"Measured"`: the record describes an executed job, never an estimate or an extrapolation.
 - The record is suitable as the quantum-side cost evidence of a claim registered with <code>[QuantumAdvantageClaim]()</code>.
 - Input that is not an `IBMJob` is returned unevaluated.
@@ -58,18 +59,29 @@ The measurement record of the job:
 QuantumJobMeasurement[job]
 ```
 
-<!-- => <|"SchemaVersion" -> 1, "MachineClass" -> "QPU", "Backend" -> "ibm_torino", "Status" -> "DONE", "QuantumSeconds" -> …, "Cost" -> …, "DurationSeconds" -> …, "Timestamps" -> …, "Shots" -> 1024, "Primitive" -> "sampler", "CostBasis" -> "Measured", "Timestamp" -> DateObject[…, UTC]|> -->
+<!-- => <|"SchemaVersion" -> 2, "MachineClass" -> "QPU", "Backend" -> "ibm_torino", "Status" -> "DONE", "QuantumTime" -> Quantity[…, "Seconds"], "Cost" -> Quantity[…, "Seconds"], "Duration" -> Quantity[…, "Seconds"], "Timestamps" -> …, "Shots" -> 1024, "Primitive" -> "sampler", "CostBasis" -> "Measured", "Timestamp" -> DateObject[…, UTC]|> -->
 
 ## Scope
 
-A quantity the vendor withholds is recorded as an explicit missingness value:
+The billed quantum execution time carries its unit; a value the vendor withholds is recorded as an explicit missingness value instead:
 
 ```wl
 #| eval: false
-QuantumJobMeasurement[job]["QuantumSeconds"]
+QuantumJobMeasurement[job]["QuantumTime"]
 ```
 
-<!-- => the billed quantum seconds, or Missing["VendorWithheld"] when the API does not expose them -->
+<!-- => Quantity[…, "Seconds"], or Missing["VendorWithheld"] when the API does not expose it -->
+
+---
+
+The number of shots is a count, so it carries no unit:
+
+```wl
+#| eval: false
+QuantumJobMeasurement[job]["Shots"]
+```
+
+<!-- => 1024 -->
 
 ---
 

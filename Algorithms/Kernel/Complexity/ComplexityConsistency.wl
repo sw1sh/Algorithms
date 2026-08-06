@@ -28,7 +28,11 @@ ComplexityConsistency::usage = "ComplexityConsistency[f, generator, sizes, claim
 
 (* The field's most-wanted unbuilt fact (docs/PRIOR-ART.md section 4): a stored,
    queryable link between an implementation's measured scaling and its claimed
-   asymptotic bound. Entirely mechanizable; built nowhere before. *)
+   asymptotic bound. Entirely mechanizable; built nowhere before.
+
+   Units follow docs/dev/units.md: the per-size medians are time quantities, and
+   the log-log fit divides them by the unit first, so the regression, the fitted
+   exponent, its standard error and the tolerance are all unit-free numbers. *)
 
 Options[ComplexityConsistency] = {
 	"Tolerance" -> 0.35,   (* |measured - claimed| exponent slack; Log factors blur ~0.15 at these sizes *)
@@ -37,14 +41,19 @@ Options[ComplexityConsistency] = {
 
 ComplexityConsistency[f_, generator_, sizes : {__Integer}, claim_ComplexityBound ? ComplexityBoundQ, OptionsPattern[]] :=
 	Module[{timings, logSizes, logTimes, design, fit, residuals, slope, slopeError, claimed, consistent},
+		(* a record whose status is not OK carries the empty distribution, which
+		   has no median: that size counts as not measured *)
 		timings = Map[
 			Function[n,
 				With[{instance = generator[n]},
-					Median @ Lookup[
-						AlgorithmBenchmark[f, instance,
-							MaxIterations -> 12, "Warmup" -> 1,
-							TimeConstraint -> OptionValue[TimeConstraint]],
-						"Timings", {Missing["NotMeasured"]}
+					Replace[
+						Lookup[
+							AlgorithmBenchmark[f, instance,
+								MaxIterations -> 12, "Warmup" -> 1,
+								TimeConstraint -> OptionValue[TimeConstraint]],
+							"Timings", {}
+						],
+						{samples_QuantityArray :> Median[samples], _ :> Missing["NotMeasured"]}
 					]
 				]
 			],
@@ -52,7 +61,9 @@ ComplexityConsistency[f_, generator_, sizes : {__Integer}, claim_ComplexityBound
 		];
 		If[AnyTrue[timings, MissingQ], Return @ <|"Consistent" -> Indeterminate, "Reason" -> "MeasurementFailed"|>];
 		logSizes = N @ Log[sizes];
-		logTimes = N @ Log[timings];
+		(* the fit is unit-free arithmetic: divide the medians by the second
+		   before taking logarithms (docs/dev/units.md rule 9) *)
+		logTimes = N @ Log[timings / Quantity[1, "Seconds"]];
 		design = Transpose[{ConstantArray[1., Length[logSizes]], logSizes}];
 		fit = LeastSquares[design, logTimes];
 		slope = Last[fit];
@@ -67,13 +78,14 @@ ComplexityConsistency[f_, generator_, sizes : {__Integer}, claim_ComplexityBound
 			Indeterminate
 		];
 		<|
+			(* exponents and their errors are dimensionless: never a quantity *)
 			"MeasuredExponent" -> Round[slope, 0.01],
 			"ExponentStandardError" -> If[NumericQ[slopeError], Round[slopeError, 0.01], slopeError],
 			"ClaimedExponent" -> claimed,
 			"Claim" -> claim,
 			"Consistent" -> consistent,
 			"Sizes" -> sizes,
-			"MedianSeconds" -> AssociationThread[sizes, timings],
+			"MedianTime" -> AssociationThread[sizes, timings],
 			"Basis" -> "GeneratorLadder",
 			"Machine" -> Lookup[MachineProfile[], "MachineID"]
 		|>

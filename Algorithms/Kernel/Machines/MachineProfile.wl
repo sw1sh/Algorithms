@@ -15,6 +15,8 @@ PackageExported[MachineState]
 
 PackageScoped[sysctlString]
 PackageScoped[sysctlNumber]
+PackageScoped[machineIdentity]
+PackageScoped[upgradeByteFields]
 
 
 (* ::Section:: *)
@@ -29,17 +31,23 @@ MachineState::usage = "MachineState[] gives the volatile machine state (OS build
 (*Function Definitions*)
 
 
-(* Structured hardware descriptor — nothing like it exists in the language
+(* Structured hardware descriptor: nothing like it exists in the language
    ($SystemID cannot distinguish an M1 from an M4; docs/PRIOR-ART.md section 5).
 
    Two-level identity (docs/REVIEW.md): the stable hardware tuple keys the machine;
-   volatile patch state lives in MachineState[], recorded per measurement —
-   hashing everything into one id orphans a fleet's measurements at every patch.
+   volatile patch state lives in MachineState[], recorded per measurement.
+   Hashing everything into one id orphans a fleet's measurements at every patch.
 
    Cache hierarchy is PER CORE TYPE: a flat hierarchy mis-describes every hybrid
    CPU (M3 Max: P-cores L1d 128KB / L2 16MB per 6-core cluster; E-cores 64KB /
    4MB per 4). Apple Silicon exposes no microcode: the key is (cpufamily, model,
-   OS build). Per-field provenance in "DescriptorSource"; VM topology untrusted. *)
+   OS build). Per-field provenance in "DescriptorSource"; VM topology untrusted.
+
+   Units follow docs/dev/units.md: memory and every cache size are quantities in
+   bytes under unit-free names, while core counts, load averages and load per
+   core are dimensionless and stay plain. The detection functions below read the
+   RAW tuple, in the bare-number form the machine identity has always hashed;
+   assembleProfile hashes that tuple and only then puts the units on. *)
 
 $machineProfileCache = None
 
@@ -185,27 +193,100 @@ fallbackProfile[] := assembleProfile[<|
 
 (* ---- assembly ---- *)
 
+(* Identity first, units second. The MachineID is hashed from the RAW hardware
+   tuple, before any value gains a unit: an id that moved because a byte count
+   became a Quantity would silently orphan every record already keyed to the
+   machine, and identifiers here are immutable (AGENTS.md). Wrapping happens
+   afterwards, on the way out, in upgradeByteFields. *)
 assembleProfile[fields_Association] := Join[
 	<|
 		"SystemID" -> $SystemID,
 		"OperatingSystem" -> $OperatingSystem,
 		"KernelVersion" -> $Version
 	|>,
-	fields,
-	<|"MachineID" -> "WAR-M-" <> IntegerString[
-		Hash[
-			KeyTake[fields, {"Model", "CPUFamily", "Architecture", "Cores", "CacheHierarchy", "MemoryBytes"}],
-			"SHA256"
-		],
-		16, 16
-	]|>
+	upgradeByteFields[fields],
+	<|"MachineID" -> machineIdentity[fields]|>
 ]
+
+(* takes the raw detected tuple, whose sizes are bare byte counts under their
+   v1 names; the key list and the bare-number form together are the identity,
+   so neither may change *)
+machineIdentity[fields_Association] := "WAR-M-" <> IntegerString[
+	Hash[
+		KeyTake[fields, {"Model", "CPUFamily", "Architecture", "Cores", "CacheHierarchy", "MemoryBytes"}],
+		"SHA256"
+	],
+	16, 16
+]
+
+(* ---- byte-valued fields (docs/dev/units.md rules 1 and 3) ----
+
+   Memory and cache sizes become quantities in bytes and lose the unit from
+   their names. The same pass is the read-time upgrade for records written
+   before the convention: identical renames, identical wrapping, idempotent on a
+   value that already carries its unit, so a v1 record on disk reads back in the
+   current form without being rewritten. Counts (PhysicalCores, LogicalCores,
+   CoresPerL2) are dimensionless and are left alone. *)
+
+$byteRenames = <|
+	"MemoryBytes" -> "Memory",
+	"ProcessMemoryBytes" -> "ProcessMemory",
+	"CacheLineBytes" -> "CacheLine",
+	"L1DataBytes" -> "L1Data",
+	"L1InstructionBytes" -> "L1Instruction",
+	"L2Bytes" -> "L2",
+	"LineBytes" -> "Line"
+|>
+
+$byteKeys = Values[$byteRenames]
+
+upgradeByteFields[assoc_Association] := Association @ KeyValueMap[upgradeByteField, assoc]
+
+upgradeByteField[key_, value_] := With[{renamed = Lookup[$byteRenames, key, key]},
+	renamed -> Which[
+		MemberQ[$byteKeys, renamed], asBytes[value],
+		renamed === "CacheHierarchy" && AssociationQ[value], upgradeCacheFields[value],
+		AssociationQ[value], upgradeByteFields[value],
+		True, value
+	]
+]
+
+(* inside a cache hierarchy a plain "Size" is a size too, and Linux sysfs
+   reports it as a string in binary multiples ("32K"). The parse lives here
+   rather than in the reading, so the identity keeps hashing the raw string, and
+   it is confined to the cache hierarchy: a "Size" anywhere else is a count. *)
+upgradeCacheFields[assoc_Association] := Association @ KeyValueMap[
+	With[{renamed = Lookup[$byteRenames, #1, #1]},
+		renamed -> Which[
+			MemberQ[$byteKeys, renamed] || renamed === "Size", asBytes[#2],
+			AssociationQ[#2], upgradeCacheFields[#2],
+			True, #2
+		]
+	] &,
+	assoc
+]
+
+$binaryScales = <|"" -> 1, "K" -> 1024, "M" -> 1024^2, "G" -> 1024^3|>
+
+asBytes[bytes_Quantity] := bytes
+asBytes[bytes_?NumberQ] := Quantity[bytes, "Bytes"]
+asBytes[reading_String] := Replace[
+	StringCases[
+		reading,
+		StartOfString ~~ digits : DigitCharacter .. ~~ scale : ("K" | "M" | "G" | "") ~~ EndOfString :>
+			ToExpression[digits] * $binaryScales[scale]
+	],
+	{{bytes_} :> Quantity[bytes, "Bytes"], _ :> reading}
+]
+asBytes[other_] := other
 
 (* One-minute load average, as a fraction of the logical core count. Contention
    is measurement provenance, not trivia: a ceiling measured on a busy machine
    is silently wrong forever, and this study caught exactly that (a cached fp64
    ceiling 7.15 times below the idle-machine value, taken while a dozen agents
-   were running). Recording it makes a poisoned record self-identifying. *)
+   were running). Recording it makes a poisoned record self-identifying.
+   Both the average and the per-core fraction are dimensionless, so they stay
+   plain numbers (docs/dev/units.md rule 2). *)
 loadAverage[] := Replace[
 	Quiet @ Check[
 		Switch[$OperatingSystem,
@@ -234,6 +315,6 @@ MachineState[] := DeleteMissing @ <|
 		_, Missing["NotAvailable"]
 	],
 	"WolframVersion" -> $Version,
-	"ProcessMemoryBytes" -> MemoryInUse[],
+	"ProcessMemory" -> Quantity[MemoryInUse[], "Bytes"],
 	"Timestamp" -> DateObject[TimeZone -> "UTC"]
 |>

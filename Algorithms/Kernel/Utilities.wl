@@ -19,6 +19,8 @@ PackageScoped[storeIDs]
 PackageScoped[jsonSanitize]
 PackageScoped[runCommand]
 PackageScoped[bestOf]
+PackageScoped[toSeconds]
+PackageScoped[toTimeQuantity]
 
 
 (* ::Section:: *)
@@ -75,15 +77,36 @@ storeRead[store_String, id_String] :=
 
 storeIDs[store_String] := FileBaseName /@ FileNames["*.wxf", storeDirectory[store]]
 
-(* Lossy JSON projection: quantities to magnitude+unit, dates to ISO strings,
-   anything else unserializable to its InputForm string. *)
+(* Lossy JSON projection (docs/dev/units.md rule 8): quantities to magnitude+unit,
+   quantity arrays to magnitudes+unit, dates to ISO strings, anything else
+   unserializable to its InputForm string. A quantity-shaped head that falls
+   through to the InputForm catch-all corrupts the index silently, so every one
+   of them needs its own rule here. *)
 jsonSanitize[association_Association] := Association @ KeyValueMap[ToString[#1] -> jsonSanitize[#2] &, association]
 jsonSanitize[list_List] := jsonSanitize /@ list
-jsonSanitize[quantity_Quantity] := <|"Value" -> QuantityMagnitude[quantity], "Unit" -> ToString[QuantityUnit[quantity], InputForm]|>
+jsonSanitize[quantity_Quantity] := <|"Value" -> QuantityMagnitude[quantity], "Unit" -> jsonUnitString[QuantityUnit[quantity]]|>
+jsonSanitize[array_QuantityArray] := <|
+	"Values" -> QuantityMagnitude[array],
+	"Unit" -> jsonUnitString[First[Flatten[{QuantityUnit[array]}], None]]
+|>
 jsonSanitize[date_DateObject] := DateString[date, "ISODateTime"]
 jsonSanitize[bytes_ByteArray] := BaseEncode[bytes]
 jsonSanitize[atom : (_String | _Integer | _Real | True | False | Null)] := atom
 jsonSanitize[other_] := ToString[other, InputForm]
+
+(* QuantityUnit gives one unit per element for a QuantityArray, so the array rule
+   takes the first; the InputForm string keeps a string unit quoted, which is what
+   upgradeRecord reads back. *)
+jsonUnitString[unit_] := ToString[unit, InputForm]
+
+(* Time-valued options accept a Quantity or a bare number meaning seconds
+   (docs/dev/units.md rule 5): toSeconds for arithmetic, toTimeQuantity for
+   anything that reaches a record. *)
+toSeconds[quantity_Quantity] := QuantityMagnitude[UnitConvert[quantity, "Seconds"]]
+toSeconds[seconds_?NumericQ] := seconds
+
+toTimeQuantity[quantity_Quantity] := UnitConvert[quantity, "Seconds"]
+toTimeQuantity[seconds_?NumericQ] := Quantity[seconds, "Seconds"]
 
 runCommand[command_String, args___String] :=
 	Quiet @ Check[RunProcess[{command, args}, "StandardOutput"], Missing["NotAvailable"]]

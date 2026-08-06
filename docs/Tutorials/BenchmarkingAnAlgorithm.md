@@ -14,6 +14,8 @@ A timing is not a benchmark. The same computation can run twice as fast on one m
 
 This note walks through the whole workflow: identify the machine with <code>[MachineProfile]()</code>, calibrate it with <code>[AlgorithmCalibrate]()</code>, measure a computation with <code>[AlgorithmBenchmark]()</code> under verification, store the record with <code>[MeasurementStore]()</code>, and check the measured scaling against a claimed bound with <code>[ComplexityConsistency]()</code>.
 
+Throughout, a value with a physical dimension is a <code>[Quantity]()</code> and a value without one is a plain number: times, cold starts and cache sizes carry their unit with them, while counts, batch sizes, exponents and relative tolerances stay bare. A field name therefore never repeats a unit its value already carries, and the complete timing distribution is one <code>[QuantityArray]()</code> in seconds.
+
 ## Machine Identity
 
 Every measurement is keyed to the machine that produced it. <code>[MachineProfile]()</code> detects a structured hardware descriptor of the current machine and derives from the stable hardware tuple (model, core counts, cache hierarchy, memory) a `"MachineID"` that stays fixed across sessions and operating-system updates.
@@ -28,37 +30,37 @@ MachineProfile[]["MachineID"]
 
 ---
 
-The descriptor records cores and caches per core type, because on a hybrid CPU the performance and efficiency cores have different cache hierarchies:
+The descriptor records cores and caches per core type, because on a hybrid CPU the performance and efficiency cores have different cache hierarchies. Core counts are counts, so they are plain integers; every cache size and the installed memory are quantities in bytes:
 
 ```wl
-KeyTake[MachineProfile[], {"Model", "Cores", "CacheHierarchy", "MemoryBytes", "TopologyTrust"}]
+KeyTake[MachineProfile[], {"Model", "Cores", "CacheHierarchy", "Memory", "TopologyTrust"}]
 ```
 
-<!-- => <|"Model" -> "Apple M3 Max", "Cores" -> <|"Performance" -> <|"PhysicalCores" -> 12, ...|>, "Efficiency" -> ...|>, "CacheHierarchy" -> <|"Performance" -> <|"L1DataBytes" -> 131072, "L2Bytes" -> 16777216, ...|>, ...|>, "MemoryBytes" -> 51539607552, "TopologyTrust" -> "Trusted"|> -->
+<!-- => <|"Model" -> "Apple M3 Max", "Cores" -> <|"Performance" -> <|"PhysicalCores" -> 12, "LogicalCores" -> 12|>, "Efficiency" -> <|"PhysicalCores" -> 4, "LogicalCores" -> 4|>|>, "CacheHierarchy" -> <|"Performance" -> <|"L1Data" -> Quantity[131072, "Bytes"], "L1Instruction" -> Quantity[196608, "Bytes"], "L2" -> Quantity[16777216, "Bytes"], "CoresPerL2" -> 6|>, "Efficiency" -> <|"L1Data" -> Quantity[65536, "Bytes"], "L1Instruction" -> Quantity[131072, "Bytes"], "L2" -> Quantity[4194304, "Bytes"], "CoresPerL2" -> 4|>|>, "Memory" -> Quantity[51539607552, "Bytes"], "TopologyTrust" -> "Trusted"|> -->
 
 ---
 
-The identity is two-level: everything that changes with a patch (the operating-system build, the memory pressure of the running kernel) lives in <code>[MachineState]()</code> and is recorded alongside each individual measurement, never hashed into the machine identity. Folding volatile state into the identity would give the machine a new id at every system update and orphan all of its accumulated measurements.
+The identity is two-level: everything that changes with a patch or with the minute (the operating-system build, the memory pressure of the running kernel, the load the machine is under) lives in <code>[MachineState]()</code> and is recorded alongside each individual measurement, never hashed into the machine identity. Folding volatile state into the identity would give the machine a new id at every system update and orphan all of its accumulated measurements.
 
-The volatile state recorded with each measurement:
+The volatile state recorded with each measurement; the process memory is a quantity in bytes, while the load average and the load per core are dimensionless and stay plain:
 
 ```wl
 MachineState[]
 ```
 
-<!-- => <|"OSBuild" -> "25F84", "WolframVersion" -> "15.0.0 for Mac OS X ARM (64-bit) ...", "ProcessMemoryBytes" -> 148487216, "Timestamp" -> DateObject[...]|> -->
+<!-- => <|"OSBuild" -> "25F84", "LoadAverage" -> 3.79, "LoadPerCore" -> 0.24, "WolframVersion" -> "15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)", "ProcessMemory" -> Quantity[257274048, "Bytes"], "Timestamp" -> DateObject[...]|> (load and memory vary per session) -->
 
 ## Calibration
 
 Timings from two different machines cannot be made directly comparable: cross-machine normalization tops out at roughly a factor of two, a limit established in the DIMACS Implementation Challenges and still operative. Rather than pretending the correction away, every measurement carries a calibration record, a fixed, seeded reference workload timed on the same machine, so that a reader comparing numbers across machines can apply the correction themselves and knows its limits.
 
-The calibration record of this machine, a best-of-five timing of a fixed sorting, dense matrix and hashing workload:
+The calibration record of this machine, a best-of-five timing of a fixed sorting, dense matrix and hashing workload; each reference timing is a quantity, so the field naming it does not repeat the unit:
 
 ```wl
 AlgorithmCalibrate[]
 ```
 
-<!-- => <|"Suite" -> "WAR-CAL-v1", "Machine" -> "WAR-M-...", "SortRealsSeconds" -> 0.0017, "DenseDotSeconds" -> 0.00066, "HashSeconds" -> 0.00044, "Timestamp" -> DateObject[...], "ID" -> "WAR-CAL-..."|> -->
+<!-- => <|"SchemaVersion" -> 2, "Suite" -> "WAR-CAL-v1", "Machine" -> "WAR-M-d432d060eaab72e5", "SortRealsTime" -> Quantity[0.00177, "Seconds"], "DenseDotTime" -> Quantity[0.000117, "Seconds"], "HashTime" -> Quantity[0.000442, "Seconds"], "Timestamp" -> DateObject[...], "ID" -> "WAR-CAL-e9ac5b78c67358d7351db9500d9eb3df"|> (timings vary per run) -->
 
 The record is cached for the session and appended to the local calibration store; its `"ID"` is stamped into every measurement made on this machine.
 
@@ -72,7 +74,9 @@ Measure sorting $10^4$ random reals, keeping at most ten measurement batches:
 record = AlgorithmBenchmark[Sort, RandomReal[1, 10^4], MaxIterations -> 10]
 ```
 
-<!-- => <|"SchemaVersion" -> 1, "Status" -> "OK", "ColdSeconds" -> 0.00017, "Timings" -> {...}, "Phase" -> "SteadyState", "Methodology" -> <|...|>, "Correctness" -> <|...|>, "Metadata" -> <||>, "Machine" -> "WAR-M-...", "MachineState" -> <|...|>, "Environment" -> <|...|>, "Calibration" -> "WAR-CAL-...", "QualityLevel" -> 1, "Timestamp" -> DateObject[...], "Measurer" -> ...|> -->
+<!-- => <|"SchemaVersion" -> 2, "Status" -> "OK", "ColdTime" -> Quantity[0.000178, "Seconds"], "Timings" -> QuantityArray[<8 samples>, "Seconds"], "Phase" -> "SteadyState", "Methodology" -> <|...|>, "Correctness" -> <|...|>, "Metadata" -> <||>, "Machine" -> "WAR-M-d432d060eaab72e5", "MachineState" -> <|...|>, "Environment" -> <|...|>, "Calibration" -> "WAR-CAL-...", "QualityLevel" -> 1, "Timestamp" -> DateObject[...], "Measurer" -> ...|> (the timings, the batch count and the detected phase vary per run) -->
+
+The record is written at schema version 2: the dimensional fields are quantities, the counts inside `"Methodology"` are plain, and a record written under the older schema is upgraded to this form when it is read back rather than rewritten on disk.
 
 ---
 
@@ -82,37 +86,47 @@ The record keeps the complete per-call timing distribution, never a summary; a s
 record["Timings"]
 ```
 
-<!-- => {0.0000864, 0.0000861, 0.0000858, ...} (~8-10 per-call seconds, one sample per batch) -->
+<!-- => a QuantityArray summary box, Dimensions: {8}, Unit: Seconds, MinMax {0.0000827018 s, 0.000084193 s} (8 to 10 samples, one per batch, varying per run) -->
+
+---
+
+The samples themselves, one per batch, each a per-call time:
+
+```wl
+Normal[record["Timings"]]
+```
+
+<!-- => {Quantity[0.00008419298245614035, "Seconds"], Quantity[0.00008368421052631579, "Seconds"], Quantity[0.00008287719298245613, "Seconds"], Quantity[0.00008338596491228071, "Seconds"], Quantity[0.00008270175438596492, "Seconds"], Quantity[0.00008340350877192983, "Seconds"], Quantity[0.0000836140350877193, "Seconds"], Quantity[0.00008333333333333333, "Seconds"]} (varies per run) -->
 
 ---
 
 The cold first call, which includes autoloading and caching effects, is measured separately from the warmed per-call times:
 
 ```wl
-record["ColdSeconds"]
+record["ColdTime"]
 ```
 
-<!-- => 0.00026 (varies per run; roughly 2-3x the steady per-call time) -->
+<!-- => Quantity[0.000178, "Seconds"] (varies per run; roughly 2x the steady per-call time) -->
 
 ---
 
-The median of the stored timing distribution is the warmed per-call time:
+<code>[Median]()</code> over the stored distribution gives back the warmed per-call time in seconds, so the unit survives the statistic:
 
 ```wl
 Median[record["Timings"]]
 ```
 
-<!-- => 0.000103 (varies per run) -->
+<!-- => Quantity[0.00008339473684210527, "Seconds"] (varies per run) -->
 
 ---
 
-The methodology travels with the numbers: calls faster than the timing floor are batched so that every timed sample is well above the clock's resolution, and each batch contributes one per-call sample:
+The methodology travels with the numbers: calls faster than the timing floor are batched so that every timed sample is well above the clock's resolution, and each batch contributes one per-call sample. The floor is the `"MinimumBatchTime"` option, which defaults to `Quantity[0.01, "Seconds"]` and accepts either a <code>[Quantity]()</code> or a bare number meaning seconds. Everything the methodology records is a count or a dimensionless tolerance, so nothing here is a quantity:
 
 ```wl
 record["Methodology"]
 ```
 
-<!-- => <|"Warmup" -> 2, "Batches" -> 8, "BatchSize" -> 59, "Timed" -> "Apply", "Clock" -> "AbsoluteTiming", "SteadyStateTolerance" -> 0.05|> -->
+<!-- => <|"Warmup" -> 2, "Batches" -> 8, "BatchSize" -> 57, "Timed" -> "Apply", "Clock" -> "AbsoluteTiming", "SteadyStateTolerance" -> 0.05|> (the batch count and batch size vary with the machine and the run) -->
 
 ---
 
@@ -141,7 +155,7 @@ KeyTake[
 
 ---
 
-A computation whose result fails verification gets the status `"WrongAnswer"` and contributes no timings at all:
+A computation whose result fails verification gets the status `"WrongAnswer"` and contributes no timings at all; the empty distribution is the empty list, since `QuantityArray[{}, "Seconds"]` evaluates to `{}`:
 
 ```wl
 KeyTake[
@@ -165,11 +179,11 @@ stored = AlgorithmBenchmark[Sort, RandomReal[1, 10^4],
 stored["ID"]
 ```
 
-<!-- => "WAR-MS-853b1079f8f24c24f418b03a874c5a91" (content-derived, differs per record) -->
+<!-- => "WAR-MS-8071ade10170228d60794ef7e1992ae3" (content-derived, differs per record) -->
 
 ---
 
-Any stored record reads back by id, carrying the machine identity and the calibration that make it interpretable later:
+Any stored record reads back by id in the current schema form, carrying the machine identity and the calibration that make it interpretable later:
 
 ```wl
 KeyTake[MeasurementStore[stored["ID"]], {"Status", "Phase", "Machine", "Calibration"}]
@@ -185,7 +199,7 @@ KeyTake[MeasurementStore[stored["ID"]], {"Status", "Phase", "Machine", "Calibrat
 Take[MeasurementStore[], UpTo[3]]
 ```
 
-<!-- => {"WAR-MS-0059d8ed2c541c88610e1efcd3faf910", "WAR-MS-04d10c9d1d7a65415d4d7a1bfb131071", "WAR-MS-04d291b9acd9a5c802bcca677ad0106d"} -->
+<!-- => {"WAR-MS-0059d8ed2c541c88610e1efcd3faf910", "WAR-MS-01910597383f923723ad519c74eca618", "WAR-MS-04757c61830e3b7f06b13c9585c6e96b"} (the local store grows with every run) -->
 
 ---
 
@@ -200,7 +214,7 @@ Dataset[
 
 <!-- => Dataset with one row per record: Status, Phase, Machine, Timestamp -->
 
-Alongside the full records, the store maintains a deliberately lossy JSON index, readable as `MeasurementStore["Dataset"]`. The index is the external interchange format; the WXF records remain canonical.
+Alongside the full records, the store maintains a deliberately lossy JSON index, readable as `MeasurementStore["Dataset"]`. The index is the external interchange format; the WXF records remain canonical. JSON carries no quantities, so the index holds each one as its magnitude beside its unit string, and the reader rebuilds the quantity on the way out.
 
 ## Measured Scaling versus Claimed Bounds
 
@@ -213,16 +227,16 @@ consistency = ComplexityConsistency[Sort, RandomReal[1, #] &,
     {2000, 8000, 32000, 128000}, ComplexityBound[\[FormalN] Log[\[FormalN]]]]
 ```
 
-<!-- => <|"MeasuredExponent" -> 1.23, "ExponentStandardError" -> 0.03, "ClaimedExponent" -> 1, "Claim" -> O(n log n), "Consistent" -> True, "Sizes" -> {2000, 8000, 32000, 128000}, "MedianSeconds" -> <|2000 -> 0.000014, ..., 128000 -> 0.0023|>, "Basis" -> "GeneratorLadder", "Machine" -> "WAR-M-..."|> -->
+<!-- => <|"MeasuredExponent" -> 1.26, "ExponentStandardError" -> 0.06, "ClaimedExponent" -> 1, "Claim" -> O(n log n), "Consistent" -> True, "Sizes" -> {2000, 8000, 32000, 128000}, "MedianTime" -> <|2000 -> Quantity[0.000013967999999999999, "Seconds"], 8000 -> Quantity[0.00006178985507246376, "Seconds"], 32000 -> Quantity[0.0004885333333333334, "Seconds"], 128000 -> Quantity[0.002328125, "Seconds"]|>, "Basis" -> "GeneratorLadder", "Machine" -> "WAR-M-d432d060eaab72e5"|> (timings vary per run) -->
 
-The measured exponent sits above the claimed polynomial exponent of $1$ because logarithmic factors and cache effects blur measured slopes by a few tenths at practical sizes; the default consistency tolerance of $0.35$ absorbs exactly that blur.
+The per-size medians are quantities and the fitted exponent is not: an exponent is dimensionless, and so is its standard error. The measured exponent sits above the claimed polynomial exponent of $1$ because logarithmic factors and cache effects blur measured slopes by a few tenths at practical sizes; the default consistency tolerance of $0.35$ absorbs exactly that blur.
 
 ---
 
-The median timings up the ladder on log-log axes, whose slope is the measured exponent:
+The median timings up the ladder on log-log axes, whose slope is the measured exponent; a plot coordinate is a bare number, so each median is divided by the second first:
 
 ```wl
-ListLogLogPlot[consistency["MedianSeconds"],
+ListLogLogPlot[consistency["MedianTime"] / Quantity[1, "Seconds"],
     Joined -> True, Mesh -> All, AxesLabel -> {"n", "seconds"}, ImageSize -> Medium]
 ```
 
@@ -240,7 +254,7 @@ KeyTake[
 ]
 ```
 
-<!-- => <|"MeasuredExponent" -> 1.25, "ClaimedExponent" -> 2, "Consistent" -> False|> -->
+<!-- => <|"MeasuredExponent" -> 1.26, "ClaimedExponent" -> 2, "Consistent" -> False|> (the exponent varies slightly per run) -->
 
 ## Durable and Volatile Facts
 

@@ -14,6 +14,8 @@ Dense matrix multiplication is the standard case of an algorithm whose asymptoti
 
 This note works that question end to end for one problem: three algorithms, seven registered implementations, and four runtimes underneath them, the Wolfram virtual machine, the vendor BLAS the kernel links against, a C compiler's output and NumPy on CPython, measured on every machine available and committed as a single snapshot. Every number below is read back out of that snapshot with <code>[AlgorithmStudy]()</code>; nothing on this page re-times anything. Each row of the snapshot is an ordinary measurement record of the kind described in [Benchmarking an Algorithm](paclet:Wolfram/Algorithms/tutorial/BenchmarkingAnAlgorithm), carrying the machine that produced it, that machine's calibration, the methodology behind the timings and a correctness verdict on the product it computed.
 
+Dimensional values below are quantities: medians and calibration timings in seconds, memory and cache sizes in bytes, effective rates in gigaflops, bandwidth in gigabytes per second. Dimensionless values are plain numbers: instance sizes, fitted exponents and their standard errors, fractions of peak, and the ratios between two machines. A field name never repeats a unit its value already carries.
+
 ## The Study
 
 A study is a script plus a committed snapshot, never a live query. The script runs on a machine, appends every record to that machine's local measurement store and writes a self-contained file; the snapshots collected from every machine are merged into one asset, and <code>[AlgorithmStudy]()</code> is the read side of that asset.
@@ -34,7 +36,9 @@ The definition names the problem measured, the script that produces the rows and
 AlgorithmStudy["MatrixProduct", "Definition"]
 ```
 
-<!-- => <|"Label" -> "Dense matrix multiplication across machines", "Problem" -> "WAR-P-000003", "Asset" -> "MatrixProductStudy", "Script" -> "scripts/studies/matmul.wls", "SchemaVersion" -> 1|> -->
+<!-- => <|"Label" -> "Dense matrix multiplication across machines", "Problem" -> "WAR-P-000003", "Asset" -> "MatrixProductStudy", "Script" -> "scripts/studies/matmul.wls", "SchemaVersion" -> 2|> -->
+
+The schema version a study declares is the version its reader gives back, not the version any particular file on disk was written in: the committed asset is left exactly as the machines wrote it, and the reader normalizes on the way out.
 
 ---
 
@@ -119,14 +123,14 @@ The two imported rows are deliberately unattributed. `Dot` reaches Accelerate an
 
 Three machines carried the study: one laptop and two rented pods.
 
-The machine records the snapshot carries:
+The machine records the snapshot carries; the installed memory is a quantity in bytes and the record count is a count:
 
 ```wl
 AlgorithmStudy["MatrixProduct", "Machines"][
-	All, {"Model", "Provider", "MemoryBytes", "RecordCount"}]
+	All, {"Model", "Provider", "Memory", "RecordCount"}]
 ```
 
-<!-- => Dataset: WAR-M-0fec215e8fa689d6 unknown/PrimeIntellect/17314086912/35; WAR-M-1b26189e7ab7ebe9 unknown/PrimeIntellect/34493956096/35; WAR-M-d432d060eaab72e5 Apple M3 Max/None/51539607552/42 -->
+<!-- => Dataset: WAR-M-0fec215e8fa689d6 unknown/PrimeIntellect/Quantity[17314086912, "Bytes"]/35; WAR-M-1b26189e7ab7ebe9 unknown/PrimeIntellect/Quantity[34493956096, "Bytes"]/35; WAR-M-d432d060eaab72e5 Apple M3 Max/None/Quantity[51539607552, "Bytes"]/42 -->
 
 The two pods report `"unknown"` as their model: their virtualized `/proc/cpuinfo` carries no model name, so <code>[MachineProfile]()</code> records the absence rather than guessing a part number. Their identity still holds, because it is derived from the stable hardware tuple, not from a marketing string.
 
@@ -157,36 +161,37 @@ Keys[analysis]
 
 ---
 
-Abbreviate the registry identifiers to their distinguishing tail, so that the tables and plots below stay readable:
+Abbreviate the registry identifiers to their distinguishing tail, and name the rate unit the plots below divide by, so that the tables and plots stay readable:
 
 ```wl
 short[id_String] := StringDelete[id, "WAR-I-matmul-"];
 apple = "WAR-M-d432d060eaab72e5";
+gflops = Quantity[1, "GigaFLOPs" / "Seconds"];
 ```
 
 ---
 
-The rate reported is effective: the problem's cost measure $2n^3$ over the measured median, so an implementation that performs fewer arithmetic operations shows up as delivering the same product faster, which is the quantity a caller choosing an implementation cares about.
+The rate reported is effective: the problem's cost measure $2n^3$ over the measured median, so an implementation that performs fewer arithmetic operations shows up as delivering the same product faster, which is the quantity a caller choosing an implementation cares about. The column is named `"Throughput"` for the metric rather than for the unit its values carry, so rounding, ratios and comparisons all stay dimensional.
 
-Effective rate in GFLOPS on the one machine that ran all seven implementations:
+Effective rate on the one machine that ran all seven implementations:
 
 ```wl
 Dataset @ KeySort @ KeyMap[short] @ Map[
-	KeySort @ KeyMap[ToExpression] @ Map[Round[#, 0.1] &, #GFLOPS] &,
+	KeySort @ KeyMap[ToExpression] @ Map[Round[#, 0.1] &, #Throughput] &,
 	analysis["ByMachine", apple, "Implementations"]
 ]
 ```
 
-<!-- => Dataset, rows c-blocked 18.2/17.7/13.3/11.6/10.2/11.2, c-naive 4.2/3./2.4/1.9/1.8/0.8, py-numpy 167.8/286./370.1/703.4/756.9/724.8, wl-blocked 0.1 at every size, wl-dot 41.7/87.4/213.8/189.7/344.4/410.9, wl-naive 0.1 at every size, wl-strassen 31.2/87.3/47.4/41.5/38.1/48.2 -->
+<!-- => Dataset of gigaFLOPs/s, rows c-blocked 18.2/17.7/13.3/11.6/10.2/11.2, c-naive 4.2/3./2.4/1.9/1.8/0.8, py-numpy 167.8/286./370.1/703.4/756.9/724.8, wl-blocked 0.1 at every size, wl-dot 41.7/87.4/213.8/189.7/344.4/410.9, wl-naive 0.1 at every size, wl-strassen 31.2/87.3/47.4/41.5/38.1/48.2 -->
 
 ---
 
-The same numbers on log-log axes, one curve per implementation:
+The same numbers on log-log axes, one curve per implementation; a plot coordinate is a bare number, so each rate is divided by one gigaflop per second first:
 
 ```wl
 ListLogLogPlot[
 	KeySort @ KeyMap[short] @ Map[
-		SortBy[Normal @ KeyValueMap[{ToExpression[#1], #2} &, #GFLOPS], First] &,
+		SortBy[Normal @ KeyValueMap[{ToExpression[#1], #2 / gflops} &, #Throughput], First] &,
 		analysis["ByMachine", apple, "Implementations"]
 	],
 	Joined -> True, Mesh -> All, PlotLegends -> Automatic,
@@ -206,8 +211,8 @@ One implementation, the unchanged Wolfram Language call `a . b`, measured on all
 ```wl
 ListLogLogPlot[
 	Map[
-		SortBy[Normal @ KeyValueMap[{ToExpression[#1], #2} &,
-			#["Implementations", "WAR-I-matmul-wl-dot", "GFLOPS"]], First] &,
+		SortBy[Normal @ KeyValueMap[{ToExpression[#1], #2 / gflops} &,
+			#["Implementations", "WAR-I-matmul-wl-dot", "Throughput"]], First] &,
 		analysis["ByMachine"]
 	],
 	Joined -> True, Mesh -> All, PlotLegends -> Automatic,
@@ -317,7 +322,7 @@ Dataset @ Map[
 
 ---
 
-Each implementation's best measured rate as a percentage of the peak recorded for its machine:
+Each implementation's best measured rate as a percentage of the peak recorded for its machine; a rate over a rate is dimensionless, so the fraction is a plain number:
 
 ```wl
 Dataset @ Map[
@@ -348,10 +353,10 @@ The naive C loop reads a column of the second matrix with a stride of $n$ double
 
 ```wl
 KeySort @ KeyMap[ToExpression] @ Map[Round[#, 0.1] &,
-	analysis["ByMachine", apple, "Implementations", "WAR-I-matmul-c-naive", "GFLOPS"]]
+	analysis["ByMachine", apple, "Implementations", "WAR-I-matmul-c-naive", "Throughput"]]
 ```
 
-<!-- => <|64 -> 4.2, 128 -> 3., 256 -> 2.4, 512 -> 1.9, 1024 -> 1.8, 2048 -> 0.8|> -->
+<!-- => <|64 -> Quantity[4.2, "GigaFLOPs"/"Seconds"], 128 -> Quantity[3., …], 256 -> Quantity[2.4, …], 512 -> Quantity[1.9, …], 1024 -> Quantity[1.8, …], 2048 -> Quantity[0.8, …]|> -->
 
 ---
 
@@ -359,10 +364,10 @@ The blocked C loop performs the identical $2n^3$ operations against a working se
 
 ```wl
 KeySort @ KeyMap[ToExpression] @ Map[Round[#, 0.1] &,
-	analysis["ByMachine", apple, "Implementations", "WAR-I-matmul-c-blocked", "GFLOPS"]]
+	analysis["ByMachine", apple, "Implementations", "WAR-I-matmul-c-blocked", "Throughput"]]
 ```
 
-<!-- => <|64 -> 18.2, 128 -> 17.7, 256 -> 13.3, 512 -> 11.6, 1024 -> 10.2, 2048 -> 11.2|> -->
+<!-- => <|64 -> Quantity[18.2, "GigaFLOPs"/"Seconds"], 128 -> Quantity[17.7, …], 256 -> Quantity[13.3, …], 512 -> Quantity[11.6, …], 1024 -> Quantity[10.2, …], 2048 -> Quantity[11.2, …]|> -->
 
 At $n = 64$ each matrix is $32$ KiB and both fit in the $128$ KiB L1 data cache of a performance core; at $n = 2048$ each is $32$ MiB, twice the $16$ MiB L2 that six of those cores share. Across that range the naive loop loses a factor of $5.2$ and the blocked loop a factor of $1.6$. The claimed bound is $O(n^3)$ for both, and it cannot express the difference: it counts operations, and what separates these two is where the operands came from.
 
@@ -436,8 +441,8 @@ Dataset @ Map[
 	Function[machineAnalysis,
 		KeySort @ KeyMap[ToExpression] @ Merge[
 			{
-				machineAnalysis["Implementations", "WAR-I-matmul-wl-strassen", "GFLOPS"],
-				machineAnalysis["Implementations", "WAR-I-matmul-wl-dot", "GFLOPS"]
+				machineAnalysis["Implementations", "WAR-I-matmul-wl-strassen", "Throughput"],
+				machineAnalysis["Implementations", "WAR-I-matmul-wl-dot", "Throughput"]
 			},
 			Round[Divide @@ #, 0.01] &
 		]
@@ -456,24 +461,24 @@ This is the same discipline the quantum-advantage ledger applies, described in [
 
 Timings from two machines cannot be made directly comparable. Cross-machine normalization tops out at roughly a factor of two, the number Johnson reported from the DIMACS TSP Challenge and still the operative one twenty-five years later, and the three mechanisms that exist, machine-independent work metrics, calibration against a portable reference workload, and normalization to a fixed reference configuration, all stop at about the same place. What the repository does instead of pretending the correction away is publish the calibration: a fixed, seeded reference workload timed on every machine, so a reader can apply the correction and can see its width.
 
-The calibration each machine recorded:
+The calibration each machine recorded, three reference timings apiece:
 
 ```wl
 AlgorithmStudy["MatrixProduct", "Machines"][
-	All, "Calibration", {"SortRealsSeconds", "DenseDotSeconds", "HashSeconds"}]
+	All, "Calibration", {"SortRealsTime", "DenseDotTime", "HashTime"}]
 ```
 
-<!-- => Dataset: pod1 0.001119/0.000157/0.000494; pod2 0.000774/0.000135/0.00059; Apple 0.001845/0.000118/0.000442 -->
+<!-- => Dataset of seconds: pod1 0.001119/0.000157/0.000494; pod2 0.000774/0.000135/0.00059; Apple 0.001845/0.000118/0.000442 -->
 
 ---
 
-The ratios against the Apple machine, one per reference kernel, each of them that machine's seconds over the other machine's:
+The ratios against the Apple machine, one per reference kernel, each of them that machine's time over the other machine's; a time over a time is dimensionless, which is why the ratios are plain numbers under keys that still name the calibration field they were taken of:
 
 ```wl
 Dataset @ Map[Round[#, 0.01] &, analysis["CalibrationRatios"][apple], {2}]
 ```
 
-<!-- => Dataset: WAR-M-0fec215e8fa689d6 -> <|DenseDotSeconds -> 0.75, HashSeconds -> 0.89, SortRealsSeconds -> 1.65|>; WAR-M-1b26189e7ab7ebe9 -> <|DenseDotSeconds -> 0.87, HashSeconds -> 0.75, SortRealsSeconds -> 2.38|> -->
+<!-- => Dataset: WAR-M-0fec215e8fa689d6 -> <|DenseDotTime -> 0.75, HashTime -> 0.89, SortRealsTime -> 1.65|>; WAR-M-1b26189e7ab7ebe9 -> <|DenseDotTime -> 0.87, HashTime -> 0.75, SortRealsTime -> 2.38|> -->
 
 Against the second pod the Apple machine takes $2.38$ times as long on the sorting kernel, $0.75$ times as long on the hashing kernel and $0.87$ times as long on the dense product. Neither machine is uniformly faster, the three kernels disagree among themselves by a factor of $3.2$, and there is therefore no single number that converts one machine's seconds into the other's. Any cross-machine statement in this note that is not carrying that spread with it would be overstating what was measured.
 
@@ -499,14 +504,14 @@ One row, with the fields that make it a measurement:
 strassenRow = First @ Select[Normal[rows],
 	#Implementation === "WAR-I-matmul-wl-strassen" && #Size === 2048 &];
 KeyTake[strassenRow, {"Implementation", "Algorithm", "Size", "Machine", "Status",
-	"Phase", "MedianSeconds", "GFLOPS", "QualityLevel", "Run", "Seed", "ID"}]
+	"Phase", "MedianTime", "Throughput", "QualityLevel", "Run", "Seed", "ID"}]
 ```
 
-<!-- => <|"Implementation" -> "WAR-I-matmul-wl-strassen", "Algorithm" -> "WAR-A-000006", "Size" -> 2048, "Machine" -> "WAR-M-d432d060eaab72e5", "Status" -> "OK", "Phase" -> "WarmFirst", "MedianSeconds" -> 0.356369, "GFLOPS" -> 48.208091, "QualityLevel" -> 1, "Run" -> "WAR-RUN-ae22d3d7dd43da5b", "Seed" -> 0, "ID" -> "WAR-MS-ee7318dc8cab79940e4f338c6ec0b677"|> -->
+<!-- => <|"Implementation" -> "WAR-I-matmul-wl-strassen", "Algorithm" -> "WAR-A-000006", "Size" -> 2048, "Machine" -> "WAR-M-d432d060eaab72e5", "Status" -> "OK", "Phase" -> "WarmFirst", "MedianTime" -> Quantity[0.356369, "Seconds"], "Throughput" -> Quantity[48.20809100679352, "GigaFLOPs"/"Seconds"], "QualityLevel" -> 1, "Run" -> "WAR-RUN-ae22d3d7dd43da5b", "Seed" -> 0, "ID" -> "WAR-MS-ee7318dc8cab79940e4f338c6ec0b677"|> -->
 
 ---
 
-The methodology travels with the numbers, so a median can be read back as a median of something specific:
+The methodology travels with the numbers, so a median can be read back as a median of something specific; everything it records is a count or a dimensionless tolerance:
 
 ```wl
 strassenRow["Methodology"]
@@ -516,13 +521,13 @@ strassenRow["Methodology"]
 
 ---
 
-The full per-call distribution is kept, never a summary:
+The full per-call distribution is kept, never a summary, and every sample carries its second:
 
 ```wl
-strassenRow["Timings"]
+Normal @ strassenRow["Timings"]
 ```
 
-<!-- => {0.388195, 0.38188, 0.331927, 0.345042, 0.346657, 0.336538, 0.366081, 0.384821, 0.341508, 0.381569} -->
+<!-- => {Quantity[0.388195, "Seconds"], Quantity[0.38188, "Seconds"], Quantity[0.331927, "Seconds"], Quantity[0.345042, "Seconds"], Quantity[0.346657, "Seconds"], Quantity[0.336538, "Seconds"], Quantity[0.366081, "Seconds"], Quantity[0.384821, "Seconds"], Quantity[0.341508, "Seconds"], Quantity[0.381569, "Seconds"]} -->
 
 ---
 

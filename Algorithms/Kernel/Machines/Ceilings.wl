@@ -12,14 +12,16 @@ PackageExported[MachineCeilings]
 (*PackageScoped*)
 
 
-(* none at the moment *)
+(* the read-time upgrade for a ceilings record, shared so a layer that embeds
+   one (a study snapshot, a remote worker record) normalizes it the same way *)
+PackageScoped[upgradeCeilings]
 
 
 (* ::Section:: *)
 (*UsageMessages*)
 
 
-MachineCeilings::usage = "MachineCeilings[] gives measured performance ceilings of the current machine (floating-point peak, memory-bandwidth ladder, pointer-chase latency, branch-predictability delta), cached per machine and suite version. MachineCeilings[\"Refresh\"] re-measures."
+MachineCeilings::usage = "MachineCeilings[] gives measured performance ceilings of the current machine (floating-point peak, memory-bandwidth ladder, pointer-chase latency, branch-predictability delta), cached per machine and suite version. MachineCeilings[\"Refresh\"] re-measures. Records read back are given in the current schema form whatever form they were stored in; nothing on disk is rewritten."
 
 
 (* ::Section:: *)
@@ -27,11 +29,16 @@ MachineCeilings::usage = "MachineCeilings[] gives measured performance ceilings 
 
 
 (* Measured machine ceilings. No canonical, citable, versioned record of these
-   exists anywhere — every roofline plot re-derives them inconsistently
+   exists anywhere: every roofline plot re-derives them inconsistently
    (docs/PRIOR-ART.md section 3.2). v0 ships "WL-CEIL-v1": ceilings achievable from
    the Wolfram kernel, kernel-relative by construction and graded QualityLevel 1;
    the C-microkernel suite is a v1 deliverable. Records are append-only, keyed
-   by (MachineID, suite version). *)
+   by (MachineID, suite version).
+
+   Units follow docs/dev/units.md: the throughput, bandwidth, latency and timing
+   ceilings are quantities, the quality level and the branch ratio are
+   dimensionless, and records read back in the current schema whatever form they
+   were written in (upgradeCeilings below). *)
 
 $ceilingsSuite = "WL-CEIL-v1"
 
@@ -41,8 +48,8 @@ $ceilingsSuite = "WL-CEIL-v1"
    superseding is exactly the intended mechanism. *)
 MachineCeilings[] := Module[{machineID = Lookup[MachineProfile[], "MachineID"], matching},
 	matching = Select[
-		storeRead["ceilings", #] & /@ storeIDs["ceilings"],
-		AssociationQ[#] && #["Machine"] === machineID && #["Suite"] === $ceilingsSuite &
+		upgradeCeilings /@ Cases[storeRead["ceilings", #] & /@ storeIDs["ceilings"], _Association],
+		#["Machine"] === machineID && #["Suite"] === $ceilingsSuite &
 	];
 	If[matching === {},
 		MachineCeilings["Refresh"],
@@ -51,7 +58,7 @@ MachineCeilings[] := Module[{machineID = Lookup[MachineProfile[], "MachineID"], 
 ]
 
 MachineCeilings["Refresh"] := Module[{record},
-	record = <|
+	record = upgradeCeilings @ <|
 		"Suite" -> $ceilingsSuite,
 		"Machine" -> Lookup[MachineProfile[], "MachineID"],
 		"MachineState" -> MachineState[],
@@ -65,6 +72,44 @@ MachineCeilings["Refresh"] := Module[{record},
 	storeAppend["ceilings", "WAR-CEIL-", record];
 	record
 ]
+
+(* ---- the read-time upgrade (docs/dev/units.md rule 6) ----
+
+   The ceilings records already on disk were written before the convention: they
+   carry no schema version, the two BranchDelta timings are bare seconds under
+   unit-suffixed names, and the nested MachineState reports process memory as a
+   bare byte count. Reading routes every record through the shared upgradeRecord,
+   which stamps the schema version and normalizes the keys it owns; BranchDelta
+   is a ceilings-only sub-record, so its two renames happen here first, and the
+   byte fields go through the machine layer's own upgradeByteFields. Writing
+   takes the same route, so the version has one source. Nothing on disk is
+   rewritten: the contention-poisoned reading this study superseded still reads,
+   which is how it stays auditable. *)
+
+$branchDeltaRenames = <|
+	"PredictableSeconds" -> "PredictableTime",
+	"UnpredictableSeconds" -> "UnpredictableTime"
+|>
+
+(* MapAt, not Append: an appended key moves to the end of the record, and the
+   field order is what a reader of a stored record sees *)
+upgradeCeilings[record_Association] := upgradeRecord @ upgradeByteFields @ If[
+	AssociationQ @ Lookup[record, "BranchDelta"],
+	MapAt[upgradeBranchDelta, record, Key["BranchDelta"]],
+	record
+]
+
+upgradeBranchDelta[delta_Association] := Association @ KeyValueMap[
+	With[{key = Lookup[$branchDeltaRenames, #1, #1]},
+		key -> If[MemberQ[Values[$branchDeltaRenames], key], asBranchTime[#2], #2]
+	] &,
+	delta
+]
+
+(* a v2 quantity stays put, a v1 bare number means seconds, and the ratio and
+   the kernel name are not times at all *)
+asBranchTime[value : (_Quantity | _?NumberQ)] := toTimeQuantity[value]
+asBranchTime[other_] := other
 
 (* fp64 peak through BLAS: 2 n^3 flops in a dense matrix product *)
 floatingPointPeak[] := Module[{n = 1024, a, b, seconds},
@@ -135,9 +180,9 @@ branchDelta[] := Module[{n = 10^6, sorted, shuffled, predictable, unpredictable}
 	predictable = bestOf[branchKernel[sorted]];
 	unpredictable = bestOf[branchKernel[shuffled]];
 	<|
-		"PredictableSeconds" -> predictable,
-		"UnpredictableSeconds" -> unpredictable,
-		"Ratio" -> unpredictable / predictable,
+		"PredictableTime" -> Quantity[predictable, "Seconds"],
+		"UnpredictableTime" -> Quantity[unpredictable, "Seconds"],
+		"Ratio" -> unpredictable / predictable,   (* dimensionless *)
 		"Kernel" -> "WVMConditionalSum"
 	|>
 ]

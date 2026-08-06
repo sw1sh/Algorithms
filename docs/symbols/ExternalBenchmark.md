@@ -21,12 +21,13 @@ RelatedGuides: [WolframAlgorithms]
 - `"Python"` and `"C"` are the supported languages. Any other language gives `Failure["UnsupportedLanguage", …]` with an `ExternalBenchmark::lang` message.
 - The in-process clock is `time.perf_counter_ns` for `"Python"` and `clock_gettime(CLOCK_MONOTONIC)` for `"C"`; the one that was used is recorded in `"Methodology"` as `"Clock"`.
 - The measurement protocol matches <code>[AlgorithmBenchmark]()</code>: one cold timing, then untimed warmup calls, then individually timed repetitions, recorded as `"Phase" -> "WarmFirst"`.
-- The record combines the external-side fields (`"ColdSeconds"`, `"Timings"` in seconds, and an `"Environment"` with the language and its runtime or toolchain identification) with the local `"Machine"`, `"MachineState"`, `"Calibration"` and `"Timestamp"` identity fields from <code>[MachineProfile]()</code>, <code>[MachineState]()</code> and <code>[AlgorithmCalibrate]()</code>.
+- The record combines the external-side fields (`"ColdTime"`, `"Timings"`, and an `"Environment"` with the language and its runtime or toolchain identification) with the local `"Machine"`, `"MachineState"`, `"Calibration"` and `"Timestamp"` identity fields from <code>[MachineProfile]()</code>, <code>[MachineState]()</code> and <code>[AlgorithmCalibrate]()</code>.
+- The external program prints plain numbers of seconds, because JSON carries no units; the units are applied on the Wolfram side, so the record that comes back matches an <code>[AlgorithmBenchmark]()</code> record field for field: `"ColdTime"` is a <code>[Quantity]()</code> in seconds and `"Timings"` a <code>[QuantityArray]()</code> in seconds, while `"Warmup"`, `"Batches"`, `"BatchSize"` and `"ProcessorCount"` stay plain counts.
 - The `"Input"` option carries the problem size or the prepared input into the external code. For `"Python"` it is an expression evaluated once during setup and bound to `_input`. For `"C"` it is an integer expression: the macro `ALGORITHM_INPUT` holds it at compile time, so file-scope *setup* can size a static buffer with it, and the volatile `long algorithm_input` holds it at run time, so the timed *call* uses a size the optimizer cannot fold away.
 - The generated C program declares `volatile long algorithm_sink`, which a *call* whose result is otherwise unused can be assigned to so that the kernel is not optimized away at `-O3`.
 - Compilation runs before any clock starts, so the time spent in the compiler is part of no measurement.
 - The C program is compiled with the `"Compiler"` executable (`Automatic` uses the `CC` environment variable, or `cc`) and the `"CompilerOptions"` flags, to which `-lm` is appended. When the compiler rejects `-march=native`, the program is compiled again without it; the flags that were actually used are recorded in `"Environment"` as `"CompilerOptions"`, alongside `"CompilerIdentification"` (the compiler's own version line) and `"CompilerMacro"` (the `__VERSION__` string the program was built with).
-- A single C call is often faster than the resolution of `clock_gettime`, so calls are batched: the program grows a batch until one timed region exceeds `"MinimumBatchSeconds"`, then reports per-call seconds. The batch that was used is recorded in `"Methodology"` as `"BatchSize"`.
+- A single C call is often faster than the resolution of `clock_gettime`, so calls are batched: the program grows a batch until one timed region exceeds `"MinimumBatchTime"`, then reports per-call times. The batch that was used is recorded in `"Methodology"` as `"BatchSize"`, and the floor it cleared as `"MinimumBatchTime"`.
 - If no compiler can be run, the result is `Failure["CompilerNotFound", …]`; if compilation fails, the result is `Failure["CompilationFailed", …]` carrying the compiler's `"StandardError"`, `"ExitCode"`, the flags used and the generated `"Source"`.
 - If the external evaluation itself fails (for example, a Python exception, or a compiled program that prints no record), the result is `Failure["ExternalBenchmarkFailed", …]`.
 - The following options can be given:
@@ -38,7 +39,7 @@ RelatedGuides: [WolframAlgorithms]
 | <code>"Input"</code> | <code>"None"</code> | prepared input bound to `_input`, or the C problem size (`"None"` compiles as 0) |
 | <code>"Compiler"</code> | <code>Automatic</code> | C compiler executable, `Automatic` being `CC` or `cc` |
 | <code>"CompilerOptions"</code> | <code>{"-O3", "-march=native"}</code> | flags passed to the C compiler |
-| <code>"MinimumBatchSeconds"</code> | <code>0.01</code> | timing-floor a C batch must clear before it is sampled |
+| <code>"MinimumBatchTime"</code> | <code>Quantity[0.01, "Seconds"]</code> | timing floor a C batch must clear before it is sampled, as a <code>[Quantity]()</code> or a bare number of seconds |
 
 ## Basic Examples
 
@@ -49,17 +50,17 @@ record = ExternalBenchmark["Python",
   "data = list(range(1000, 0, -1))", "sorted(data)", "Repetitions" -> 5]
 ```
 
-<!-- => <|"SchemaVersion" -> 1, "Status" -> "OK", "ColdSeconds" -> 3.958*^-6, "Timings" -> {3.084*^-6, 3.125*^-6, 2.958*^-6, 2.834*^-6, 2.875*^-6}, "Phase" -> "WarmFirst", "Methodology" -> <|"Warmup" -> 2, "Batches" -> 5, "BatchSize" -> 1, "Timed" -> "Apply", "Clock" -> "perf_counter_ns", "Bridge" -> "NotTimed"|>, "Environment" -> <|"Language" -> "Python", "Version" -> "3.12.1", "Implementation" -> "CPython", "ProcessorCount" -> 16|>, "Machine" -> "WAR-M-d432d060eaab72e5", "MachineState" -> <|…|>, "Calibration" -> "WAR-CAL-…", "QualityLevel" -> 1, "Timestamp" -> DateObject[…]|> -->
+<!-- => <|"SchemaVersion" -> 2, "Status" -> "OK", "ColdTime" -> Quantity[3.75*^-6, "Seconds"], "Timings" -> QuantityArray[{3.125*^-6, 3.125*^-6, 2.917*^-6, 2.917*^-6, 2.958*^-6}, "Seconds"], "Phase" -> "WarmFirst", "Methodology" -> <|"Warmup" -> 2, "Batches" -> 5, "BatchSize" -> 1, "Timed" -> "Apply", "Clock" -> "perf_counter_ns", "Bridge" -> "NotTimed"|>, "Environment" -> <|"Language" -> "Python", "Version" -> "3.12.1", "Implementation" -> "CPython", "ProcessorCount" -> 16|>, "Machine" -> "WAR-M-d432d060eaab72e5", "MachineState" -> <|…|>, "Calibration" -> "WAR-CAL-…", "QualityLevel" -> 1, "Timestamp" -> DateObject[…]|> -->
 
 ---
 
-The timings are seconds per call, measured by the external runtime's own clock:
+The timings are times per call, measured by the external runtime's own clock, so a statistic over them is a time as well:
 
 ```wl
 Mean[record["Timings"]]
 ```
 
-<!-- => 2.9752*^-6 (machine-dependent) -->
+<!-- => Quantity[3.0084*^-6, "Seconds"] (machine-dependent) -->
 
 ---
 
@@ -83,7 +84,7 @@ ExternalBenchmark["C",
   "Input" -> "4096", "Repetitions" -> 5]["Timings"]
 ```
 
-<!-- => {2.776*^-10, 2.784*^-10, 2.767*^-10, 2.764*^-10, 2.776*^-10} (machine-dependent) -->
+<!-- => QuantityArray[{3.656*^-10, 3.317*^-10, 3.106*^-10, 2.919*^-10, 2.812*^-10}, "Seconds"] (machine-dependent) -->
 
 ## Scope
 
@@ -94,7 +95,7 @@ ExternalBenchmark["Python", "import math", "math.sqrt(2.0)",
   "Repetitions" -> 5]["Timings"]
 ```
 
-<!-- => {2.92*^-7, 3.34*^-7, 2.08*^-7, 2.08*^-7, 1.66*^-7} (machine-dependent) -->
+<!-- => QuantityArray[{2.91*^-7, 3.33*^-7, 2.5*^-7, 1.66*^-7, 1.66*^-7}, "Seconds"] (machine-dependent) -->
 
 ---
 
@@ -106,7 +107,7 @@ ExternalBenchmark["C", "#include <math.h>",
   "Input" -> "1000", "Repetitions" -> 5]["Timings"]
 ```
 
-<!-- => {5.837*^-10, 5.588*^-10, 5.538*^-10, 5.567*^-10, 5.597*^-10} (machine-dependent) -->
+<!-- => QuantityArray[{7.136*^-10, 6.657*^-10, 6.191*^-10, 5.848*^-10, 5.624*^-10}, "Seconds"] (machine-dependent) -->
 
 ---
 
@@ -152,7 +153,7 @@ ExternalBenchmark["Python", "", "sorted(_input)",
   "Input" -> "list(range(100, 0, -1))", "Repetitions" -> 5]["Timings"]
 ```
 
-<!-- => {7.5*^-7, 7.5*^-7, 5.83*^-7, 5.42*^-7, 5.42*^-7} (machine-dependent) -->
+<!-- => QuantityArray[{7.5*^-7, 7.91*^-7, 5.84*^-7, 5.83*^-7, 5.83*^-7}, "Seconds"] (machine-dependent) -->
 
 ---
 
@@ -189,7 +190,7 @@ ExternalBenchmark["C",
   "Input" -> "1000", "Repetitions" -> 3, "CompilerOptions" -> {"-O0"}]["Timings"]
 ```
 
-<!-- => {8.683*^-7, 8.682*^-7, 8.516*^-7} (machine-dependent; the same kernel at the default -O3 gives about 4.2*^-10) -->
+<!-- => QuantityArray[{1.0042*^-6, 9.090*^-7, 8.455*^-7}, "Seconds"] (machine-dependent; the same kernel at the default -O3 gives about 4.1*^-10 seconds) -->
 
 ---
 
@@ -202,18 +203,32 @@ ExternalBenchmark["C", "", "algorithm_sink = algorithm_input + 1",
 
 <!-- => {"-O0", "-lm"} -->
 
-### "MinimumBatchSeconds"
+### "MinimumBatchTime"
 
-Lower the floor a batch of C calls must clear, and a smaller batch is used:
+Lower the floor a batch of C calls must clear, given as a bare number of seconds:
 
 ```wl
 ExternalBenchmark["C",
   "static long sum_to(long n) { long s = 0, i; for (i = 0; i < n; i++) { s += i; } return s; }",
   "algorithm_sink = sum_to(algorithm_input)",
-  "Input" -> "1000", "Repetitions" -> 3, "MinimumBatchSeconds" -> 0.001]["Methodology"]
+  "Input" -> "1000", "Repetitions" -> 3, "MinimumBatchTime" -> 0.001]["Methodology"]
 ```
 
-<!-- => <|"Warmup" -> 2, "Batches" -> 3, "BatchSize" -> 4194304, "MinimumBatchSeconds" -> 0.001, "Timed" -> "Apply", "Clock" -> "clock_gettime(CLOCK_MONOTONIC)", "Bridge" -> "NotTimed"|> (machine-dependent) -->
+<!-- => <|"Warmup" -> 2, "Batches" -> 3, "BatchSize" -> 2097152, "MinimumBatchTime" -> Quantity[0.001, "Seconds"], "Timed" -> "Apply", "Clock" -> "clock_gettime(CLOCK_MONOTONIC)", "Bridge" -> "NotTimed"|> (machine-dependent) -->
+
+---
+
+The same floor written as a quantity gives the same methodology, and the record always stores the quantity:
+
+```wl
+ExternalBenchmark["C",
+  "static long sum_to(long n) { long s = 0, i; for (i = 0; i < n; i++) { s += i; } return s; }",
+  "algorithm_sink = sum_to(algorithm_input)",
+  "Input" -> "1000", "Repetitions" -> 3,
+  "MinimumBatchTime" -> Quantity[1, "Milliseconds"]]["Methodology", "MinimumBatchTime"]
+```
+
+<!-- => Quantity[0.001, "Seconds"] -->
 
 ## Properties and Relations
 
@@ -289,7 +304,7 @@ ExternalBenchmark["C", "", "algorithm_sink = 1", "Compiler" -> "cc-that-does-not
 
 ---
 
-A C kernel the optimizer can rewrite in closed form is measured as that closed form, not as the loop it was written as; here a thousand-iteration sum takes under a nanosecond at the default `-O3`, against about `8.7*^-7` for the same source at `-O0`:
+A C kernel the optimizer can rewrite in closed form is measured as that closed form, not as the loop it was written as; here a thousand-iteration sum takes under a nanosecond at the default `-O3`, against about a microsecond for the same source at `-O0`:
 
 ```wl
 ExternalBenchmark["C",
@@ -298,4 +313,4 @@ ExternalBenchmark["C",
   "Input" -> "1000", "Repetitions" -> 3]["Timings"]
 ```
 
-<!-- => {4.265*^-10, 4.164*^-10, 4.104*^-10} (machine-dependent) -->
+<!-- => QuantityArray[{4.119*^-10, 4.133*^-10, 4.159*^-10}, "Seconds"] (machine-dependent) -->

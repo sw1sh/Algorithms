@@ -48,6 +48,10 @@ not hand-maintain a component list anywhere.
   `` Names["System`" <> name] =!= {} `` (this repo already lost `MachineID` that way).
 - **Identifiers are immutable, never reused, never renumbered.** Stores are
   append-only; entries are superseded, never deleted.
+- **Dimensional values are `Quantity`, dimensionless values are plain, and a
+  field name never repeats its unit.** Timings are `QuantityArray[…, "Seconds"]`;
+  stored records are v2 and v1 records are upgraded at read time, never
+  rewritten. The rulebook is [docs/dev/units.md](docs/dev/units.md).
 - **Machine-dependent data is machine-generated** — never hand-author a timing,
   a hardware fact, or a status. Full distributions, never a mean.
 - **Never time across a language bridge** (~0.8 ms/round-trip): external

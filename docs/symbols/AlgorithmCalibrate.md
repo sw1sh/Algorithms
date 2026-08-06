@@ -16,7 +16,8 @@ RelatedGuides: [WolframAlgorithms]
 ## Details & Options
 
 - The workload is the fixed, seeded suite `"WAR-CAL-v1"`: sorting $10^5$ random reals, a $256 \times 256$ dense real matrix product, and the SHA-256 hash of a fixed string; each part is timed as the best of five runs.
-- The record has the fields `"Suite"`, `"Machine"`, `"SortRealsSeconds"`, `"DenseDotSeconds"`, `"HashSeconds"`, `"Timestamp"` and `"ID"`.
+- The record has the fields `"SchemaVersion"`, `"Suite"`, `"Machine"`, `"SortRealsTime"`, `"DenseDotTime"`, `"HashTime"`, `"Timestamp"` and `"ID"`.
+- The three reference timings are <code>[Quantity]()</code> objects in seconds, so a ratio taken between two machines' records is dimensionless. `"Suite"` names the workload, not the schema; the schema form is `"SchemaVersion"`, currently `2`.
 - The record is computed once per kernel session and cached; repeated calls give the identical record.
 - The record is appended to the local calibrations store, and its `"ID"` is recorded as the `"Calibration"` field of every measurement record produced by <code>[AlgorithmBenchmark]()</code>.
 - Normalizing timings between machines from calibration numbers is reliable only to within roughly a factor of two; measurement records therefore carry the calibration id rather than corrected timings, so the correction can be applied and judged explicitly.
@@ -40,17 +41,17 @@ The calibration record has a fixed set of fields:
 Keys[cal]
 ```
 
-<!-- => {"Suite", "Machine", "SortRealsSeconds", "DenseDotSeconds", "HashSeconds", "Timestamp", "ID"} -->
+<!-- => {"SchemaVersion", "Suite", "Machine", "SortRealsTime", "DenseDotTime", "HashTime", "Timestamp", "ID"} -->
 
 ---
 
-The three reference timings, in seconds:
+The three reference timings, each carrying its unit:
 
 ```wl
-KeyTake[cal, {"SortRealsSeconds", "DenseDotSeconds", "HashSeconds"}]
+KeyTake[cal, {"SortRealsTime", "DenseDotTime", "HashTime"}]
 ```
 
-<!-- => <|"SortRealsSeconds" -> 0.001694, "DenseDotSeconds" -> 0.000679, "HashSeconds" -> 0.000423|> (machine-specific) -->
+<!-- => <|"SortRealsTime" -> Quantity[0.001839, "Seconds"], "DenseDotTime" -> Quantity[0.000218, "Seconds"], "HashTime" -> Quantity[0.000441, "Seconds"]|> (machine-specific) -->
 
 ## Scope
 
@@ -70,9 +71,19 @@ The record's own id in the calibrations store:
 cal["ID"]
 ```
 
-<!-- => "WAR-CAL-a60e1b7afecc4cff61b0ba1120d56ac6" (content-derived; varies) -->
+<!-- => "WAR-CAL-ce5a564731837adadc216a441c64b08e" (content-derived; varies) -->
 
 ## Properties and Relations
+
+A ratio of two reference timings is dimensionless, because the units cancel:
+
+```wl
+cal["SortRealsTime"] / cal["DenseDotTime"]
+```
+
+<!-- => 8.0407 (machine-specific) -->
+
+---
 
 The calibration is cached for the session, so a repeated call gives the identical record:
 

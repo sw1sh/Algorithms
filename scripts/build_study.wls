@@ -20,13 +20,21 @@
    sorted filename order, rows are sorted by the keys that identify them,
    associations keyed by machine or implementation are key-sorted, associations
    keyed by size run in ascending numeric size, and Generated is the latest
-   measurement timestamp in the merged records — never the build machine's
+   measurement timestamp in the merged records, never the build machine's
    clock. Rebuilding from the same snapshots reproduces the same bytes.
 
    Nothing here re-times anything: the numbers are the ones the study machines
    measured, and every derived quantity is a function of the recorded Timings.
    The growth exponents use the same log-log fit ComplexityConsistency uses, so
-   a study exponent and a consistency exponent are the same statistic. *)
+   a study exponent and a consistency exponent are the same statistic.
+
+   The asset is written in schema v2, the units form of docs/dev/units.md: times
+   are quantities in seconds, timings one QuantityArray, effective rates
+   quantities in gigaflops, and the dimensionless quantities (fractions of peak,
+   fitted exponents, speedups) plain numbers. Per-machine snapshots are read
+   through the same upgrade AlgorithmStudy reads the asset with, so a v1
+   snapshot and a v2 snapshot merge into the same rows and no file under
+   studies/out is ever rewritten. *)
 
 $ProgressReporting = False;
 
@@ -34,6 +42,8 @@ repoRoot = DirectoryName[$InputFileName, 2];
 
 PacletDirectoryLoad[FileNameJoin[{repoRoot, "Algorithms"}]];
 Needs["Wolfram`Algorithms`"];
+(* upgradeStudySnapshot, the reader AlgorithmStudy normalizes a snapshot with *)
+Needs["Wolfram`Algorithms`PackageScope`"];
 
 fail[msg__] := (Print["BUILD FAIL: ", msg]; Exit[1]);
 
@@ -80,16 +90,22 @@ If[snapshotFiles === {}, fail["no matmul-*.wxf snapshots under ", inDir]];
 
 Print["snapshots: ", Length[snapshotFiles]];
 
+(* A snapshot is read in whatever version its machine wrote and is normalized by
+   the same reader AlgorithmStudy uses; the file itself is never touched, and the
+   upgrade is idempotent, so a v2 snapshot passes through it unchanged. *)
+$snapshotSchemaVersions = {1, schemaVersion};
+
 readSnapshot[file_String] := Module[{data = Quiet @ Import[file, "WXF"]},
 	If[! AssociationQ[data] || ! ListQ[Lookup[data, "Records"]],
 		fail[file, " did not deserialize to a study snapshot"]
 	];
 	If[Lookup[data, "Study"] =!= study, fail[file, " is a snapshot of study ", Lookup[data, "Study"]]];
 	If[Lookup[data, "Problem"] =!= problem, fail[file, " is a snapshot of problem ", Lookup[data, "Problem"]]];
-	If[Lookup[data, "SchemaVersion"] =!= schemaVersion,
-		fail[file, " carries schema version ", Lookup[data, "SchemaVersion"], ", expected ", schemaVersion]
+	If[! MemberQ[$snapshotSchemaVersions, Lookup[data, "SchemaVersion"]],
+		fail[file, " carries schema version ", Lookup[data, "SchemaVersion"],
+			", expected one of ", $snapshotSchemaVersions]
 	];
-	data
+	upgradeStudySnapshot[data]
 ];
 
 snapshots = AssociationMap[readSnapshot, snapshotFiles];
@@ -108,38 +124,57 @@ Scan[
 (* The per-row copies of the machine state, the ceilings, the calibration and
    the row context are dropped here and only here: each is carried once, in
    full, by the machine record this row's Machine names. Nothing measured is
-   dropped — Timings, Status, Correctness and the external source text all
-   survive. *)
-$rowDrop = {"Metadata", "MachineState", "Environment", "Calibration", "Study", "SchemaVersion"};
+   dropped: Timings, Status, Correctness and the external source text all
+   survive. The schema version is not dropped, because a record states the form
+   it was written in (docs/dev/units.md rule 6) and a row is a record. *)
+$rowDrop = {"Metadata", "MachineState", "Environment", "Calibration", "Study"};
 
 algorithmOf[implementation_String] := algorithmOf[implementation] =
 	Lookup[Replace[AlgorithmData[implementation], Except[_Association] -> <||>], "Algorithm", Missing["NotRegistered"]];
 
-medianSecondsOf[row_Association] := With[{timings = Lookup[row, "Timings", {}]},
-	If[ListQ[timings] && timings =!= {} && VectorQ[timings, NumericQ],
-		Median[N @ timings],
+(* The row's Timings are one QuantityArray in seconds after the upgrade, so the
+   median of the distribution is a time and not a bare number. *)
+medianTimeOf[row_Association] := With[{timings = Lookup[row, "Timings", {}]},
+	If[MatchQ[timings, _QuantityArray] && Length[timings] > 0,
+		Median[timings],
 		Missing["NotMeasured"]
 	]
 ];
 
+(* Seconds as a bare number, at the points where the arithmetic must not carry a
+   unit: the log-log fit, the ranking comparisons and the crossover sign changes
+   (docs/dev/units.md rule 9). Every use divides by one second. *)
+secondsOf[time_Quantity] := QuantityMagnitude @ UnitConvert[time, "Seconds"];
+
+(* the study's rate unit, read once rather than interpreted per row *)
+$gigaflops = QuantityUnit @ Quantity[1, "Gigaflops"];
+
 (* Effective GFLOPs: the problem's cost measure, 2 n^3, over the measured
    median. Strassen performs fewer arithmetic operations than that, so its
    effective rate is the rate at which it delivers the same product, not its
-   hardware arithmetic rate — which is exactly the quantity a user choosing an
+   hardware arithmetic rate, which is exactly the quantity a user choosing an
    implementation cares about, and the one that is comparable across the
    ladder. *)
-gflopsOf[row_Association] := Module[{median = medianSecondsOf[row], flops = Lookup[row, "Flops", Missing[]]},
-	If[MissingQ[median] || ! NumericQ[flops] || ! TrueQ[median > 0],
+gflopsOf[row_Association] := Module[{
+	median = medianTimeOf[row], flops = Lookup[row, "Flops", Missing[]], seconds
+},
+	If[MissingQ[median] || ! NumericQ[flops], Return @ Missing["NotMeasured"]];
+	seconds = secondsOf[median];
+	If[! TrueQ[seconds > 0],
 		Missing["NotMeasured"],
-		N[flops / median / 10.^9]
+		Quantity[N[flops / seconds / 10.^9], $gigaflops]
 	]
 ];
 
+(* the leading keys are written in the order the read-time upgrade gives them
+   back, so reading the asset is the identity on it rather than a reshuffle *)
 normalizeRow[row_Association] := Module[{rest = KeyDrop[row, Join[$rowDrop, {
-	"Implementation", "Algorithm", "Problem", "Dimension", "Size", "Machine", "Status", "Timings"
+	"SchemaVersion", "Implementation", "Algorithm", "Problem", "Dimension", "Size", "Machine",
+	"Status", "Timings"
 }]]},
 	Join[
 		<|
+			"SchemaVersion" -> schemaVersion,
 			"Implementation" -> Lookup[row, "Implementation"],
 			"Algorithm" -> algorithmOf[Lookup[row, "Implementation"]],
 			"Problem" -> Lookup[row, "Problem", problem],
@@ -147,8 +182,8 @@ normalizeRow[row_Association] := Module[{rest = KeyDrop[row, Join[$rowDrop, {
 			"Machine" -> Lookup[row, "Machine"],
 			"Status" -> Lookup[row, "Status", "Unknown"],
 			"Timings" -> Lookup[row, "Timings", {}],
-			"MedianSeconds" -> medianSecondsOf[row],
-			"GFLOPS" -> gflopsOf[row]
+			"MedianTime" -> medianTimeOf[row],
+			"Throughput" -> gflopsOf[row]
 		|>,
 		KeySort[rest]
 	]
@@ -163,7 +198,7 @@ Scan[
 		If[! StringQ[row["Machine"]], fail["a record carries no Machine: ", Short[row]]];
 		If[! StringQ[row["Status"]], fail["a record carries no Status: ", Short[row]]];
 		If[! IntegerQ[row["Size"]], fail["a record carries no Size: ", Short[row]]];
-		If[row["Status"] === "OK" && MissingQ[row["GFLOPS"]],
+		If[row["Status"] === "OK" && ! QuantityQ[row["Throughput"]],
 			fail["an OK record has no measured rate: ", row["Machine"], " ", row["Implementation"], " ", row["Size"]]
 		]
 	],
@@ -272,7 +307,7 @@ logLogFit[fitSizes_List, fitTimes_List] := Module[{
 
 (* A size-keyed association is keyed by the size written out, because WXF keys
    are strings and a reader indexes it by name. KeySort would then order it
-   "1024", "128", "2048" — lexicographic nonsense on a numeric ladder — so
+   "1024", "128", "2048", lexicographic nonsense on a numeric ladder, so
    these are built in ascending numeric size order instead, which WXF and
    Association both preserve. *)
 bySize[pairs : {(_Integer -> _) ...}] := Association @ Map[
@@ -283,7 +318,7 @@ bySize[pairs : {(_Integer -> _) ...}] := Association @ Map[
 okRows[machineID_String, implementation_String] := SortBy[
 	Select[records,
 		#Machine === machineID && #Implementation === implementation &&
-			#Status === "OK" && ! MissingQ[#MedianSeconds] &
+			#Status === "OK" && ! MissingQ[#MedianTime] &
 	],
 	#Size &
 ];
@@ -301,13 +336,11 @@ ceilingsOf[machineID_String] := Replace[Lookup[machines[machineID], "Ceilings", 
 peakFP64[machineID_String] := Module[{peak},
 	peak = Lookup[ceilingsOf[machineID], "PeakThroughput", <||>];
 	peak = Lookup[Replace[peak, Except[_Association] -> <||>], "fp64", Missing["NotMeasured"]];
-	(* MachineCeilings reports Quantity[_, "GigaFLOPs"/"Seconds"]; a ceiling in
-	   any other rate unit is converted rather than read as a bare number *)
+	(* MachineCeilings reports a rate quantity; a ceiling quoted in any other
+	   rate unit is converted into the study's, never read as a bare number, so
+	   that a rate over a ceiling is a plain fraction of peak *)
 	If[QuantityQ[peak],
-		QuantityMagnitude @ Replace[
-			Quiet @ UnitConvert[peak, Quantity["GigaFLOPs" / "Seconds"]],
-			Except[_Quantity] :> peak
-		],
+		Replace[Quiet @ UnitConvert[peak, $gigaflops], Except[_Quantity] :> peak],
 		peak
 	]
 ];
@@ -373,13 +406,13 @@ implementationAnalysis[machineID_String, implementation_String] := implementatio
 		Return @ <|
 			"Algorithm" -> algorithmOf[implementation],
 			"Language" -> Missing["NotMeasured"],
-			"MedianSeconds" -> <||>,
-			"GFLOPS" -> <||>,
+			"MedianTime" -> <||>,
+			"Throughput" -> <||>,
 			"Statuses" -> statuses,
 			"MeasuredSizes" -> {},
-			"PeakGFLOPS" -> Missing["NotMeasured"],
-			"PeakGFLOPSSize" -> Missing["NotMeasured"],
-			"MachinePeakFP64GFLOPS" -> ceiling,
+			"PeakThroughput" -> Missing["NotMeasured"],
+			"PeakThroughputSize" -> Missing["NotMeasured"],
+			"MachinePeakFP64Throughput" -> ceiling,
 			"MachineCeilingTimestamp" -> ceilingTimestamp,
 			"FractionOfPeak" -> Missing["NotMeasured"],
 			"ExceedsMachineCeiling" -> Missing["NotMeasured"],
@@ -389,11 +422,13 @@ implementationAnalysis[machineID_String, implementation_String] := implementatio
 		|>
 	];
 	fitSizes = Lookup[rows, "Size"];
-	fit = logLogFit[fitSizes, Lookup[rows, "MedianSeconds"]];
+	(* the fit is over seconds and sizes, both bare: a quantity in a Log or in a
+	   LeastSquares design matrix would not evaluate (docs/dev/units.md rule 9) *)
+	fit = logLogFit[fitSizes, secondsOf /@ Lookup[rows, "MedianTime"]];
 	fit = Join[fit, exponentVerdicts[fit, claimed]];
 	aboveRows = If[IntegerQ[threshold], Select[rows, #Size > threshold &], {}];
 	aboveFit = If[Length[aboveRows] >= 2,
-		With[{f = logLogFit[Lookup[aboveRows, "Size"], Lookup[aboveRows, "MedianSeconds"]]},
+		With[{f = logLogFit[Lookup[aboveRows, "Size"], secondsOf /@ Lookup[aboveRows, "MedianTime"]]},
 			Join[f, exponentVerdicts[f, claimed], <|"Basis" -> "StudySnapshotLadderAboveBaseCase"|>]
 		],
 		Join[$emptyFit, <|
@@ -401,19 +436,24 @@ implementationAnalysis[machineID_String, implementation_String] := implementatio
 			"Basis" -> "StudySnapshotLadderAboveBaseCase"
 		|>]
 	];
-	peak = Max @ Lookup[rows, "GFLOPS"];
-	peakSize = First @ Lookup[Select[rows, #GFLOPS === peak &], "Size"];
-	fraction = If[NumericQ[ceiling] && ceiling > 0, peak / ceiling, Missing["NotMeasured"]];
+	peak = Max @ Lookup[rows, "Throughput"];
+	peakSize = First @ Lookup[Select[rows, #Throughput === peak &], "Size"];
+	(* a rate over a rate: the fraction of peak is dimensionless and stays a
+	   plain number *)
+	fraction = If[QuantityQ[ceiling] && TrueQ[QuantityMagnitude[ceiling] > 0],
+		peak / ceiling,
+		Missing["NotMeasured"]
+	];
 	<|
 		"Algorithm" -> algorithmOf[implementation],
 		"Language" -> First @ Lookup[rows, "Language", {Missing["NotRecorded"]}],
-		"MedianSeconds" -> bySize @ Map[#Size -> #MedianSeconds &, rows],
-		"GFLOPS" -> bySize @ Map[#Size -> #GFLOPS &, rows],
+		"MedianTime" -> bySize @ Map[#Size -> #MedianTime &, rows],
+		"Throughput" -> bySize @ Map[#Size -> #Throughput &, rows],
 		"Statuses" -> statuses,
 		"MeasuredSizes" -> fitSizes,
-		"PeakGFLOPS" -> peak,
-		"PeakGFLOPSSize" -> peakSize,
-		"MachinePeakFP64GFLOPS" -> ceiling,
+		"PeakThroughput" -> peak,
+		"PeakThroughputSize" -> peakSize,
+		"MachinePeakFP64Throughput" -> ceiling,
 		"MachineCeilingTimestamp" -> ceilingTimestamp,
 		"FractionOfPeak" -> fraction,
 		(* a fraction above one is a fact about the ceiling record, not about
@@ -433,24 +473,26 @@ implementationAnalysis[machineID_String, implementation_String] := implementatio
    a phantom entry. *)
 rankingAt[machineID_String, size_Integer] := rankingAt[machineID, size] = With[{
 	rows = Select[records,
-		#Machine === machineID && #Size === size && #Status === "OK" && ! MissingQ[#MedianSeconds] &]
+		#Machine === machineID && #Size === size && #Status === "OK" && ! MissingQ[#MedianTime] &]
 },
 	If[rows === {},
 		{},
-		Lookup[SortBy[rows, {#MedianSeconds &, #Implementation &}], "Implementation"]
+		Lookup[SortBy[rows, {secondsOf[#MedianTime] &, #Implementation &}], "Implementation"]
 	]
 ];
 
 (* A crossover is a size interval across which an ordered pair swaps: A is
    faster at the lower size, B is faster at the upper one, both measured at
    both. Reporting the bracketing sizes rather than an interpolated n keeps the
-   claim inside what was measured — the ladder is a factor of two apart, and a
+   claim inside what was measured: the ladder is a factor of two apart, and a
    single interpolated crossing point would pretend to a resolution the
    measurement does not have. *)
 pairCrossovers[machineID_String] := Module[{medians, present, out = {}},
+	(* seconds, bare: the crossover is a sign change and a ratio, and both are
+	   comparisons that have no business carrying a unit *)
 	medians = Association @ Map[
-		{#Implementation, #Size} -> #MedianSeconds &,
-		Select[records, #Machine === machineID && #Status === "OK" && ! MissingQ[#MedianSeconds] &]
+		{#Implementation, #Size} -> secondsOf[#MedianTime] &,
+		Select[records, #Machine === machineID && #Status === "OK" && ! MissingQ[#MedianTime] &]
 	];
 	present = DeleteDuplicates @ Lookup[
 		Select[records, #Machine === machineID && #Status === "OK" &], "Implementation"];
@@ -515,7 +557,7 @@ machineAnalysis[machineID_String] := Module[{present, rankings, measured, exceed
 	<|
 		"Model" -> Lookup[machines[machineID], "Model", Missing["NotRecorded"]],
 		"Provider" -> Lookup[machines[machineID], "Provider", None],
-		"PeakFP64GFLOPS" -> peakFP64[machineID],
+		"PeakFP64Throughput" -> peakFP64[machineID],
 		"PeakFP64Kernel" -> Lookup[
 			Replace[Lookup[ceilingsOf[machineID], "PeakThroughput", <||>], Except[_Association] -> <||>],
 			"Kernel", Missing["NotRecorded"]],
@@ -574,7 +616,7 @@ machineAnalysis[machineID_String] := Module[{present, rankings, measured, exceed
    taken on one machine is read against a timing taken on another. The ratio is
    reference / other for each kernel: above one, the other machine ran that
    kernel faster. *)
-calibrationKeys = {"SortRealsSeconds", "DenseDotSeconds", "HashSeconds"};
+calibrationKeys = {"SortRealsTime", "DenseDotTime", "HashTime"};
 
 calibrationRatios = KeySort @ AssociationMap[
 	Function[reference,
@@ -586,7 +628,11 @@ calibrationRatios = KeySort @ AssociationMap[
 							a = Lookup[Lookup[machines[reference], "Calibration", <||>], key, Missing["NotMeasured"]],
 							b = Lookup[Lookup[machines[other], "Calibration", <||>], key, Missing["NotMeasured"]]
 						},
-							key -> If[NumericQ[a] && NumericQ[b] && b > 0, N[a / b], Missing["NotMeasured"]]
+							(* a time over a time: the ratio is dimensionless *)
+							key -> If[QuantityQ[a] && QuantityQ[b] && TrueQ[secondsOf[b] > 0],
+								N[a / b],
+								Missing["NotMeasured"]
+							]
 						]
 					],
 					calibrationKeys
@@ -607,12 +653,13 @@ analysis = <|
 	"ByMachine" -> KeySort @ AssociationMap[machineAnalysis, machineIDs],
 	"CalibrationRatios" -> calibrationRatios,
 	"Notes" -> {
-		"GFLOPS is the problem's cost measure 2 n^3 over the measured median: an effective rate, not a hardware arithmetic rate, so Strassen's fewer multiplications show up as a higher effective rate rather than being hidden.",
+		"Throughput is the problem's cost measure 2 n^3 over the measured median: an effective rate, not a hardware arithmetic rate, so Strassen's fewer multiplications show up as a higher effective rate rather than being hidden.",
 		"Growth exponents are ordinary least squares on Log[median] against Log[n], the fit ComplexityConsistency uses, with a 95% Student t interval on the fit's own degrees of freedom.",
 		"Crossovers name the bracketing measured sizes, never an interpolated n: the ladder doubles, and an interpolated crossing point would claim a resolution the measurement does not have. An empty crossover list with RankingStable True says the ranking never changed over the measured ladder.",
 		"A recursive implementation with a BaseCaseThreshold runs its base case, not its recursion, at and below that threshold, so GrowthExponent over the full ladder fits two regimes at once. GrowthExponentAboveBaseCase is the fit over the sizes at which the recursion actually runs and is the one an asymptotic claim may be read against.",
 		"FractionOfPeak divides a measured rate by MachineCeilings' own measured fp64 ceiling. The ceiling is a measurement with its own timestamp, not a hardware spec, so a fraction above one means the ceiling record is stale or was taken on a contended machine; ExceedsMachineCeiling and CeilingAgeDaysAtRun say when that happened.",
-		"Only OK rows enter the timing analysis. RuntimeUnavailable, CompilationFailed and Timeout rows are carried in Records and counted in StatusCounts, never imputed."
+		"Only OK rows enter the timing analysis. RuntimeUnavailable, CompilationFailed and Timeout rows are carried in Records and counted in StatusCounts, never imputed.",
+		"Units follow docs/dev/units.md: Timings is one QuantityArray in seconds, MedianTime a time quantity and Throughput a rate quantity, while the dimensionless quantities derived from them, the fractions of peak, the fitted exponents and their standard errors, the speedups and the calibration ratios, are plain numbers. No key repeats the unit its value carries, which is why the rate column is named for the metric rather than for its unit."
 	}
 |>;
 
@@ -647,8 +694,26 @@ Print["WXFBYTES\t", FileByteCount[outFile]];
 
 (* ---- read-back validation ---------------------------------------------------------------- *)
 
+(* every key the asset carries, at any depth, so a superseded name cannot hide
+   in a nested record *)
+keysIn[assoc_Association] := Join[Keys[assoc], Flatten[keysIn /@ Values[assoc]]];
+keysIn[list_List] := Flatten[keysIn /@ list];
+keysIn[other_] := {};
+
+(* the v1 unit-suffixed names, and the study's own rate names from before rule 3
+   was applied to them; a reader still upgrades either, and neither may be
+   written *)
+$supersededKeys = {
+	"ColdSeconds", "MedianSeconds", "SortRealsSeconds", "DenseDotSeconds", "HashSeconds",
+	"MinimumBatchSeconds", "PredictableSeconds", "UnpredictableSeconds", "DurationSeconds",
+	"QuantumSeconds", "MemoryBytes", "ProcessMemoryBytes", "CacheLineBytes", "LineBytes",
+	"L1DataBytes", "L1InstructionBytes", "L2Bytes",
+	"GFLOPS", "PeakGFLOPS", "PeakGFLOPSSize", "PeakFP64GFLOPS", "MachinePeakFP64GFLOPS"
+};
+
 back = Import[outFile, "WXF"];
 If[! AssociationQ[back], fail["read-back is not an association"]];
+surviving = Sort @ Intersection[DeleteDuplicates @ keysIn[back], $supersededKeys];
 If[back["SchemaVersion"] =!= schemaVersion, fail["read-back lost the schema version"]];
 If[! ListQ[back["Records"]] || Length[back["Records"]] =!= Length[records],
 	fail["read-back lost records"]
@@ -663,8 +728,25 @@ If[! AssociationQ[back["Analysis"]] || ! AssociationQ[back["Analysis", "ByMachin
 If[AnyTrue[back["Records"], ! StringQ[Lookup[#, "Machine"]] || ! StringQ[Lookup[#, "Status"]] &],
 	fail["read-back has a record without a Machine or a Status"]
 ];
-If[AnyTrue[Select[back["Records"], #Status === "OK" &], ! TrueQ[Lookup[#, "GFLOPS"] > 0] &],
+If[AnyTrue[Select[back["Records"], #Status === "OK" &],
+		! QuantityQ[Lookup[#, "Throughput"]] || ! TrueQ[QuantityMagnitude[Lookup[#, "Throughput"]] > 0] &],
 	fail["read-back has an OK record without a positive rate"]
+];
+(* the units survive the round trip: an OK row's rate and median are quantities
+   and its timings are one QuantityArray, not bare numbers with the unit in the
+   field name (docs/dev/units.md) *)
+If[AnyTrue[Select[back["Records"], #Status === "OK" &],
+		! QuantityQ[Lookup[#, "MedianTime"]] || ! MatchQ[Lookup[#, "Timings"], _QuantityArray] &],
+	fail["read-back has an OK record whose median or timings lost their units"]
+];
+(* Written in the current form, not merely readable as it: no superseded field
+   name survives anywhere in the file, at any depth, in any record it carries. A
+   reader still upgrades an older asset, but this one needs nothing done to it. *)
+If[surviving =!= {},
+	fail["read-back carries superseded field names: ", StringRiffle[surviving, ", "]]
+];
+If[back["Records"][[1, "SchemaVersion"]] =!= schemaVersion,
+	fail["read-back has a record that does not state its schema version"]
 ];
 
 Print["GENERATED\t", DateString[generated, "ISODateTime"]];

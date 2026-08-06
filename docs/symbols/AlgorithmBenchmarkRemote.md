@@ -25,7 +25,8 @@ The option `"PacletInstall"` selects the harness the worker measures with: `True
 - With `"PacletInstall" -> True` the submitted expression evaluates `PacletInstall[ResourceObject["https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms"]]` and `` Needs["Wolfram`Algorithms`"] `` before measuring, then calls <code>[AlgorithmBenchmark]()</code> on the worker. The record is a first-class measurement: it carries the worker's own <code>[MachineProfile]()</code>, <code>[MachineState]()</code>, <code>[MachineCeilings]()</code> and <code>[AlgorithmCalibrate]()</code> records in the fields `"MachineProfile"`, `"MachineState"`, `"MachineCeilings"` and `"CalibrationRecord"`, along with the installed paclet's name and version in `"Paclet"`.
 - With `"PacletInstall" -> False` the submitted expression is self-contained: the remote worker needs no Wolfram/Algorithms installation, and the job captures a reduced environment record (kernel version, system ID, processor count, CPU info) inline. The worker is then not hardware-profiled, so the record's `"Machine"` field is the placeholder `"WAR-M-remote-unprofiled"`.
 - With the default `"PacletInstall" -> Automatic`, the published resource is probed once per session; the paclet harness is used when it answers, and the self-contained harness when it does not.
-- The remote measurement record follows the same schema as <code>[AlgorithmBenchmark]()</code> records, with `"Status"`, `"ColdSeconds"`, `"Timings"`, `"Phase"`, `"Methodology"`, `"Environment"`, `"QualityLevel"` and `"Timestamp"` fields.
+- The remote measurement record follows the same schema as <code>[AlgorithmBenchmark]()</code> records, with `"SchemaVersion"`, `"Status"`, `"ColdTime"`, `"Timings"`, `"Phase"`, `"Methodology"`, `"Environment"`, `"QualityLevel"` and `"Timestamp"` fields.
+- The worker writes the record in the current schema form, `"SchemaVersion" -> 2`, under either harness: `"ColdTime"` is a <code>[Quantity]()</code> in seconds and `"Timings"` a <code>[QuantityArray]()</code> in seconds, while `"Repetitions"`, `"Warmup"`, `"Batches"` and `"BatchSize"` are counts and stay plain numbers.
 - `"Repetitions"` is the number of timed samples in either harness: it is the length of the timing table in the self-contained harness, and the `MaxIterations` of <code>[AlgorithmBenchmark]()</code> in the paclet harness.
 - With `"Map" -> True`, the sweep is submitted as separate single jobs rather than as one array job: the PrimeIntellect provider declares `ArrayJobs -> False`, so sweeps are chunked into single-job submissions instead of going through `RemoteBatchMapSubmit`.
 - An *env* that is not a `RemoteBatchSubmissionEnvironment`, or a `"PacletInstall"` setting other than `True`, `False` or `Automatic`, leaves the expression unevaluated.
@@ -70,7 +71,7 @@ Once the job has finished, its evaluation result is the remote measurement recor
 job["EvaluationResult"]
 ```
 
-<!-- => <|"SchemaVersion" -> 1, "Status" -> "OK", "ColdSeconds" -> …, "Timings" -> {…}, "Phase" -> "WarmFirst", "Methodology" -> <|"Warmup" -> 2, "Batches" -> 20, "BatchSize" -> 1, "Timed" -> "Apply", "Clock" -> "AbsoluteTiming"|>, "Machine" -> "WAR-M-remote-unprofiled", "Environment" -> <|"KernelVersion" -> …, "SystemID" -> …, "ProcessorCount" -> …, "CPUInfo" -> …|>, "Harness" -> "SelfContained", "QualityLevel" -> 1, "Timestamp" -> DateObject[…]|> -->
+<!-- => <|"SchemaVersion" -> 2, "Status" -> "OK", "ColdTime" -> Quantity[…, "Seconds"], "Timings" -> QuantityArray[{…}, "Seconds"], "Phase" -> "WarmFirst", "Methodology" -> <|"Warmup" -> 2, "Batches" -> 20, "BatchSize" -> 1, "Timed" -> "Apply", "Clock" -> "AbsoluteTiming"|>, "Machine" -> "WAR-M-remote-unprofiled", "Environment" -> <|"KernelVersion" -> …, "SystemID" -> …, "ProcessorCount" -> …, "CPUInfo" -> …|>, "Harness" -> "SelfContained", "QualityLevel" -> 1, "Timestamp" -> DateObject[…]|> -->
 
 ---
 
@@ -163,7 +164,7 @@ The local counterpart <code>[AlgorithmBenchmark]()</code> gives the measurement 
 AlgorithmBenchmark[Sort, RandomReal[1, 10^6], MaxIterations -> 5]
 ```
 
-<!-- => <|"SchemaVersion" -> 1, "Status" -> "OK", …, "Machine" -> "WAR-M-d432d060eaab72e5", …|> (probed locally: local records carry the MachineProfile identity, remote records the placeholder "WAR-M-remote-unprofiled") -->
+<!-- => <|"SchemaVersion" -> 2, "Status" -> "OK", "ColdTime" -> Quantity[0.022063, "Seconds"], …, "Machine" -> "WAR-M-d432d060eaab72e5", …|> (probed locally: local records carry the MachineProfile identity, remote records the placeholder "WAR-M-remote-unprofiled") -->
 
 ## Possible Issues
 

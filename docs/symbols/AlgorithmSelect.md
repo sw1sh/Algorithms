@@ -30,6 +30,7 @@ RelatedGuides: [WolframAlgorithms]
 | <code>"Machine"</code> | the machine identity from <code>[MachineProfile]()</code> |
 | <code>"AsOf"</code> | the UTC instant the verdict was derived |
 
+- `"MarginOverNext"` is a ratio of two medians, so it is dimensionless; with `"Explain" -> True` the per-method medians under `"Timings"` are <code>[Quantity]()</code> objects in seconds, one `"MedianTime"` per method, and a crashed method has `Missing[]` in place of one.
 - Each solution is checked with the problem's registered verification predicate from <code>[AlgorithmData]()</code>; a method's status is one of `"OK"`, `"Timeout"`, `"Crash"`, `"WrongAnswer"` or `"NotConverged"`.
 - A method unavailable on the current platform reports `"Crash"`; availability is recorded as data in `"Statuses"`, not raised as an error.
 - Every per-method measurement is stored, and the ids under `"Evidence"` read the full records back with <code>[MeasurementStore]()</code>.
@@ -52,7 +53,7 @@ matrix = SparseArray[{Band[{1, 1}] -> 2., Band[{2, 1}] -> -1., Band[{1, 2}] -> -
 verdict = AlgorithmSelect["WAR-P-000002", {matrix, ConstantArray[1., 400]}]
 ```
 
-<!-- => <|"Problem" -> "WAR-P-000002", "Recommendation" -> <|"Method" -> "Krylov"|>, "Basis" -> "Race", "MarginOverNext" -> 5.79, "Statuses" -> <|"Multifrontal" -> "OK", "Krylov" -> "OK", "Cholesky" -> "OK", "Pardiso" -> "Crash"|>, "Evidence" -> <|"Multifrontal" -> "WAR-MS-…", "Krylov" -> "WAR-MS-…", "Cholesky" -> "WAR-MS-…", "Pardiso" -> "WAR-MS-…"|>, "Machine" -> "WAR-M-d432d060eaab72e5", "AsOf" -> DateObject[…]|> -->
+<!-- => <|"Problem" -> "WAR-P-000002", "Recommendation" -> <|"Method" -> "Krylov"|>, "Basis" -> "Race", "MarginOverNext" -> 5.47, "Statuses" -> <|"Multifrontal" -> "OK", "Krylov" -> "OK", "Cholesky" -> "OK", "Pardiso" -> "Crash"|>, "Evidence" -> <|"Multifrontal" -> "WAR-MS-…", "Krylov" -> "WAR-MS-…", "Cholesky" -> "WAR-MS-…", "Pardiso" -> "WAR-MS-…"|>, "Machine" -> "WAR-M-d432d060eaab72e5", "AsOf" -> DateObject[…]|> -->
 
 Method availability is part of the verdict: on this machine `"Pardiso"` reports `"Crash"`, a platform finding recorded as data:
 
@@ -68,7 +69,7 @@ The verdict is derived at query time: it carries the UTC query instant and the i
 KeyTake[verdict, {"Machine", "AsOf"}]
 ```
 
-<!-- => <|"Machine" -> "WAR-M-d432d060eaab72e5", "AsOf" -> DateObject[{2026, 8, 2, 13, 2, 7.5}, "Instant", "Gregorian", 0.]|> -->
+<!-- => <|"Machine" -> "WAR-M-d432d060eaab72e5", "AsOf" -> DateObject[{2026, 8, 6, 15, 13, 51.94}, "Instant", "Gregorian", 0.]|> -->
 
 ## Options
 
@@ -81,7 +82,7 @@ matrix = SparseArray[{Band[{1, 1}] -> 2., Band[{2, 1}] -> -1., Band[{1, 2}] -> -
 AlgorithmSelect["WAR-P-000002", {matrix, ConstantArray[1., 400]}, "Explain" -> True]["Timings"]
 ```
 
-<!-- => <|"Multifrontal" -> <|"MedianSeconds" -> 0.000132, "Status" -> "OK"|>, "Krylov" -> <|"MedianSeconds" -> 0.0000227, "Status" -> "OK"|>, "Cholesky" -> <|"MedianSeconds" -> 0.000138, "Status" -> "OK"|>, "Pardiso" -> <|"MedianSeconds" -> Missing[], "Status" -> "Crash"|>|> -->
+<!-- => <|"Multifrontal" -> <|"MedianTime" -> Quantity[0.000135370, "Seconds"], "Status" -> "OK"|>, "Krylov" -> <|"MedianTime" -> Quantity[0.0000235551, "Seconds"], "Status" -> "OK"|>, "Cholesky" -> <|"MedianTime" -> Quantity[0.000131014, "Seconds"], "Status" -> "OK"|>, "Pardiso" -> <|"MedianTime" -> Missing[], "Status" -> "Crash"|>|> -->
 
 ### TimeConstraint
 

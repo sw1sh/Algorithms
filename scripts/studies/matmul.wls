@@ -24,7 +24,14 @@
 
    Nothing is ever timed across a language bridge: the external code self-times
    in process through ExternalBenchmark, and correctness checks, which cross
-   the bridge, run outside the timed path. *)
+   the bridge, run outside the timed path.
+
+   Rows are written in schema v2, the units form of docs/dev/units.md: times are
+   quantities, a timing distribution is one QuantityArray in seconds, and counts
+   stay plain. Every row goes through the shared upgradeRecord on its way into
+   the snapshot, which is idempotent on a record a harness already wrote in v2
+   and gives units to one that did not, so the snapshot is v2 whichever harness
+   produced the row. *)
 
 $ProgressReporting = False;
 
@@ -78,7 +85,8 @@ If[StringQ[repositoryPaclet] && FileExistsQ[FileNameJoin[{repositoryPaclet, "Pac
 ];
 
 Needs["Wolfram`Algorithms`"];
-(* the implementation bodies are keyed by identifier in a scoped association *)
+(* the implementation bodies are keyed by identifier in a scoped association,
+   and upgradeRecord is the one reader that normalizes a record to v2 *)
 Needs["Wolfram`Algorithms`PackageScope`"];
 
 problem = "WAR-P-000003";
@@ -136,7 +144,7 @@ $rows = {};
 
 rowContext[id_String, n_Integer, language_String] := <|
 	"Study" -> "MatrixProduct",
-	"SchemaVersion" -> 1,
+	"SchemaVersion" -> 2,
 	"Run" -> runID,
 	"Machine" -> machineID,
 	"Problem" -> problem,
@@ -155,11 +163,11 @@ rowContext[id_String, n_Integer, language_String] := <|
    including the rows that only record why a runtime was missing; the rows
    AlgorithmBenchmark already stored carry an ID and are not stored twice. *)
 emitRow[id_String, n_Integer, language_String, record_Association] := Module[{row},
-	row = Join[rowContext[id, n, language], record];
+	row = upgradeRecord @ Join[rowContext[id, n, language], record];
 	If[! KeyExistsQ[row, "ID"], row["ID"] = MeasurementStore[row]];
 	AppendTo[$rows, row];
 	Print["ROW\t", id, "\t", n, "\t", Lookup[row, "Status", "Unknown"], "\t",
-		Replace[Lookup[row, "Timings", {}], {{} -> "-", timings_List :> Median[timings]}]];
+		Replace[Lookup[row, "Timings", {}], {{} -> "-", timings_ :> Median[timings]}]];
 	row
 ];
 
@@ -530,7 +538,7 @@ Scan[
 
 snapshot = <|
 	"Study" -> "MatrixProduct",
-	"SchemaVersion" -> 1,
+	"SchemaVersion" -> 2,
 	"Problem" -> problem,
 	"Records" -> $rows,
 	"Machines" -> {profile},

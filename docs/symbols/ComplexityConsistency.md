@@ -15,8 +15,8 @@ RelatedGuides: [WolframAlgorithms]
 
 ## Details & Options
 
-- For each size $n$, <code>[ComplexityConsistency]()</code> benchmarks `f[generator[n]]` with <code>[AlgorithmBenchmark]()</code> (12 measurement batches after one warmup) and takes the median per-evaluation time in seconds.
-- The measured exponent is the least-squares slope of log time against log size; its standard error is reported when more than two sizes are given, and is `Missing["TooFewSizes"]` for exactly two sizes.
+- For each size $n$, <code>[ComplexityConsistency]()</code> benchmarks `f[generator[n]]` with <code>[AlgorithmBenchmark]()</code> (12 measurement batches after one warmup) and takes the median per-evaluation time, a <code>[Quantity]()</code> in seconds.
+- The measured exponent is the least-squares slope of log time against log size; the medians are divided by one second before the logarithms are taken, so the exponent, its standard error and the tolerance are all dimensionless. Its standard error is reported when more than two sizes are given, and is `Missing["TooFewSizes"]` for exactly two sizes.
 - The claimed exponent is <code>[ComplexityExponent]()[*claim*]</code>.
 - The verdict `"Consistent"` is `True` when the absolute difference between the measured and claimed exponents is at most the tolerance plus twice the slope standard error, `False` when it exceeds that slack, and `Indeterminate` when the claimed exponent is not numeric.
 - The result is an association with the following fields:
@@ -29,7 +29,7 @@ RelatedGuides: [WolframAlgorithms]
 | <code>"Claim"</code> | the claimed <code>[ComplexityBound]()</code> |
 | <code>"Consistent"</code> | `True`, `False` or `Indeterminate` |
 | <code>"Sizes"</code> | the instance sizes measured |
-| <code>"MedianSeconds"</code> | median per-evaluation seconds for each size |
+| <code>"MedianTime"</code> | median per-evaluation time for each size |
 | <code>"Basis"</code> | always `"GeneratorLadder"` |
 | <code>"Machine"</code> | the machine identity from <code>[MachineProfile]()</code> |
 
@@ -57,7 +57,7 @@ Its measured scaling on a ladder of `Range` instances is consistent with a quadr
 ComplexityConsistency[quadratic, Range, {200, 400, 800}, ComplexityBound[\[FormalN]^2]]
 ```
 
-<!-- => <|"MeasuredExponent" -> 1.87, "ExponentStandardError" -> 0.01, "ClaimedExponent" -> 2, "Claim" -> ComplexityBound[\[FormalN]^2], "Consistent" -> True, "Sizes" -> {200, 400, 800}, "MedianSeconds" -> <|200 -> 0.000033, 400 -> 0.00012, 800 -> 0.00044|>, "Basis" -> "GeneratorLadder", "Machine" -> "WAR-M-..."|> (timings and machine id vary) -->
+<!-- => <|"MeasuredExponent" -> 1.88, "ExponentStandardError" -> 0.04, "ClaimedExponent" -> 2, "Claim" -> ComplexityBound[\[FormalN]^2], "Consistent" -> True, "Sizes" -> {200, 400, 800}, "MedianTime" -> <|200 -> Quantity[0.0000324870, "Seconds"], 400 -> Quantity[0.000113521, "Seconds"], 800 -> Quantity[0.00044025, "Seconds"]|>, "Basis" -> "GeneratorLadder", "Machine" -> "WAR-M-d432d060eaab72e5"|> (timings and machine id vary) -->
 
 ---
 
@@ -67,7 +67,7 @@ A linear claim for the same implementation is flagged as inconsistent:
 ComplexityConsistency[quadratic, Range, {200, 400, 800}, ComplexityBound[\[FormalN]]]
 ```
 
-<!-- => <|"MeasuredExponent" -> 1.86, "ExponentStandardError" -> 0.02, "ClaimedExponent" -> 1, "Claim" -> ComplexityBound[\[FormalN]], "Consistent" -> False, ...|> -->
+<!-- => <|"MeasuredExponent" -> 1.86, "ExponentStandardError" -> 0.01, "ClaimedExponent" -> 1, "Claim" -> ComplexityBound[\[FormalN]], "Consistent" -> False, …|> -->
 
 ## Scope
 
@@ -77,13 +77,23 @@ Define an implementation doing quadratic work in the length of its input list:
 quadratic = Function[list, Total[Outer[Times, list, list], 2]];
 ```
 
+The per-size medians the fit was taken over are times, one for each measured size:
+
+```wl
+ComplexityConsistency[quadratic, Range, {200, 400, 800}, ComplexityBound[\[FormalN]^2]]["MedianTime"]
+```
+
+<!-- => <|200 -> Quantity[0.0000330247, "Seconds"], 400 -> Quantity[0.000115875, "Seconds"], 800 -> Quantity[0.000432643, "Seconds"]|> (timings vary) -->
+
+---
+
 With exactly two sizes the slope has no standard error:
 
 ```wl
 ComplexityConsistency[quadratic, Range, {400, 800}, ComplexityBound[\[FormalN]^2]]
 ```
 
-<!-- => <|"MeasuredExponent" -> 1.9, "ExponentStandardError" -> Missing["TooFewSizes"], "ClaimedExponent" -> 2, ..., "Consistent" -> True, ...|> -->
+<!-- => <|"MeasuredExponent" -> 1.9, "ExponentStandardError" -> Missing["TooFewSizes"], "ClaimedExponent" -> 2, …, "Consistent" -> True, "Sizes" -> {400, 800}, "MedianTime" -> <|400 -> Quantity[0.000114547, "Seconds"], 800 -> Quantity[0.000426167, "Seconds"]|>, …|> -->
 
 ## Options
 
@@ -101,7 +111,7 @@ A stricter tolerance rejects a measured exponent the default would accept:
 ComplexityConsistency[quadratic, Range, {200, 400, 800}, ComplexityBound[\[FormalN]^2], "Tolerance" -> 0.05]
 ```
 
-<!-- => <|"MeasuredExponent" -> 1.88, "ExponentStandardError" -> 0.03, "ClaimedExponent" -> 2, ..., "Consistent" -> False, ...|> -->
+<!-- => <|"MeasuredExponent" -> 1.87, "ExponentStandardError" -> 0.02, "ClaimedExponent" -> 2, …, "Consistent" -> False, …|> -->
 
 ## Possible Issues
 
@@ -111,7 +121,7 @@ When each evaluation is too fast, dispatch overhead dominates the timings and th
 ComplexityConsistency[Total, Range, {200, 400, 800}, ComplexityBound[\[FormalN]]]
 ```
 
-<!-- => <|"MeasuredExponent" -> 0.33, "ExponentStandardError" -> 0.06, "ClaimedExponent" -> 1, ..., "Consistent" -> False, ...|> (Total on these sizes runs in well under a microsecond) -->
+<!-- => <|"MeasuredExponent" -> 0.37, "ExponentStandardError" -> 0.04, "ClaimedExponent" -> 1, …, "Consistent" -> False, "Sizes" -> {200, 400, 800}, "MedianTime" -> <|200 -> Quantity[2.862*^-7, "Seconds"], 400 -> Quantity[3.530*^-7, "Seconds"], 800 -> Quantity[4.773*^-7, "Seconds"]|>, …|> (Total on these sizes runs in well under a microsecond) -->
 
 ---
 
@@ -127,7 +137,7 @@ A claim with no finite polynomial exponent gives an `Indeterminate` verdict:
 ComplexityConsistency[quadratic, Range, {200, 400, 800}, ComplexityBound[2^\[FormalN]]]
 ```
 
-<!-- => <|"MeasuredExponent" -> 1.86, "ExponentStandardError" -> 0.03, "ClaimedExponent" -> Indeterminate, ..., "Consistent" -> Indeterminate, ...|> -->
+<!-- => <|"MeasuredExponent" -> 1.85, "ExponentStandardError" -> 0.02, "ClaimedExponent" -> Indeterminate, …, "Consistent" -> Indeterminate, …|> -->
 
 ---
 

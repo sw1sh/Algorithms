@@ -29,15 +29,36 @@ VerificationTest[
 		Module[{record = ExternalBenchmark["C", $cSetup, $cCall, "Input" -> "1000", "Repetitions" -> 3]},
 			{
 				record["Status"],
-				MatchQ[record["Timings"], {__Real}],
+				Length[record["Timings"]],
 				record["Environment", "Language"]
 			}
 		],
 		(* skipped: see $cCompilerSkipReason *)
-		{"OK", True, "C"}
+		{"OK", 3, "C"}
 	],
-	{"OK", True, "C"},
+	{"OK", 3, "C"},
 	TestID -> "C-Template-Compiles-Runs-And-Reports-Status-OK"
+]
+
+(* the external program prints bare numbers of seconds; the units are applied
+   at the boundary where the JSON becomes a record, so the record a caller sees
+   is v2 whatever the transport could carry *)
+VerificationTest[
+	If[TrueQ[$cCompilerAvailable],
+		Module[{record = ExternalBenchmark["C", $cSetup, $cCall, "Input" -> "1000", "Repetitions" -> 3]},
+			{
+				MatchQ[record["Timings"], _QuantityArray],
+				QuantityUnit[Median[record["Timings"]]],
+				MatchQ[record["ColdTime"], Quantity[_?NumericQ, "Seconds"]],
+				Positive[record["ColdTime"] / Quantity[1, "Seconds"]],
+				KeyExistsQ[record, "ColdSeconds"]
+			}
+		],
+		(* skipped: see $cCompilerSkipReason *)
+		{True, "Seconds", True, True, False}
+	],
+	{True, "Seconds", True, True, False},
+	TestID -> "C-Record-Carries-Times-As-Quantities"
 ]
 
 VerificationTest[
@@ -52,10 +73,35 @@ VerificationTest[
 			}
 		],
 		(* skipped: see $cCompilerSkipReason *)
-		{"clock_gettime(CLOCK_MONOTONIC)", "NotTimed", "WarmFirst", 1, True}
+		{"clock_gettime(CLOCK_MONOTONIC)", "NotTimed", "WarmFirst", 2, True}
 	],
-	{"clock_gettime(CLOCK_MONOTONIC)", "NotTimed", "WarmFirst", 1, True},
+	{"clock_gettime(CLOCK_MONOTONIC)", "NotTimed", "WarmFirst", 2, True},
 	TestID -> "C-Record-Carries-The-Python-Template-Fields"
+]
+
+(* counts inside Methodology stay plain, the timing floor is a quantity, and the
+   option takes either a quantity or a bare number of seconds *)
+VerificationTest[
+	If[TrueQ[$cCompilerAvailable],
+		Module[{
+			fromQuantity = ExternalBenchmark["C", $cSetup, $cCall, "Input" -> "1000", "Repetitions" -> 2,
+				"MinimumBatchTime" -> Quantity[1, "Milliseconds"]]["Methodology"],
+			fromNumber = ExternalBenchmark["C", $cSetup, $cCall, "Input" -> "1000", "Repetitions" -> 2,
+				"MinimumBatchTime" -> 0.001]["Methodology"]
+		},
+			{
+				MatchQ[fromQuantity["MinimumBatchTime"], Quantity[_?NumericQ, "Seconds"]],
+				fromQuantity["MinimumBatchTime"] == Quantity[1, "Milliseconds"],
+				fromNumber["MinimumBatchTime"] == fromQuantity["MinimumBatchTime"],
+				IntegerQ[fromQuantity["BatchSize"]],
+				fromQuantity["Batches"]
+			}
+		],
+		(* skipped: see $cCompilerSkipReason *)
+		{True, True, True, True, 2}
+	],
+	{True, True, True, True, 2},
+	TestID -> "C-Timing-Floor-Option-Takes-A-Quantity-Or-Bare-Seconds"
 ]
 
 VerificationTest[
@@ -106,8 +152,8 @@ VerificationTest[
 
 VerificationTest[
 	Lookup[Options[ExternalBenchmark],
-		{"Repetitions", "Warmup", "Input", "Compiler", "CompilerOptions", "MinimumBatchSeconds"}],
-	{20, 2, "None", Automatic, {"-O3", "-march=native"}, 0.01},
+		{"Repetitions", "Warmup", "Input", "Compiler", "CompilerOptions", "MinimumBatchTime"}],
+	{20, 2, "None", Automatic, {"-O3", "-march=native"}, Quantity[0.01, "Seconds"]},
 	TestID -> "ExternalBenchmark-Option-Defaults"
 ]
 
@@ -179,6 +225,27 @@ VerificationTest[
 	FreeQ[submission["SelfContained"], HoldPattern[PacletInstall[___]] | HoldPattern[Needs[___]]],
 	True,
 	TestID -> "Self-Contained-Mode-Installs-Nothing"
+]
+
+(* the worker builds a v2 record itself: Quantity and QuantityArray are System
+   symbols, so nothing has to be installed for the times to carry their unit *)
+VerificationTest[
+	{
+		Cases[submission["SelfContained"], HoldPattern["SchemaVersion" -> version_] :> version, Infinity],
+		! FreeQ[submission["SelfContained"], HoldPattern["ColdTime" -> Quantity[_, "Seconds"]]],
+		! FreeQ[submission["SelfContained"], HoldPattern["Timings" -> QuantityArray[_, "Seconds"]]],
+		FreeQ[submission["SelfContained"], "ColdSeconds"],
+		(* the batch counts stay plain numbers *)
+		Cases[submission["SelfContained"], HoldPattern["Methodology" -> methodology_] :> methodology, Infinity]
+	},
+	{
+		{2},
+		True,
+		True,
+		True,
+		{<|"Warmup" -> 2, "Batches" -> 20, "BatchSize" -> 1, "Timed" -> "Apply", "Clock" -> "AbsoluteTiming"|>}
+	},
+	TestID -> "Self-Contained-Record-Is-Written-In-Schema-Version-2"
 ]
 
 (* scope boundaries: out-of-scope input matches nothing and stays unevaluated *)

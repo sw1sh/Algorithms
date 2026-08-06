@@ -22,6 +22,7 @@ Links: ["[Design rationale](https://github.com/sw1sh/Algorithms/blob/main/docs/D
 - Complexity: [`ComplexityBound`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/ComplexityBound.html) is an inert, comparable asymptotic bound over formal symbols; [`ComplexityCompare`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/ComplexityCompare.html) and [`ComplexityExponent`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/ComplexityExponent.html) compare and summarize bounds, and [`ComplexityConsistency`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/ComplexityConsistency.html) checks measured scaling against a claimed bound on a generator ladder.
 - Machines: [`MachineProfile`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/MachineProfile.html) gives a structured hardware descriptor with a stable machine identity, [`MachineState`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/MachineState.html) records the volatile state alongside each measurement, and [`MachineCeilings`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/MachineCeilings.html) measures the machine's performance ceilings.
 - Measurements: [`AlgorithmBenchmark`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/AlgorithmBenchmark.html) records full timing distributions, never a mean, with cold-start time, detected steady state, correctness, machine identity and calibration; [`AlgorithmCalibrate`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/AlgorithmCalibrate.html) runs the fixed reference workload that makes machines comparable, and [`MeasurementStore`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/MeasurementStore.html) is the append-only store.
+- Units are carried by the values, not by the field names: a dimensional value is a `Quantity` and a timing distribution is one `QuantityArray` in seconds, while counts, exponents, fractions and relative tolerances stay plain numbers. Records are stored at schema version 2; a record written under the earlier schema is normalized to it when read, and nothing on disk is rewritten.
 - Fingerprints: [`BehavioralFingerprint`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/BehavioralFingerprint.html) counts intercepted operations over a versioned instance battery and [`BehavioralClassify`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/BehavioralClassify.html) groups implementations into behavioral classes; equal fingerprints mean indistinguishable at the battery, never identity.
 - Registry: [`AlgorithmData`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/AlgorithmData.html) and [`AlgorithmSearch`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/AlgorithmSearch.html) query the curated registry and the aggregated entity store of problems, algorithms and implementations; [`AlgorithmEquivalence`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/AlgorithmEquivalence.html) gives named equivalence relations with typed evidence, and [`ImplementationHash`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/ImplementationHash.html) derives content-addressed implementation ids.
 - Selection and remote measurement: [`AlgorithmSelect`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/AlgorithmSelect.html) derives a measured recommendation for a concrete instance at query time; [`AlgorithmBenchmarkRemote`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/AlgorithmBenchmarkRemote.html) benchmarks on remote batch infrastructure, and [`ExternalBenchmark`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/ExternalBenchmark.html) benchmarks external-language implementations with in-process self-timing.
@@ -52,24 +53,24 @@ ComplexityCompare[ComplexityBound[\[FormalN] Log[\[FormalN]]], ComplexityBound[\
 
 ---
 
-Every measurement is keyed to a structured hardware descriptor with a stable machine identity:
+Every measurement is keyed to a structured hardware descriptor with a stable machine identity; core counts are plain and the installed memory is a quantity in bytes:
 
 ```wl
-KeyTake[MachineProfile[], {"Model", "Cores", "MemoryBytes", "MachineID"}]
+KeyTake[MachineProfile[], {"Model", "Cores", "Memory", "MachineID"}]
 ```
 
-<!-- => on the authoring machine: <|"Model" -> "Apple M3 Max", "Cores" -> <|"Performance" -> <|"PhysicalCores" -> 12, "LogicalCores" -> 12|>, "Efficiency" -> <|"PhysicalCores" -> 4, "LogicalCores" -> 4|>|>, "MemoryBytes" -> 51539607552, "MachineID" -> "WAR-M-d432d060eaab72e5"|> -->
+<!-- => on the authoring machine: <|"Model" -> "Apple M3 Max", "Cores" -> <|"Performance" -> <|"PhysicalCores" -> 12, "LogicalCores" -> 12|>, "Efficiency" -> <|"PhysicalCores" -> 4, "LogicalCores" -> 4|>|>, "Memory" -> Quantity[51539607552, "Bytes"], "MachineID" -> "WAR-M-d432d060eaab72e5"|> -->
 
 ---
 
-Benchmark a computation; the record keeps the complete timing distribution, the detected phase and the cold-start time:
+Benchmark a computation; the record keeps the complete timing distribution, the detected phase and the cold-start time, which is a quantity in seconds:
 
 ```wl
 record = AlgorithmBenchmark[Sort, RandomReal[1, 10^5], MaxIterations -> 10];
-KeyTake[record, {"Status", "Phase", "ColdSeconds"}]
+KeyTake[record, {"Status", "Phase", "ColdTime"}]
 ```
 
-<!-- => <|"Status" -> "OK", "Phase" -> "SteadyState", "ColdSeconds" -> 0.001943|> (timings are machine-dependent) -->
+<!-- => <|"Status" -> "OK", "Phase" -> "SteadyState", "ColdTime" -> Quantity[0.002418, "Seconds"]|> (timings and the detected phase are machine-dependent) -->
 
 ---
 

@@ -277,10 +277,11 @@ AlgorithmData["WAR-P-000001"]
 Five registered implementations attach to the problem key through <code>[AlgorithmSearch]()</code>, including a deliberate lookup-table cheat:
 
 ```wl
-implementations = Keys @ AlgorithmSearch[<|"Type" -> "Implementation", "Problem" -> "WAR-P-000001"|>]
+implementations = Normal @ AlgorithmSearch[
+	<|"Type" -> "Implementation", "Problem" -> "WAR-P-000001"|>][All, "ID"]
 ```
 
-<!-- => {"WAR-I-insertion", "WAR-I-merge", "WAR-I-quickfirst", "WAR-I-builtin", "WAR-I-lookupcheat"} -->
+<!-- => {"WAR-I-builtin", "WAR-I-insertion", "WAR-I-lookupcheat", "WAR-I-merge", "WAR-I-quickfirst"} -->
 
 ---
 
@@ -303,6 +304,6 @@ KeyTake[Wolfram`Algorithms`PackageScope`$sortingBattery, {"Name", "Sizes", "Seed
 BehavioralClassify[KeyTake[Wolfram`Algorithms`PackageScope`registryImplementation, implementations]]
 ```
 
-<!-- => {<|"Members" -> {"WAR-I-insertion"}, "Hash" -> "WAR-BF-a856bf1043d69ccd", "Battery" -> "ComparisonSorting-v1-technote", "GrowthExponent" -> 2.01|>, <|"Members" -> {"WAR-I-merge"}, "Hash" -> "WAR-BF-cb5f68176fceb6bb", …, "GrowthExponent" -> 1.3|>, <|"Members" -> {"WAR-I-quickfirst"}, "Hash" -> "WAR-BF-5488b1d210af4f77", …, "GrowthExponent" -> 1.34|>, <|"Members" -> {"WAR-I-builtin"}, "Hash" -> "WAR-BF-3871808ea058f086", …, "GrowthExponent" -> 1.29|>, <|"Members" -> {"WAR-I-lookupcheat"}, "Hash" -> "WAR-BF-a91fb99c1d979678", …, "GrowthExponent" -> 0.|>} -->
+<!-- => {<|"Members" -> {"WAR-I-builtin"}, "Hash" -> "WAR-BF-3871808ea058f086", "Battery" -> "ComparisonSorting-v1-technote", "GrowthExponent" -> 1.29|>, <|"Members" -> {"WAR-I-insertion"}, "Hash" -> "WAR-BF-a856bf1043d69ccd", …, "GrowthExponent" -> 2.01|>, <|"Members" -> {"WAR-I-lookupcheat"}, "Hash" -> "WAR-BF-a91fb99c1d979678", …, "GrowthExponent" -> 0.|>, <|"Members" -> {"WAR-I-merge"}, "Hash" -> "WAR-BF-cb5f68176fceb6bb", …, "GrowthExponent" -> 1.3|>, <|"Members" -> {"WAR-I-quickfirst"}, "Hash" -> "WAR-BF-5488b1d210af4f77", …, "GrowthExponent" -> 1.34|>} -->
 
 The walk is now the chain no predecessor closed: a problem indexed by four databases, an algorithm attributed across four, complexity claims that keep their sources, implementations recorded per language with per-file licenses, and, on the executable side, a verification predicate and measured operation-count behavior for every registered implementation. How those fingerprints define behavioral identity is the subject of [Behavioral Fingerprints](paclet:Wolfram/Algorithms/tutorial/BehavioralFingerprints), and how measurements become append-only records with hardware provenance is the subject of [Benchmarking an Algorithm](paclet:Wolfram/Algorithms/tutorial/BenchmarkingAnAlgorithm).

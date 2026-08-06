@@ -21,11 +21,14 @@ RelatedGuides: [WolframAlgorithms]
 | field | contents |
 |---|---|
 | <code>"OSBuild"</code> | operating-system build identifier |
+| <code>"LoadAverage"</code> | one-minute system load average |
+| <code>"LoadPerCore"</code> | that load average divided by the logical core count |
 | <code>"Governor"</code> | CPU frequency-scaling governor (Linux only) |
 | <code>"WolframVersion"</code> | the `$Version` of the measuring kernel |
-| <code>"ProcessMemoryBytes"</code> | memory in use by the kernel process, as in `MemoryInUse` |
+| <code>"ProcessMemory"</code> | memory in use by the kernel process, as in <code>[MemoryInUse]()</code> |
 | <code>"Timestamp"</code> | the moment of the snapshot, as a UTC `DateObject` |
 
+- `"ProcessMemory"` is a <code>[Quantity]()</code> in bytes. The two load figures are dimensionless and stay plain numbers, `"LoadPerCore"` being a fraction of the logical core count.
 - Fields that cannot be read on the current operating system are omitted rather than reported as `Missing`; macOS, for example, exposes no frequency governor.
 - Machine identity is two-level: the stable hardware tuple is hashed into the `"MachineID"` of <code>[MachineProfile]()</code>, while <code>[MachineState]()</code> carries the volatile remainder, so the identity is unchanged across OS updates.
 <!-- rationale: hashing patch-level state into the identity would orphan existing measurements at every OS update -->
@@ -41,7 +44,7 @@ The volatile state of the current machine; the values are machine- and session-d
 MachineState[]
 ```
 
-<!-- => <|"OSBuild" -> "25F84", "WolframVersion" -> "15.0.0 for Mac OS X ARM (64-bit) (May 19, 2026)", "ProcessMemoryBytes" -> 148437608, "Timestamp" -> DateObject[..., "Instant", "Gregorian", 0.]|> (on this macOS machine) -->
+<!-- => <|"OSBuild" -> "25F84", "LoadAverage" -> 4.44, "LoadPerCore" -> 0.28, "WolframVersion" -> "15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)", "ProcessMemory" -> Quantity[165766784, "Bytes"], "Timestamp" -> DateObject[{2026, 8, 6, 15, 12, 44.43}, "Instant", "Gregorian", 0.]|> (on this macOS machine) -->
 
 ## Scope
 
@@ -52,6 +55,26 @@ MachineState[]["OSBuild"]
 ```
 
 <!-- => "25F84" (machine-dependent) -->
+
+---
+
+The memory the kernel process is using, as a quantity in bytes:
+
+```wl
+MachineState[]["ProcessMemory"]
+```
+
+<!-- => Quantity[165771240, "Bytes"] (session-dependent) -->
+
+---
+
+The load per logical core is a fraction, so it carries no unit:
+
+```wl
+MachineState[]["LoadPerCore"]
+```
+
+<!-- => 0.28 (machine- and moment-dependent) -->
 
 ---
 
@@ -71,7 +94,7 @@ Every ceilings record of <code>[MachineCeilings]()</code> embeds the machine sta
 Keys[MachineCeilings[]["MachineState"]]
 ```
 
-<!-- => {"OSBuild", "WolframVersion", "ProcessMemoryBytes", "Timestamp"} -->
+<!-- => {"OSBuild", "WolframVersion", "ProcessMemory", "Timestamp"} (the keys of the snapshot the stored record was taken with) -->
 
 ## Possible Issues
 
