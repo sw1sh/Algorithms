@@ -201,12 +201,34 @@ assembleProfile[fields_Association] := Join[
 	]|>
 ]
 
+(* One-minute load average, as a fraction of the logical core count. Contention
+   is measurement provenance, not trivia: a ceiling measured on a busy machine
+   is silently wrong forever, and this study caught exactly that (a cached fp64
+   ceiling 7.15 times below the idle-machine value, taken while a dozen agents
+   were running). Recording it makes a poisoned record self-identifying. *)
+loadAverage[] := Replace[
+	Quiet @ Check[
+		Switch[$OperatingSystem,
+			"MacOSX" | "Unix",
+				ToExpression @ First @ StringCases[
+					runCommand["uptime"],
+					"load average" ~~ ("s" | "") ~~ ": " ~~ value : NumberString :> value
+				],
+			_, Missing["NotAvailable"]
+		],
+		Missing["NotAvailable"]
+	],
+	value_ ? NumericQ :> value
+]
+
 MachineState[] := DeleteMissing @ <|
 	"OSBuild" -> Switch[$OperatingSystem,
 		"MacOSX", sysctlString["kern.osversion"],
 		"Unix", readFile["/proc/version"],
 		_, Missing["NotAvailable"]
 	],
+	"LoadAverage" -> loadAverage[],
+	"LoadPerCore" -> Replace[loadAverage[], value_ ? NumericQ :> Round[value / Max[$ProcessorCount, 1], 0.01]],
 	"Governor" -> Switch[$OperatingSystem,
 		"Unix", readFile["/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"],
 		_, Missing["NotAvailable"]

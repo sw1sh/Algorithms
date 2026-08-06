@@ -4,26 +4,31 @@ Name: AlgorithmBenchmarkRemote
 Context: Wolfram`Algorithms`
 Paclet: Wolfram/Algorithms
 URI: Wolfram/Algorithms/ref/AlgorithmBenchmarkRemote
-Keywords: [remote benchmarking, batch computation, distributed measurement, cloud workers]
+Keywords: [remote benchmarking, batch computation, distributed measurement, cloud workers, paclet install]
 SeeAlso: [ExternalBenchmark, AlgorithmBenchmark, AlgorithmCalibrate, MeasurementStore]
 RelatedGuides: [WolframAlgorithms]
 ---
 
 ## Usage
 
-<code>[AlgorithmBenchmarkRemote]()[*f*, *input*, *env*]</code> submits a self-contained benchmark of *f*[*input*] as a batch job to the remote batch submission environment *env* and gives the batch job object.
+<code>[AlgorithmBenchmarkRemote]()[*f*, *input*, *env*]</code> submits a benchmark of *f*[*input*] as a batch job to the remote batch submission environment *env* and gives the batch job object.
 
 <code>[AlgorithmBenchmarkRemote]()[*f*, {$in_1$, $in_2$, …}, *env*, "Map" -> True]</code> submits one benchmark job per input.
+
+The option `"PacletInstall"` selects the harness the worker measures with: `True` installs the published Wolfram/Algorithms paclet resource on the worker and measures with <code>[AlgorithmBenchmark]()</code>, `False` submits a self-contained expression that needs no installation, and the default `Automatic` uses the paclet harness when the published resource is reachable.
 
 ## Details & Options
 
 - *env* is a `RemoteBatchSubmissionEnvironment` object; the `"AWSBatch"` and `"AzureBatch"` providers are built into the Wolfram Language, and the WolframInstitute/PrimeIntellect paclet registers a `"PrimeIntellect"` provider once it is installed and connected.
 - The result is the job object returned by `RemoteBatchSubmit`; once the job has finished, `job["EvaluationResult"]` gives the remote measurement record.
-- The submitted expression is self-contained: the remote worker needs no Wolfram/Algorithms installation, and the job captures a reduced environment record (kernel version, system ID, processor count, CPU info) inline.
+- Every record says which harness produced it, in the field `"Harness"`: `"PacletInstall"` or `"SelfContained"`.
+- With `"PacletInstall" -> True` the submitted expression evaluates `PacletInstall[ResourceObject["https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms"]]` and `` Needs["Wolfram`Algorithms`"] `` before measuring, then calls <code>[AlgorithmBenchmark]()</code> on the worker. The record is a first-class measurement: it carries the worker's own <code>[MachineProfile]()</code>, <code>[MachineState]()</code>, <code>[MachineCeilings]()</code> and <code>[AlgorithmCalibrate]()</code> records in the fields `"MachineProfile"`, `"MachineState"`, `"MachineCeilings"` and `"CalibrationRecord"`, along with the installed paclet's name and version in `"Paclet"`.
+- With `"PacletInstall" -> False` the submitted expression is self-contained: the remote worker needs no Wolfram/Algorithms installation, and the job captures a reduced environment record (kernel version, system ID, processor count, CPU info) inline. The worker is then not hardware-profiled, so the record's `"Machine"` field is the placeholder `"WAR-M-remote-unprofiled"`.
+- With the default `"PacletInstall" -> Automatic`, the published resource is probed once per session; the paclet harness is used when it answers, and the self-contained harness when it does not.
 - The remote measurement record follows the same schema as <code>[AlgorithmBenchmark]()</code> records, with `"Status"`, `"ColdSeconds"`, `"Timings"`, `"Phase"`, `"Methodology"`, `"Environment"`, `"QualityLevel"` and `"Timestamp"` fields.
-- Remote workers are not hardware-profiled by <code>[MachineProfile]()</code>, so the record's `"Machine"` field is the placeholder `"WAR-M-remote-unprofiled"`.
+- `"Repetitions"` is the number of timed samples in either harness: it is the length of the timing table in the self-contained harness, and the `MaxIterations` of <code>[AlgorithmBenchmark]()</code> in the paclet harness.
 - With `"Map" -> True`, the sweep is submitted as separate single jobs rather than as one array job: the PrimeIntellect provider declares `ArrayJobs -> False`, so sweeps are chunked into single-job submissions instead of going through `RemoteBatchMapSubmit`.
-- An *env* that is not a `RemoteBatchSubmissionEnvironment` leaves the expression unevaluated.
+- An *env* that is not a `RemoteBatchSubmissionEnvironment`, or a `"PacletInstall"` setting other than `True`, `False` or `Automatic`, leaves the expression unevaluated.
 - The following options can be given:
 
 | Option | Default | Description |
@@ -32,6 +37,7 @@ RelatedGuides: [WolframAlgorithms]
 | <code>TimeConstraint</code> | <code>Quantity[20, "Minutes"]</code> | time limit for each remote job |
 | <code>"Repetitions"</code> | <code>20</code> | number of individually timed evaluations on the worker |
 | <code>"Warmup"</code> | <code>2</code> | untimed warmup evaluations before timing begins |
+| <code>"PacletInstall"</code> | <code>Automatic</code> | whether the worker installs the published paclet and uses the full harness |
 
 ## Basic Examples
 
@@ -64,7 +70,18 @@ Once the job has finished, its evaluation result is the remote measurement recor
 job["EvaluationResult"]
 ```
 
-<!-- => <|"SchemaVersion" -> 1, "Status" -> "OK", "ColdSeconds" -> …, "Timings" -> {…}, "Phase" -> "WarmFirst", "Methodology" -> <|"Warmup" -> 2, "Batches" -> 20, "BatchSize" -> 1, "Timed" -> "Apply", "Clock" -> "AbsoluteTiming"|>, "Machine" -> "WAR-M-remote-unprofiled", "Environment" -> <|"KernelVersion" -> …, "SystemID" -> …, "ProcessorCount" -> …, "CPUInfo" -> …|>, "QualityLevel" -> 1, "Timestamp" -> DateObject[…]|> -->
+<!-- => <|"SchemaVersion" -> 1, "Status" -> "OK", "ColdSeconds" -> …, "Timings" -> {…}, "Phase" -> "WarmFirst", "Methodology" -> <|"Warmup" -> 2, "Batches" -> 20, "BatchSize" -> 1, "Timed" -> "Apply", "Clock" -> "AbsoluteTiming"|>, "Machine" -> "WAR-M-remote-unprofiled", "Environment" -> <|"KernelVersion" -> …, "SystemID" -> …, "ProcessorCount" -> …, "CPUInfo" -> …|>, "Harness" -> "SelfContained", "QualityLevel" -> 1, "Timestamp" -> DateObject[…]|> -->
+
+---
+
+The record says which harness measured it:
+
+```wl
+#| eval: false
+job["EvaluationResult"]["Harness"]
+```
+
+<!-- => "SelfContained" (with "PacletInstall" -> False; "PacletInstall" with the paclet harness) -->
 
 ## Options
 
@@ -102,6 +119,28 @@ AlgorithmBenchmarkRemote[Sort, RandomReal[1, 10^6], env, "Warmup" -> 5]
 ```
 
 <!-- => RemoteBatchJobObject[…]; the record's "Methodology" carries "Warmup" -> 5 -->
+
+### "PacletInstall"
+
+Have the worker install the published paclet and measure with the full harness, so the record carries the worker's own machine profile, state, ceilings and calibration:
+
+```wl
+#| eval: false
+AlgorithmBenchmarkRemote[Sort, RandomReal[1, 10^6], env, "PacletInstall" -> True]
+```
+
+<!-- => RemoteBatchJobObject[…]; the record carries "Harness" -> "PacletInstall", "MachineProfile", "MachineState", "MachineCeilings", "CalibrationRecord" and "Paclet" -->
+
+---
+
+Keep the submission self-contained, for a worker that must not install anything:
+
+```wl
+#| eval: false
+AlgorithmBenchmarkRemote[Sort, RandomReal[1, 10^6], env, "PacletInstall" -> False]
+```
+
+<!-- => RemoteBatchJobObject[…]; the record carries "Harness" -> "SelfContained" and "Machine" -> "WAR-M-remote-unprofiled" -->
 
 ### TimeConstraint
 
@@ -147,3 +186,25 @@ RemoteBatchSubmissionEnvironment["PrimeIntellect", <||>]
 ```
 
 <!-- => fails with RemoteBatchSubmissionEnvironment::unknownprovider -->
+
+---
+
+A `"PacletInstall"` setting other than `True`, `False` or `Automatic` leaves the expression unevaluated:
+
+```wl
+#| eval: false
+AlgorithmBenchmarkRemote[Sort, Range[100], env, "PacletInstall" -> "Yes"]
+```
+
+<!-- => the input, unevaluated -->
+
+---
+
+The paclet harness needs the worker to reach the published resource; on a worker without network access to it, `"PacletInstall" -> False` is the harness that still measures:
+
+```wl
+#| eval: false
+AlgorithmBenchmarkRemote[Sort, Range[100], env, "PacletInstall" -> True]
+```
+
+<!-- => RemoteBatchJobObject[…]; the job's result is the PacletInstall failure when the resource cannot be reached from the worker -->

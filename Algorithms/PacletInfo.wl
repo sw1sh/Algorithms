@@ -32,6 +32,7 @@ PacletObject[<|
                 "Wolfram`Algorithms`BehavioralFingerprint",
                 "Wolfram`Algorithms`BehavioralClassify",
                 "Wolfram`Algorithms`AlgorithmData",
+                "Wolfram`Algorithms`AlgorithmStudy",
                 "Wolfram`Algorithms`AlgorithmEntityStore",
                 "Wolfram`Algorithms`AlgorithmSearch",
                 "Wolfram`Algorithms`AlgorithmSelect",
@@ -48,7 +49,15 @@ PacletObject[<|
             }
         },
         {"Documentation", "Language" -> "English"},
-        {"Asset", "Root" -> "Data", "Assets" -> {{"PriorArt", "PriorArt.wxf"}}},
+        (* Both assets exist in Data/ before being declared here: a declared
+           asset with nothing behind it breaks the resource scrape. PriorArt is
+           written by scripts/build_prior_art.wls, MatrixProductStudy by
+           scripts/build_study.wls from the per-machine snapshots
+           scripts/studies/matmul.wls left in studies/out/. *)
+        {"Asset", "Root" -> "Data", "Assets" -> {
+            {"PriorArt", "PriorArt.wxf"},
+            {"MatrixProductStudy", "MatrixProductStudy.wxf"}
+        }},
         {
             "Test",
             "Root" -> "Tests",

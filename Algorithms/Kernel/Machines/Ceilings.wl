@@ -35,12 +35,19 @@ MachineCeilings::usage = "MachineCeilings[] gives measured performance ceilings 
 
 $ceilingsSuite = "WL-CEIL-v1"
 
-MachineCeilings[] := Module[{machineID = Lookup[MachineProfile[], "MachineID"], cached},
-	cached = SelectFirst[
+(* The NEWEST matching record wins. Picking an arbitrary one (directory order)
+   meant a re-measurement could never supersede a bad reading, so a ceiling
+   taken under load stayed authoritative forever. Records are append-only, so
+   superseding is exactly the intended mechanism. *)
+MachineCeilings[] := Module[{machineID = Lookup[MachineProfile[], "MachineID"], matching},
+	matching = Select[
 		storeRead["ceilings", #] & /@ storeIDs["ceilings"],
 		AssociationQ[#] && #["Machine"] === machineID && #["Suite"] === $ceilingsSuite &
 	];
-	Replace[cached, _Missing :> MachineCeilings["Refresh"]]
+	If[matching === {},
+		MachineCeilings["Refresh"],
+		Last @ SortBy[matching, AbsoluteTime @ Lookup[#, "Timestamp", DateObject[{1900}]] &]
+	]
 ]
 
 MachineCeilings["Refresh"] := Module[{record},

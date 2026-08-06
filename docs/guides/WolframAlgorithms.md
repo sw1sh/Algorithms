@@ -7,7 +7,7 @@ Paclet: Wolfram/Algorithms
 URI: Wolfram/Algorithms/guide/WolframAlgorithms
 Description: A computable repository of algorithms: problems, implementations, fingerprints, measurements, and a quantum-advantage ledger
 Keywords: [algorithms, benchmarking, complexity, performance, hardware profiling, algorithm selection, quantum advantage]
-RelatedTutorials: [TheAggregatedPriorArt, BenchmarkingAnAlgorithm, BehavioralFingerprints, TheQuantumAdvantageLedger]
+RelatedTutorials: [TheAggregatedPriorArt, BenchmarkingAnAlgorithm, ProfilingAcrossMachines, BehavioralFingerprints, TheQuantumAdvantageLedger]
 Links: ["[Design rationale](https://github.com/sw1sh/Algorithms)"]
 ---
 
@@ -76,5 +76,6 @@ The Wolfram Algorithm Repository makes algorithms computable objects rather than
 
 - [The Aggregated Prior Art](paclet:Wolfram/Algorithms/tutorial/TheAggregatedPriorArt)
 - [Benchmarking an Algorithm](paclet:Wolfram/Algorithms/tutorial/BenchmarkingAnAlgorithm)
+- [Profiling Across Machines](paclet:Wolfram/Algorithms/tutorial/ProfilingAcrossMachines)
 - [Behavioral Fingerprints](paclet:Wolfram/Algorithms/tutorial/BehavioralFingerprints)
 - [The Quantum Advantage Ledger](paclet:Wolfram/Algorithms/tutorial/TheQuantumAdvantageLedger)

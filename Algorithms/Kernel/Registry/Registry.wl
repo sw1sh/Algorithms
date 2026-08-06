@@ -138,13 +138,20 @@ lookupTableCheatImplementation = Function[{list, compare},
 	Range[Length[list]]
 ];
 
-registryImplementation = <|
-	"WAR-I-insertion" -> insertionSortImplementation,
-	"WAR-I-merge" -> mergeSortImplementation,
-	"WAR-I-quickfirst" -> quickSortFirstPivotImplementation,
-	"WAR-I-builtin" -> builtinSortImplementation,
-	"WAR-I-lookupcheat" -> lookupTableCheatImplementation
-|>;
+(* The dense matrix product bodies, the seeded instance generator and the
+   residual verifier live in MatrixProductImplementations.wl, which sorts
+   earlier in this directory and so is loaded first. *)
+
+registryImplementation = Join[
+	<|
+		"WAR-I-insertion" -> insertionSortImplementation,
+		"WAR-I-merge" -> mergeSortImplementation,
+		"WAR-I-quickfirst" -> quickSortFirstPivotImplementation,
+		"WAR-I-builtin" -> builtinSortImplementation,
+		"WAR-I-lookupcheat" -> lookupTableCheatImplementation
+	|>,
+	matrixProductImplementations
+];
 
 $algorithmsRegistry = <|
 	(* ---- problems ---- *)
@@ -171,6 +178,31 @@ $algorithmsRegistry = <|
 		"Taxonomy" -> {"LinearAlgebra", "Solve"},
 		"Completeness" -> "Stub",
 		"Status" -> "Active"
+	|>,
+	(* The flagship cross-machine study subject (scripts/studies/matmul.wls).
+	   The encoding legislates a generator, not a corpus: instances are
+	   reproduced from (n, seed) in every language the study benchmarks, so a
+	   C row and a Wolfram Language row are the same instance rather than two
+	   statistically similar ones. The accuracy target is part of the task
+	   statement, not a property of any implementation. *)
+	"WAR-P-000003" -> <|
+		"Type" -> "Problem",
+		"Label" -> "Dense matrix multiplication",
+		"VerificationPredicate" -> denseMatrixProductVerifier,
+		"AccuracyTarget" -> 10.^-10,
+		"VerificationTolerances" -> <|"Accepted" -> 10.^-10, "NotConverged" -> 10.^-6|>,
+		"VerificationMetric" -> "RelativeFrobeniusResidual",
+		"MachineModel" -> "RealRAM",
+		"CostMeasure" -> "Flops",
+		"CostFormula" -> 2 \[FormalN]^3,
+		"Parameters" -> <|"n" -> "Dimension"|>,
+		"InputEncoding" -> "WAR-ENC-DenseMatrixPair-v1",
+		"InstanceGenerator" -> denseMatrixPairInstance,
+		"InstanceGeneratorArguments" -> {"Dimension", "Seed"},
+		"Taxonomy" -> {"LinearAlgebra", "MatrixProduct"},
+		"Completeness" -> "Characterized",
+		"Status" -> "Active",
+		"Notes" -> "instances are a pair of packed Real64 square matrices of equal dimension, generated from (n, seed) by the counter-based generator recorded here; no instance is stored"
 	|>,
 	(* ---- algorithms (soft layer, typed lineage) ---- *)
 	"WAR-A-000001" -> <|
@@ -199,6 +231,35 @@ $algorithmsRegistry = <|
 		},
 		"Lineage" -> {<|"Kind" -> "VariantOf", "Target" -> "Quicksort", "Parameter" -> "PivotRule"|>}
 	|>,
+	"WAR-A-000004" -> <|
+		"Type" -> "Algorithm", "Label" -> "Classical triple loop", "Problem" -> "WAR-P-000003",
+		"Claims" -> {<|
+			"Predicate" -> "TimeComplexity", "Value" -> ComplexityBound[\[FormalN]^3],
+			"Qualifiers" -> <|"CostMeasure" -> "Flops", "Case" -> "Worst"|>, "Rank" -> "Preferred"
+		|>},
+		"Lineage" -> {}
+	|>,
+	"WAR-A-000005" -> <|
+		"Type" -> "Algorithm", "Label" -> "Cache-blocked classical product", "Problem" -> "WAR-P-000003",
+		"Claims" -> {<|
+			"Predicate" -> "TimeComplexity", "Value" -> ComplexityBound[\[FormalN]^3],
+			"Qualifiers" -> <|"CostMeasure" -> "Flops", "Case" -> "Worst"|>, "Rank" -> "Preferred"
+		|>},
+		"Lineage" -> {<|"Kind" -> "VariantOf", "Target" -> "WAR-A-000004", "Parameter" -> "BlockSize"|>},
+		"Notes" -> "same operation count and same bound as WAR-A-000004; blocking changes memory traffic, which the cost measure does not see and the measurement does"
+	|>,
+	(* ComplexityExponent of this bound reads 2.807… in a fresh kernel
+	   (Log[7]/Log[2] = 2.8073549220576042), pinned by
+	   Tests/Registry/MatrixProduct.wlt. *)
+	"WAR-A-000006" -> <|
+		"Type" -> "Algorithm", "Label" -> "Strassen product", "Problem" -> "WAR-P-000003",
+		"Claims" -> {<|
+			"Predicate" -> "TimeComplexity", "Value" -> ComplexityBound[\[FormalN]^Log[2, 7]],
+			"Qualifiers" -> <|"CostMeasure" -> "Flops", "Case" -> "Worst"|>, "Rank" -> "Preferred"
+		|>},
+		"Lineage" -> {<|"Kind" -> "VariantOf", "Target" -> "WAR-A-000004", "Parameter" -> "RecursiveScheme"|>},
+		"Notes" -> "seven recursive multiplies per level instead of eight; the machine-searched schemes (AlphaTensor and its successors) continue this family, searching the same tensor decomposition space that Strassen entered by hand"
+	|>,
 	(* ---- implementations (content-addressed; bodies in registryImplementation) ---- *)
 	"WAR-I-insertion" -> <|
 		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000001", "Problem" -> "WAR-P-000001",
@@ -225,6 +286,54 @@ $algorithmsRegistry = <|
 		"Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1",
 		"Provenance" -> "HandWritten",
 		"Notes" -> "deliberate lookup-table cheat kept as the standing fingerprint demonstration"
+	|>,
+	"WAR-I-matmul-wl-naive" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000004", "Problem" -> "WAR-P-000003",
+		"Language" -> "WolframLanguage", "Contract" -> "DenseMatrixPair-v1",
+		"Provenance" -> "HandWritten",
+		"Notes" -> "Compile triple loop over packed reals, CompilationTarget -> \"WVM\" so a machine without a C toolchain runs the same implementation"
+	|>,
+	"WAR-I-matmul-wl-blocked" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000005", "Problem" -> "WAR-P-000003",
+		"Language" -> "WolframLanguage", "Contract" -> "DenseMatrixPair-v1",
+		"Provenance" -> "HandWritten",
+		"Parameters" -> <|"BlockSize" -> 64|>,
+		"Notes" -> "block size is the second argument; the default 64 puts one Real64 block at 32 KB and the three blocks in flight at 96 KB"
+	|>,
+	"WAR-I-matmul-wl-strassen" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000006", "Problem" -> "WAR-P-000003",
+		"Language" -> "WolframLanguage", "Contract" -> "DenseMatrixPair-v1",
+		"Provenance" -> "HandWritten",
+		"Parameters" -> <|"BaseCaseThreshold" -> 128|>,
+		"Notes" -> "exactly seven recursive multiplies per level, base case falls back to Dot; the threshold is the second argument"
+	|>,
+	"WAR-I-matmul-wl-dot" -> <|
+		"Type" -> "Implementation", "Algorithm" -> Missing["Unattributed"], "Problem" -> "WAR-P-000003",
+		"Language" -> "WolframLanguage", "Contract" -> "DenseMatrixPair-v1",
+		"Provenance" -> "Imported",
+		"Notes" -> "kernel Dot: Accelerate and the AMX coprocessor on Apple silicon, OpenBLAS elsewhere, from one unchanged Wolfram Language call"
+	|>,
+	(* External-language rows carry no Wolfram Language body: the study script
+	   ships their source and runs them through ExternalBenchmark, which
+	   self-times in process. Nothing is ever timed across the bridge. *)
+	"WAR-I-matmul-py-numpy" -> <|
+		"Type" -> "Implementation", "Algorithm" -> Missing["Unattributed"], "Problem" -> "WAR-P-000003",
+		"Language" -> "Python", "Contract" -> "DenseMatrixPair-v1",
+		"Provenance" -> "Imported", "Harness" -> "ExternalBenchmark",
+		"Notes" -> "NumPy matmul, which dispatches to whichever BLAS the wheel was built against; source shipped by scripts/studies/matmul.wls"
+	|>,
+	"WAR-I-matmul-c-naive" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000004", "Problem" -> "WAR-P-000003",
+		"Language" -> "C", "Contract" -> "DenseMatrixPair-v1",
+		"Provenance" -> "HandWritten", "Harness" -> "ExternalBenchmark",
+		"Notes" -> "triple loop over double arrays; source shipped by scripts/studies/matmul.wls"
+	|>,
+	"WAR-I-matmul-c-blocked" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000005", "Problem" -> "WAR-P-000003",
+		"Language" -> "C", "Contract" -> "DenseMatrixPair-v1",
+		"Provenance" -> "HandWritten", "Harness" -> "ExternalBenchmark",
+		"Parameters" -> <|"BlockSize" -> 64|>,
+		"Notes" -> "cache-blocked triple loop over double arrays; source shipped by scripts/studies/matmul.wls"
 	|>
 |>;
 
