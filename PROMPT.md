@@ -22,3 +22,10 @@
 - Linux QL3 runner: cgroups isolation + RAPL/NVML energy fields
 - WXF + lossy-JSON dump spec (v0 blocker per docs/DESIGN.md §8)
 - MCP endpoint with query logging
+- harvest AxQM (github.com/Axiomatic-AI/AxQM, Apache-2.0 + database-rights
+  grant) as an AlgorithmSource: its bench/manifest.json is 1,019 fingerprinted
+  Lean statements over Nielsen & Chuang; link tasks whose modules name an
+  algorithm we hold (Shor, Grover, Deutsch, QFT, teleportation, CSS codes) to
+  the NamedAlgorithm entities as a "FormalStatements" property carrying the
+  declaration, module and task fingerprint; harvest from a regime branch, not
+  main, and record its "no CI" status as provenance

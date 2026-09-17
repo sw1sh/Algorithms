@@ -107,6 +107,24 @@ The systems a referee names in the first minute, absent from the survey above:
 
 ---
 
+### 1.9 Post-survey entrants
+
+Scouted after the August 2026 survey closed; recorded here so the landscape stays current.
+
+**AxQM** (Axiomatic AI, released 2026-09-03, Apache-2.0, 11 stars at scouting) — a Lean 4 proof-synthesis benchmark: 1,019 theorem statements formalizing 479 items of Nielsen & Chuang, on a Mathlib fork, with a private reference-solution library, a task dependency graph, five difficulty bands and a grading script. It is not an algorithm repository, but it is the most complete live instance of four ideas this survey filed as whitespace or as lessons, which is why it earns an entry:
+
+| Idea in this survey | What AxQM does |
+|---|---|
+| Identity computed from content, never registered by name (§2 rule, §3.1) | Every task's elaborated type and the definitions beneath it are Merkle-fingerprinted; grading fails if the statement changed. The theorem being proved is content-addressed. |
+| Difficulty measured, not asserted (benchmark lesson L11) | Bands derived from the reference solution's proof length — but from a *private* solution, so measured by the maintainers and not recomputable by anyone else: a half-step. |
+| Hidden holdout against gaming (benchmark lesson L6) | Reference proofs held private; the `main` branch does not even contain the library, solvers clone a regime branch. |
+| Record the trust base, not a verified flag (formal-methods lesson L4) | The axiom whitelist is explicit and enforced (`propext`, `Classical.choice`, `Quot.sound`); `sorryAx` anywhere in the closure fails the task; the regime used (independent vs dependency-order) must be reported. |
+| Licensing settled before the first entry (§2 rule 7, gap G9) | Apache-2.0 plus an explicit grant of sui generis database rights over the task index, dependency graph, bands and fingerprints; the textbook is cited by item and page and never quoted. The CRC/MathWorld lesson applied correctly, in advance. |
+
+And two of this survey's failure modes, present at birth: **no CI** (stated in the README) on a **patched fork of Mathlib**, which is the certificate-rot pattern of formal-methods gap G6 with the odds stacked against it; and a fourth incompatible Lean quantum foundation (after Physlib, Lean-QIT and Lean-Quantum), deepening the fragmentation that formal-methods gap G11 names. See [QUANTUM-ADVANTAGE.md §6.8](QUANTUM-ADVANTAGE.md) for what it means for the ledger's formal layer.
+
+---
+
 ## 2. The survival rules
 
 Extracted from the empirical pattern. In rough order of force.
@@ -136,7 +154,7 @@ Every existing repository sidesteps this by having few enough entries that a hum
 
 **What's been tried:** Gurevich's ASM capture theorem (same abstract state + same one-step transition *at a stated abstraction level*); Moschovakis's recursors; Yanofsky's transformation groups; egg's e-classes under a rewrite theory; CoqEAL/Sepref refinement relations.
 
-**Best available attack:** all four traditions converge on the same conclusion — *"same algorithm" is only defined relative to a chosen abstraction level or rewrite theory*. So ship **several named computable equivalence relations** rather than one boolean `sameAs`: extensional (same I/O relation), operational (same transition function at level L), refinement (X refines Y), rewrite-theoretic (same e-class under versioned rule set R). Making these distinct and queryable is the strongest intellectual contribution the project could make, it is squarely in a term-rewriting language's wheelhouse, and **nobody has implemented it.**
+**Best available attack:** all four traditions converge on the same conclusion — *"same algorithm" is only defined relative to a chosen abstraction level or rewrite theory*. So ship **several named computable equivalence relations** rather than one boolean `sameAs`: extensional (same I/O relation), operational (same transition function at level L), refinement (X refines Y), rewrite-theoretic (same e-class under versioned rule set R). Making these distinct and queryable is the strongest intellectual contribution the project could make, it is squarely in a term-rewriting language's wheelhouse, and **nobody has implemented it.** (For *formal statements* rather than algorithms, the nearest live instance is AxQM's Merkle fingerprint of each theorem's elaborated type, §1.9: content-addressed identity that grading enforces. It answers "is this the same theorem?", which is decidable, not "is this the same algorithm?", which is not.)
 
 Corollary, and it is uncomfortable: the repository's core claim — "here are multiple implementations *of this algorithm*" — is verified nowhere today, and can only ever be a *graded* claim relative to a declared relation, never a boolean. Tests verify a property of the *problem*, not the algorithm; a lookup table passes every sorting test — though an operation-count trace exposes it instantly (0 intercepted comparisons), which is the seed of the fingerprint mechanism in DESIGN.md §1.
 
