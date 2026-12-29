@@ -2,58 +2,49 @@
 (* ::Package:: *)
 
 (* Publish the "Aggregated Algorithm Databases" Data resource publicly to the
-   Wolfram Cloud.
+   Wolfram Cloud: build its definition notebook from
+   docs/DataResourceDefinition.md, scrape the resource from it, and deploy it.
+   PacletPage builds and publishes the paclet (scripts/release.wls); it does not
+   handle Data resources, so this one has its own script.
 
-   The scripted equivalent of the "Deploy -> Publicly in the cloud" button in
-   Algorithms/DataResourceDefinition.nb: open the built definition notebook and
-   run, headlessly, what DefinitionNotebookClient`DeployResource[nb, "CloudPublic"]
-   does for a Data resource (scrape the resource, then CloudDeploy with
-   Permissions -> "Public"). Adapted from scripts/publish.wls, which learned the
-   hard parts (headless dialog suppression, in-place NotebookOpen, CellID
-   stamping, the recursive SetPermissions walk).
+       wolframscript -f scripts/publish_data.wls --build-only    build the definition notebook
+       wolframscript -f scripts/publish_data.wls                 build it and publish
 
-   The paclet must be on the paclet path before scraping: the notebook's content
-   cells rebuild the elements from AlgorithmEntityStore[], so the scrape
-   evaluates Wolfram`Algorithms` code.
+   Publishing needs a kernel connected to the $siteOwner account of
+   pacletpage.wl; the script never connects by itself. *)
 
-   Prerequisites: a built definition notebook (scripts/build_docs.wls
-   DataResourceDefinition) and a cloud login. The first log line names the
-   connected account - kill the run if it is the wrong one (a cached personal
-   login silently hijacks a deploy otherwise).
+Get[FileNameJoin[{DirectoryName[$InputFileName], "pacletpage.wl"}]]
 
-   Usage: wolframscript -f scripts/publish_data.wls *)
+defNb = FileNameJoin[{$pacletDirectory, "DataResourceDefinition.nb"}]
 
-repoRoot = DirectoryName[$InputFileName, 2]
+buildOnly = MemberQ[$ScriptCommandLine, "--build-only"]
 
-defNb = FileNameJoin[{repoRoot, "Algorithms", "DataResourceDefinition.nb"}]
-
-If[ ! FileExistsQ[defNb],
-    Print["DataResourceDefinition.nb not found - run scripts/build_docs.wls DataResourceDefinition first."];
+If[ ! buildOnly && ! (TrueQ[$CloudConnected] && $UserURLBase === $siteOwner),
+    Print["FATAL: publishing needs a kernel connected as ", $siteOwner, "; this one is connected as ", $UserURLBase, ". Nothing was built or published."];
     Exit[1]
 ]
 
-(* Register the paclet so the content cells can load Wolfram`Algorithms` and
-   rebuild the elements from the shipped PriorArt data asset. *)
-PacletDirectoryLoad[FileNameJoin[{repoRoot, "Algorithms"}]]
+(* The content cells rebuild the elements from AlgorithmEntityStore[], so both the
+   build and the scrape evaluate Wolfram`Algorithms` code. *)
+loadPaclet[]
 
-If[ ! $CloudConnected,
-    With[{user = Environment["WOLFRAM_CLOUD_USER"], pass = Environment["WOLFRAM_CLOUD_PASSWORD"]},
-        If[ StringQ[user] && StringQ[pass], CloudConnect[user, pass], CloudConnect[]]
-    ]
-]
+If[ FileExistsQ[defNb], DeleteFile[defNb]]
+ResourceFunction[$converter][FileNameJoin[{$docsDirectory, "DataResourceDefinition.md"}], defNb]
 
-If[ ! $CloudConnected,
-    Print["Wolfram Cloud connection failed - set WOLFRAM_CLOUD_USER and WOLFRAM_CLOUD_PASSWORD for non-interactive use."];
+If[ ! FileExistsQ[defNb] || messagePages[{defNb}] =!= {},
+    Print["FATAL: the definition notebook did not build, or an example in it gave a General:: message"];
     Exit[1]
 ]
 
-Print["publish_data: connected as ", $WolframID]
+Print["built: ", defNb]
+
+If[ buildOnly, Exit[0]]
 
 Needs["DefinitionNotebookClient`"]
 (* The scraper calls PacletTools`PacletExtensionFiles fully qualified but
    nothing on its load path actually loads PacletTools` (verified on 15.0):
    without this Needs the call sits unevaluated and the scrape dies with
-   Values::invrl. Kept here for parity with scripts/publish.wls. *)
+   Values::invrl. *)
 Needs["PacletTools`"]
 Needs["Wolfram`Algorithms`"]
 
