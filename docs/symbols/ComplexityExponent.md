@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/ComplexityExponent
 Keywords: [complexity, growth exponent, polynomial degree, asymptotics]
 SeeAlso: [ComplexityBound, ComplexityBoundQ, ComplexityCompare, ComplexityConsistency]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [ProfilingAcrossMachines]
 ---
 
 ## Usage

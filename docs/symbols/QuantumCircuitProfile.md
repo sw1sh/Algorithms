@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/QuantumCircuitProfile
 Keywords: [quantum circuit, gate count, circuit depth, circuit hash, claim screening]
 SeeAlso: [QuantumAdvantageClaim, QuantumAdvantageStatus, QuantumAdvantageAssumption, QuantumJobMeasurement]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [TheQuantumAdvantageLedger]
 ---
 
 ## Usage

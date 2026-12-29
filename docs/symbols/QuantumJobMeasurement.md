@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/QuantumJobMeasurement
 Keywords: [quantum job, QPU cost, quantum time, shots, measurement record, IBM Quantum]
 SeeAlso: [QuantumAdvantageClaim, QuantumAdvantageStatus, QuantumAdvantageAssumption, QuantumCircuitProfile]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [TheQuantumAdvantageLedger]
 ---
 
 ## Usage

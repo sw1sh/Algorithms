@@ -12,9 +12,9 @@ RelatedTutorials: [BenchmarkingAnAlgorithm, BehavioralFingerprints, TheQuantumAd
 
 Dense matrix multiplication is the standard case of an algorithm whose asymptotics and whose practice are known to disagree. The classical triple loop performs $2n^3$ arithmetic operations. Blocking it for cache changes none of them. Strassen's recursion replaces eight recursive multiplications with seven and lowers the exponent from $3$ to the base-2 logarithm of $7$, about $2.807$, the first proof that the cubic bound was not tight. None of this says which of them should run on the machine in front of you, at the size you actually have.
 
-This note works that question end to end for one problem: three algorithms, seven registered implementations, and four runtimes underneath them, the Wolfram virtual machine, the vendor BLAS the kernel links against, a C compiler's output and NumPy on CPython, measured on every machine available and committed as a single snapshot. Every number below is read back out of that snapshot with <code>[AlgorithmStudy]()</code>; nothing on this page re-times anything. Each row of the snapshot is an ordinary measurement record of the kind described in [Benchmarking an Algorithm](paclet:Wolfram/Algorithms/tutorial/BenchmarkingAnAlgorithm), carrying the machine that produced it, that machine's calibration, the methodology behind the timings and a correctness verdict on the product it computed.
+This note works that question end to end for one problem: three algorithms, seven registered implementations, and four runtimes underneath them, the Wolfram virtual machine, the vendor BLAS the kernel links against, a C compiler's output and NumPy on CPython, measured on every machine available and committed as a single snapshot. Every number below is read back out of that snapshot with <code>[AlgorithmStudy]()</code>; nothing on this page re-times anything. Each row of the snapshot is an ordinary measurement record of the kind described in [Benchmarking an Algorithm](paclet:Wolfram/Algorithms/tutorial/BenchmarkingAnAlgorithm), carrying the machine and the run that produced it, the methodology behind the timings and a correctness verdict on the product it computed; the run carries the machine's calibration.
 
-Dimensional values below are quantities: medians and calibration timings in seconds, memory and cache sizes in bytes, effective rates in gigaflops, bandwidth in gigabytes per second. Dimensionless values are plain numbers: instance sizes, fitted exponents and their standard errors, fractions of peak, and the ratios between two machines. A field name never repeats a unit its value already carries.
+Dimensional values below are quantities: medians and calibration timings in seconds, memory and cache sizes in bytes, effective rates in billions of floating-point operations per second (GFLOPS), bandwidth in gigabytes per second. Dimensionless values are plain numbers: instance sizes, fitted exponents and their standard errors, fractions of peak, and the ratios between two machines. A field name never repeats a unit its value already carries.
 
 ## The Study
 
@@ -186,7 +186,7 @@ Dataset @ KeySort @ KeyMap[short] @ Map[
 
 ---
 
-The same numbers on log-log axes, one curve per implementation; a plot coordinate is a bare number, so each rate is divided by one gigaflop per second first:
+The same numbers on log-log axes, one curve per implementation; a plot coordinate is a bare number, so each rate is divided by one GFLOPS first:
 
 ```wl
 ListLogLogPlot[
@@ -496,7 +496,7 @@ Quality level $1$ is the in-kernel harness: timing distributions, detected stead
 
 ## The Rows Are Ordinary Measurements
 
-Nothing in the study is a special kind of record. Each row is the measurement schema with the study's context joined onto it, and the same identifier reads it back out of <code>[MeasurementStore]()</code> on the machine that produced it.
+Nothing in the study is a special kind of record. Each row is the measurement schema with the study's context joined onto it, and it keeps the identifier it has in the store of the machine that produced it.
 
 One row, with the fields that make it a measurement:
 
@@ -531,14 +531,13 @@ Normal @ strassenRow["Timings"]
 
 ---
 
-That row's identifier is a key in the append-only measurement store of the machine that produced it, and reads back with its calibration attached:
+The run a row belongs to holds the calibration of the machine at that time. On that machine, <code>[MeasurementStore]()</code> gives the original record for the row's `"ID"`:
 
 ```wl
-KeyTake[MeasurementStore[strassenRow["ID"]],
-	{"Status", "Phase", "Machine", "Calibration", "QualityLevel"}]
+AlgorithmStudy["MatrixProduct", "Runs"][SelectFirst[#Run === strassenRow["Run"] &], "Calibration"]
 ```
 
-<!-- => <|"Status" -> "OK", "Phase" -> "WarmFirst", "Machine" -> "WAR-M-d432d060eaab72e5", "Calibration" -> "WAR-CAL-9eb28a8fb8547ed91ca6ea5eebe96da1", "QualityLevel" -> 1|> -->
+<!-- => Dataset of the calibration record "WAR-CAL-9eb28a8fb8547ed91ca6ea5eebe96da1": SortRealsTime 0.001845 s, DenseDotTime 0.000118 s, HashTime 0.000442 s -->
 
 ---
 
@@ -551,4 +550,4 @@ AlgorithmStudy["MatrixProduct", "Runs"][
 
 <!-- => Dataset: three runs, all script scripts/studies/matmul.wls, PacletVersion 0.1.0, seed 0, ladders {64,…,1024} on the pods and {64,…,2048} on the Apple machine -->
 
-The chain closes there. A rate in the plot above comes from a median, which comes from a stored distribution, which belongs to a row, which names an implementation in the registry, an algorithm with a symbolic complexity claim, a machine with a profile and measured ceilings, a calibration record, a quality level and a run that says which script produced it with which seed. Every step of that chain is queryable, and none of the verdicts in between, not the winner, not the crossover, not the consistency of a measured exponent with a claimed bound, is stored as a fact. They are derived from the rows each time they are asked for, which is the only form in which they stay true.
+The chain closes there. A rate in the plot above comes from a median, which comes from a stored distribution, which belongs to a row, which names an implementation in the registry, an algorithm with a symbolic complexity claim, a machine with a profile and measured ceilings, a quality level, and a run that holds the calibration and says which script produced it with which seed. Every step of that chain is queryable. The verdicts in between, the winner, the crossovers and the consistency of a measured exponent with a claimed bound, are computed from the rows by `scripts/build_study.wls` in the source repository, so they can be computed again whenever the rows change.

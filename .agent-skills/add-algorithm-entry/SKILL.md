@@ -84,7 +84,8 @@ Run in a fresh subkernel; all four must pass before the entry ships:
 - Add/extend the component `.wlt` (VerificationTest, kebab-case TestID; pin the
   scope boundary: `MatchQ[f[bad], _f]`).
 - `wolframscript -f scripts/run_tests.wls <Component>` must be green.
-- Literate markdown page under `docs/en/ReferencePages/Symbols/<Component>/`
+- Markdown page under `docs/symbols/`, listed in `docs/guides/WolframAlgorithms.md`
   (Template: Symbol frontmatter; real outputs pasted as `<!-- => ... -->`
   hints — a wrong hint is worse than none).
-- Regenerate `PROGRESS.md`.
+- `wolframscript -f scripts/build_docs.wls <PageName>` must report no failed,
+  unevaluated or message-bearing page.

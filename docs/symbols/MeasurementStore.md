@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/MeasurementStore
 Keywords: [measurement store, append-only, provenance, benchmarking records]
 SeeAlso: [AlgorithmBenchmark, AlgorithmCalibrate, $AlgorithmsDataDirectory]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BenchmarkingAnAlgorithm, ProfilingAcrossMachines]
 ---
 
 ## Usage
@@ -41,8 +42,6 @@ id = MeasurementStore[<|"Status" -> "OK", "Note" -> "manual"|>]
 
 <!-- => "WAR-MS-c25e718dc14e6474f9bf0b0585a2ee58" -->
 
----
-
 Read the record back by its id:
 
 ```wl
@@ -50,8 +49,6 @@ MeasurementStore[id]
 ```
 
 <!-- => <|"SchemaVersion" -> 2, "Status" -> "OK", "Note" -> "manual", "ID" -> "WAR-MS-c25e718dc14e6474f9bf0b0585a2ee58"|> -->
-
----
 
 The store lists the new id among all stored measurement ids:
 
@@ -103,7 +100,8 @@ MeasurementStore["Dataset"]
 Ids are content-derived, so appending an identical record gives the same id and stores nothing new:
 
 ```wl
-MeasurementStore[<|"Status" -> "OK", "Note" -> "manual"|>] === id
+MeasurementStore[<|"Status" -> "OK", "Note" -> "manual"|>] ===
+  MeasurementStore[<|"Status" -> "OK", "Note" -> "manual"|>]
 ```
 
 <!-- => True -->

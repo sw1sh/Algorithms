@@ -76,20 +76,7 @@ No amount of testing on permutation instances distinguishes the cheat from a rea
 
 ## Fingerprinting an Implementation
 
-A comparison-sorting implementation follows the contract `impl[list, compare]`, where `compare[a, b]` gives `True` when *a* is ordered no later than *b*, and the implementation performs all its element comparisons through *compare*. <code>[BehavioralFingerprint]()</code> injects a counting comparator and runs the implementation over a battery of instance families (random permutations, sorted and reverse-sorted input, duplicate-heavy lists, sawtooth and organ-pipe shapes) at pinned sizes and generator seeds. The battery is versioned: counts are comparable only within one battery, and the battery name travels inside every fingerprint.
-
-Shrink the battery to small sizes and two seeds so that every fingerprint in this note runs in a fraction of a second, and rename it so nothing computed here is mistaken for a fingerprint at the shipped `ComparisonSorting-v1` battery, which uses sizes 64, 256 and 1024 with five seeds:
-
-```wl
-Wolfram`Algorithms`PackageScope`$sortingBattery["Name"] = "ComparisonSorting-v1-tutorial";
-Wolfram`Algorithms`PackageScope`$sortingBattery["Sizes"] = {16, 64, 256};
-Wolfram`Algorithms`PackageScope`$sortingBattery["Seeds"] = {0, 1};
-KeyTake[Wolfram`Algorithms`PackageScope`$sortingBattery, {"Name", "Sizes", "Seeds"}]
-```
-
-<!-- => <|"Name" -> "ComparisonSorting-v1-tutorial", "Sizes" -> {16, 64, 256}, "Seeds" -> {0, 1}|> -->
-
----
+A comparison-sorting implementation follows the contract `impl[list, compare]`, where `compare[a, b]` gives `True` when *a* is ordered no later than *b*, and the implementation performs all its element comparisons through *compare*. <code>[BehavioralFingerprint]()</code> injects a counting comparator and runs the implementation over a battery of instance families (random permutations, sorted and reverse-sorted input, duplicate-heavy lists, sawtooth and organ-pipe shapes) at sizes 64, 256 and 1024, with five generator seeds for the randomized families. The battery is versioned: counts are comparable only within one battery, and the battery name travels inside every fingerprint.
 
 Define an insertion sort that performs every element comparison through *compare*:
 
@@ -173,7 +160,7 @@ insertionFingerprint = BehavioralFingerprint[insertionSort];
 KeyDrop[insertionFingerprint, "Counts"]
 ```
 
-<!-- => <|"Battery" -> "ComparisonSorting-v1-tutorial", "Valid" -> True, "GrowthExponent" -> 2.01, "Hash" -> "WAR-BF-a856bf1043d69ccd"|> -->
+<!-- => <|"Battery" -> "ComparisonSorting-v1", "Valid" -> True, "GrowthExponent" -> 2.02, "Hash" -> "WAR-BF-4bb7cfcc49584ab1"|> -->
 
 ---
 
@@ -183,7 +170,7 @@ On already sorted input, insertion sort performs exactly $n - 1$ comparisons; it
 insertionFingerprint["Counts"]["Sorted"]
 ```
 
-<!-- => <|16 -> 15, 64 -> 63, 256 -> 255|> -->
+<!-- => <|64 -> 63, 256 -> 255, 1024 -> 1023|> -->
 
 ---
 
@@ -193,7 +180,7 @@ Randomized families record one count per pinned generator seed, close to the exp
 insertionFingerprint["Counts"]["Random"]
 ```
 
-<!-- => <|16 -> <|0 -> 60, 1 -> 66|>, 64 -> <|0 -> 1033, 1 -> 982|>, 256 -> <|0 -> 16218, 1 -> 16744|>|> -->
+<!-- => <|64 -> <|0 -> 1033, 1 -> 982, 2 -> 1099, 3 -> 963, 4 -> 988|>, 256 -> <|0 -> 16218, 1 -> 16744, 2 -> 17420, 3 -> 16729, 4 -> 16467|>, 1024 -> <|0 -> 264794, 1 -> 265312, 2 -> 253850, 3 -> 271738, 4 -> 263093|>|> -->
 
 ---
 
@@ -203,7 +190,7 @@ Sorted input is the first-pivot quicksort's worst case, $n(n - 1)$ comparisons h
 BehavioralFingerprint[quickFirst]["Counts"]["Sorted"]
 ```
 
-<!-- => <|16 -> 240, 64 -> 4032, 256 -> 65280|> -->
+<!-- => <|64 -> 4032, 256 -> 65280, 1024 -> 1047552|> -->
 
 ---
 
@@ -216,7 +203,7 @@ Map[
 ]
 ```
 
-<!-- => <|"insertion sort" -> 2.01, "merge sort" -> 1.3, "first-pivot quicksort" -> 1.34|> -->
+<!-- => <|"insertion sort" -> 2.02, "merge sort" -> 1.22, "first-pivot quicksort" -> 1.25|> -->
 
 Merge sort and the quicksort grow similarly on random input; what separates them is the full count vector: quadratic counts on the `"Sorted"` and `"Reverse"` families for the first-pivot quicksort, flat $n \log n$ counts everywhere for merge sort. The fingerprint hash condenses the whole vector, so a difference on any family separates two implementations.
 
@@ -231,7 +218,7 @@ cheatFingerprint = BehavioralFingerprint[lookupCheat];
 KeyDrop[cheatFingerprint, "Counts"]
 ```
 
-<!-- => <|"Battery" -> "ComparisonSorting-v1-tutorial", "Valid" -> False, "GrowthExponent" -> 0., "Hash" -> "WAR-BF-a91fb99c1d979678"|> -->
+<!-- => <|"Battery" -> "ComparisonSorting-v1", "Valid" -> False, "GrowthExponent" -> 0., "Hash" -> "WAR-BF-24cc7228de3ed28f"|> -->
 
 ---
 
@@ -241,9 +228,9 @@ Every count on the `"Random"` family is zero, an impossible signature for a comp
 cheatFingerprint["Counts"]["Random"]
 ```
 
-<!-- => <|16 -> <|0 -> 0, 1 -> 0|>, 64 -> <|0 -> 0, 1 -> 0|>, 256 -> <|0 -> 0, 1 -> 0|>|> -->
+<!-- => 0 for every size and seed -->
 
-A more determined cheat could memorize the pinned battery instances themselves. Against that, continuous integration draws fresh generator seeds after submission: the pinned seeds remain the citable baseline battery, while admission is decided on instances the submitter has never seen.
+A more determined cheat could memorize the pinned battery instances themselves, because the seeds are published with the battery. The pinned seeds make a fingerprint citable and repeatable; only instances drawn from fresh seeds, after an implementation is written, test it on input its author has never seen.
 
 ## Behavioral Classes, Never Identities
 
@@ -284,7 +271,7 @@ BehavioralClassify[<|
 |>]
 ```
 
-<!-- => {<|"Members" -> {"insertion"}, "Hash" -> "WAR-BF-a856bf1043d69ccd", "Battery" -> "ComparisonSorting-v1-tutorial", "GrowthExponent" -> 2.01|>, <|"Members" -> {"merge"}, "Hash" -> "WAR-BF-cb5f68176fceb6bb", ..., "GrowthExponent" -> 1.3|>, <|"Members" -> {"quickfirst", "quickfirst tidy"}, "Hash" -> "WAR-BF-5488b1d210af4f77", ..., "GrowthExponent" -> 1.34|>, <|"Members" -> {"lookup cheat"}, "Hash" -> "WAR-BF-a91fb99c1d979678", ..., "GrowthExponent" -> 0.|>} -->
+<!-- => {<|"Members" -> {"insertion"}, "Hash" -> "WAR-BF-4bb7cfcc49584ab1", "Battery" -> "ComparisonSorting-v1", "GrowthExponent" -> 2.02|>, <|"Members" -> {"merge"}, "Hash" -> "WAR-BF-0415770eab629179", ..., "GrowthExponent" -> 1.22|>, <|"Members" -> {"quickfirst", "quickfirst tidy"}, "Hash" -> "WAR-BF-eb3f71a0e2a41566", ..., "GrowthExponent" -> 1.25|>, <|"Members" -> {"lookup cheat"}, "Hash" -> "WAR-BF-24cc7228de3ed28f", ..., "GrowthExponent" -> 0.|>} -->
 
 Membership in one class licenses a graded claim, not a merge: the two quicksort entries are trace-consistent at this battery, but a third implementation could be engineered to match their counts while computing something else internally. A shared class defends against accidental mislabeling; defending against adversarial trace simulation takes a certificate, not a larger battery.
 
@@ -298,17 +285,17 @@ Merge sort and first-pivot quicksort agree on every battery instance, and the ve
 AlgorithmEquivalence["WAR-I-merge", "WAR-I-quickfirst", "Extensional"]
 ```
 
-<!-- => <|"Result" -> Indeterminate, "Relation" -> "Extensional", "Evidence" -> <|"AgreedOnBattery" -> "ComparisonSorting-v1-tutorial", "Note" -> "extensional equivalence is undecidable; battery agreement is not identity"|>|> -->
+<!-- => <|"Result" -> Indeterminate, "Relation" -> "Extensional", "Evidence" -> <|"AgreedOnBattery" -> "ComparisonSorting-v1", "Note" -> "extensional equivalence is undecidable; battery agreement is not identity"|>|> -->
 
 ---
 
-One differing instance suffices for a witnessed `False`; the registered lookup-table cheat is refuted on the first duplicate-heavy instance:
+One differing instance suffices for a witnessed `False`; the registered lookup-table cheat is refuted on the first duplicate-heavy instance, and the witness keeps both outputs, shortened here:
 
 ```wl
-AlgorithmEquivalence["WAR-I-merge", "WAR-I-lookupcheat", "Extensional"]
+MapAt[Short[#, 2] &, AlgorithmEquivalence["WAR-I-merge", "WAR-I-lookupcheat", "Extensional"], {Key["Evidence"], Key["Witness"], Key["Outputs"], All}]
 ```
 
-<!-- => <|"Result" -> False, "Relation" -> "Extensional", "Evidence" -> <|"Witness" -> <|"Family" -> "FewUnique", "Size" -> 16, "Outputs" -> {{1, 1, 1, 2, 2, 2, 3, 4, 5, 5, 6, 7, 7, 7, 7, 8}, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}}|>|>|> -->
+<!-- => <|"Result" -> False, "Relation" -> "Extensional", "Evidence" -> <|"Witness" -> <|"Family" -> "FewUnique", "Size" -> 64, "Outputs" -> (the two outputs, shortened)|>|>|> -->
 
 ---
 
@@ -320,4 +307,4 @@ AlgorithmEquivalence["WAR-I-insertion", "WAR-I-merge", "Operational"]
 
 <!-- => <|"Result" -> Indeterminate, "Relation" -> "Operational", "Evidence" -> <|"Note" -> "certificate-based relation; supply a certificate (planned, v2)"|>|> -->
 
-The three answers carry different weight by design. `False` is permanent: the witness is kept and the separation is a recorded fact. `Indeterminate` is honest ignorance with its evidence attached. `True` is reserved for relations where a certificate can actually establish it. Between tests that only verify the problem and proofs that rarely arrive, behavioral fingerprints occupy the useful middle ground: cheap enough to run on every submission, sharp enough to separate real algorithms, and modest enough never to claim more than they measured.
+The three answers carry different weight by design. `False` is permanent: the witness is kept and the separation is a recorded fact. `Indeterminate` is honest ignorance with its evidence attached. `True` is reserved for relations where a certificate can actually establish it. Between tests that only verify the problem and proofs that rarely arrive, behavioral fingerprints occupy the useful middle ground: cheap enough to run on every implementation, sharp enough to separate real algorithms, and modest enough never to claim more than they measured.

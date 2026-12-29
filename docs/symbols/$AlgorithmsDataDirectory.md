@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/$AlgorithmsDataDirectory
 Keywords: [data directory, record stores, application data, measurements]
 SeeAlso: [$WolframAlgorithmsComponents, MeasurementStore, MachineCeilings, AlgorithmCalibrate]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BenchmarkingAnAlgorithm, TheQuantumAdvantageLedger]
 ---
 
 ## Usage
@@ -23,13 +24,13 @@ RelatedGuides: [WolframAlgorithms]
 
 ## Basic Examples
 
-The local data directory of the paclet:
+The end of the path of the local data directory; the part before it is machine-specific:
 
 ```wl
-$AlgorithmsDataDirectory
+FileNameTake[$AlgorithmsDataDirectory, -2]
 ```
 
-<!-- => "/Users/swish/Library/Wolfram/ApplicationData/Algorithms" (the path is machine-specific) -->
+<!-- => "ApplicationData/Algorithms" -->
 
 ---
 

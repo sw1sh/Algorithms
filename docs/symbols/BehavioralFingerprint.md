@@ -8,6 +8,7 @@ URI: Wolfram/Algorithms/ref/BehavioralFingerprint
 Keywords: [behavioral fingerprint, operation counts, comparison counting, instance battery, sorting]
 SeeAlso: [BehavioralClassify, AlgorithmEquivalence, ImplementationHash, AlgorithmData]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BehavioralFingerprints]
 ---
 
 ## Usage
@@ -25,24 +26,18 @@ RelatedGuides: [WolframAlgorithms]
 - `"Hash"` is the fingerprint identity `"WAR-BF-…"`, 16 hexadecimal digits derived from an SHA-256 hash of `"Counts"`.
 - Equal fingerprints mean the implementations are indistinguishable at this battery, never that they are the same algorithm: <code>[BehavioralClassify]()</code> places them in one behavioral class and never merges their identities.
 - Each single battery run is limited to 30 seconds and performed with `$RecursionLimit` raised to $2^{16}$, so an implementation may recurse to the instance length.
-- The battery is the package-scoped `$sortingBattery` in the `` Wolfram`Algorithms`PackageScope` `` context, alongside the reference implementations `registryImplementation`.
+- The registered sorting implementations used below are functions held in `` Wolfram`Algorithms`PackageScope`registryImplementation ``, keyed by identifier.
 
 ## Basic Examples
 
-To keep this page fast, the examples shrink the package-scoped battery `$sortingBattery` to two sizes and two seeds; every count, exponent and hash below refers to this shrunk battery, not the full versioned one:
+Fingerprint the registered insertion sort:
 
 ```wl
-$sortingBattery = Join[$sortingBattery, <|"Sizes" -> {64, 256}, "Seeds" -> {0, 1}|>];
-```
-
-Fingerprint the registry's reference insertion sort:
-
-```wl
-fingerprint = BehavioralFingerprint[registryImplementation["WAR-I-insertion"]];
+fingerprint = BehavioralFingerprint[Wolfram`Algorithms`PackageScope`registryImplementation["WAR-I-insertion"]];
 fingerprint["Hash"]
 ```
 
-<!-- => "WAR-BF-43db45f70ca5ff19" -->
+<!-- => "WAR-BF-4bb7cfcc49584ab1" -->
 
 The growth exponent fitted to the `"Random"` family counts reflects insertion sort's quadratic comparison behavior:
 
@@ -65,20 +60,20 @@ fingerprint["Valid"]
 Merge sort gets a distinct fingerprint with a near-linearithmic exponent:
 
 ```wl
-KeyTake[BehavioralFingerprint[registryImplementation["WAR-I-merge"]], {"Valid", "GrowthExponent", "Hash"}]
+KeyTake[BehavioralFingerprint[Wolfram`Algorithms`PackageScope`registryImplementation["WAR-I-merge"]], {"Valid", "GrowthExponent", "Hash"}]
 ```
 
-<!-- => <|"Valid" -> True, "GrowthExponent" -> 1.25, "Hash" -> "WAR-BF-d32b25edacc768ca"|> -->
+<!-- => <|"Valid" -> True, "GrowthExponent" -> 1.22, "Hash" -> "WAR-BF-0415770eab629179"|> -->
 
 ---
 
 The registry's lookup-table cheat returns `Range[Length[list]]` without ever calling the comparator, and is exposed at zero intercepted comparisons with `"Valid" -> False`:
 
 ```wl
-KeyTake[BehavioralFingerprint[registryImplementation["WAR-I-lookupcheat"]], {"Valid", "GrowthExponent", "Hash"}]
+KeyTake[BehavioralFingerprint[Wolfram`Algorithms`PackageScope`registryImplementation["WAR-I-lookupcheat"]], {"Valid", "GrowthExponent", "Hash"}]
 ```
 
-<!-- => <|"Valid" -> False, "GrowthExponent" -> 0., "Hash" -> "WAR-BF-5f40c96c90794831"|> -->
+<!-- => <|"Valid" -> False, "GrowthExponent" -> 0., "Hash" -> "WAR-BF-24cc7228de3ed28f"|> -->
 
 ## Scope
 
@@ -88,18 +83,18 @@ Any function of the form `impl[list, compare]` can be fingerprinted, not just re
 KeyTake[BehavioralFingerprint[Function[{list, compare}, Sort[list, compare]]], {"Valid", "GrowthExponent", "Hash"}]
 ```
 
-<!-- => <|"Valid" -> True, "GrowthExponent" -> 1.24, "Hash" -> "WAR-BF-67352ad9ef723568"|> -->
+<!-- => <|"Valid" -> True, "GrowthExponent" -> 1.21, "Hash" -> "WAR-BF-…"|> -->
 
 ---
 
 The `"Counts"` field records intercepted comparisons for every family and size; a deterministic family such as `"Sorted"` is run once per size:
 
 ```wl
-counts = BehavioralFingerprint[registryImplementation["WAR-I-insertion"]]["Counts"];
+counts = BehavioralFingerprint[Wolfram`Algorithms`PackageScope`registryImplementation["WAR-I-insertion"]]["Counts"];
 counts["Sorted"]
 ```
 
-<!-- => <|64 -> 63, 256 -> 255|> -->
+<!-- => <|64 -> 63, 256 -> 255, 1024 -> 1023|> -->
 
 A randomized family is run once per pinned seed and records per-seed counts:
 
@@ -107,39 +102,39 @@ A randomized family is run once per pinned seed and records per-seed counts:
 counts["Random"]
 ```
 
-<!-- => <|64 -> <|0 -> 1033, 1 -> 982|>, 256 -> <|0 -> 16218, 1 -> 16744|>|> -->
+<!-- => <|64 -> <|0 -> 1033, 1 -> 982, 2 -> 1099, 3 -> 963, 4 -> 988|>, 256 -> <|0 -> 16218, …|>, 1024 -> <|0 -> 264794, …|>|> -->
 
 ## Properties and Relations
 
 Generator seeds are pinned, so fingerprinting the same implementation twice gives identical hashes:
 
 ```wl
-BehavioralFingerprint[registryImplementation["WAR-I-merge"]]["Hash"] ===
- BehavioralFingerprint[registryImplementation["WAR-I-merge"]]["Hash"]
+BehavioralFingerprint[Wolfram`Algorithms`PackageScope`registryImplementation["WAR-I-merge"]]["Hash"] ===
+ BehavioralFingerprint[Wolfram`Algorithms`PackageScope`registryImplementation["WAR-I-merge"]]["Hash"]
 ```
 
 <!-- => True -->
 
 ---
 
-First-pivot quicksort betrays its quadratic worst case on the `"Sorted"` family, at $n(n-1)/2$ comparisons:
+First-pivot quicksort betrays its quadratic worst case on the `"Sorted"` family, at $n(n-1)$ comparisons, because each partition pass compares every remaining element with the pivot twice:
 
 ```wl
-BehavioralFingerprint[registryImplementation["WAR-I-quickfirst"]]["Counts"]["Sorted"]
+BehavioralFingerprint[Wolfram`Algorithms`PackageScope`registryImplementation["WAR-I-quickfirst"]]["Counts"]["Sorted"]
 ```
 
-<!-- => <|64 -> 4032, 256 -> 65280|> -->
+<!-- => <|64 -> 4032, 256 -> 65280, 1024 -> 1047552|> -->
 
 ---
 
 Equal fingerprints mean indistinguishable at this battery, never identity: <code>[BehavioralClassify]()</code> keeps both names in a single behavioral class rather than merging them:
 
 ```wl
-With[{merge = registryImplementation["WAR-I-merge"]},
+With[{merge = Wolfram`Algorithms`PackageScope`registryImplementation["WAR-I-merge"]},
  BehavioralClassify[<|"merge" -> merge, "merge again" -> Function[{list, compare}, merge[list, compare]]|>]]
 ```
 
-<!-- => {<|"Members" -> {"merge", "merge again"}, "Hash" -> "WAR-BF-d32b25edacc768ca", "Battery" -> "ComparisonSorting-v1", "GrowthExponent" -> 1.25|>} -->
+<!-- => {<|"Members" -> {"merge", "merge again"}, "Hash" -> "WAR-BF-0415770eab629179", "Battery" -> "ComparisonSorting-v1", "GrowthExponent" -> 1.22|>} -->
 
 ## Possible Issues
 
@@ -149,7 +144,7 @@ The argument is not validated: an object that is not a sorting implementation pr
 KeyTake[BehavioralFingerprint["not an implementation"], {"Valid", "GrowthExponent", "Hash"}]
 ```
 
-<!-- => <|"Valid" -> False, "GrowthExponent" -> 0., "Hash" -> "WAR-BF-5f40c96c90794831"|> -->
+<!-- => <|"Valid" -> False, "GrowthExponent" -> 0., "Hash" -> "WAR-BF-24cc7228de3ed28f"|> -->
 
 ---
 

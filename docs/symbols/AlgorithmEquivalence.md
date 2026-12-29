@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/AlgorithmEquivalence
 Keywords: [equivalence, extensional, witness, refutation, certificate]
 SeeAlso: [AlgorithmData, AlgorithmSearch, BehavioralFingerprint, BehavioralClassify, ImplementationHash]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BehavioralFingerprints]
 ---
 
 ## Usage

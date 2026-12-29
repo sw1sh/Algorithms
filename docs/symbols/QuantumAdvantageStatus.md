@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/QuantumAdvantageStatus
 Keywords: [quantum advantage, derived status, refutation, claim ledger, assumption health]
 SeeAlso: [QuantumAdvantageClaim, QuantumAdvantageAssumption, QuantumCircuitProfile, QuantumJobMeasurement]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [TheQuantumAdvantageLedger]
 ---
 
 ## Usage

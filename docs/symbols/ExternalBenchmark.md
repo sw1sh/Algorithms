@@ -52,8 +52,6 @@ record = ExternalBenchmark["Python",
 
 <!-- => <|"SchemaVersion" -> 2, "Status" -> "OK", "ColdTime" -> Quantity[3.75*^-6, "Seconds"], "Timings" -> QuantityArray[{3.125*^-6, 3.125*^-6, 2.917*^-6, 2.917*^-6, 2.958*^-6}, "Seconds"], "Phase" -> "WarmFirst", "Methodology" -> <|"Warmup" -> 2, "Batches" -> 5, "BatchSize" -> 1, "Timed" -> "Apply", "Clock" -> "perf_counter_ns", "Bridge" -> "NotTimed"|>, "Environment" -> <|"Language" -> "Python", "Version" -> "3.12.1", "Implementation" -> "CPython", "ProcessorCount" -> 16|>, "Machine" -> "WAR-M-d432d060eaab72e5", "MachineState" -> <|…|>, "Calibration" -> "WAR-CAL-…", "QualityLevel" -> 1, "Timestamp" -> DateObject[…]|> -->
 
----
-
 The timings are times per call, measured by the external runtime's own clock, so a statistic over them is a time as well:
 
 ```wl
@@ -61,8 +59,6 @@ Mean[record["Timings"]]
 ```
 
 <!-- => Quantity[3.0084*^-6, "Seconds"] (machine-dependent) -->
-
----
 
 The external environment is recorded with the measurement:
 

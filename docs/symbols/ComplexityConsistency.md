@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/ComplexityConsistency
 Keywords: [complexity, benchmarking, scaling, empirical validation, generator ladder]
 SeeAlso: [ComplexityBound, ComplexityBoundQ, ComplexityCompare, ComplexityExponent]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BenchmarkingAnAlgorithm]
 ---
 
 ## Usage
@@ -59,8 +60,6 @@ ComplexityConsistency[quadratic, Range, {200, 400, 800}, ComplexityBound[\[Forma
 
 <!-- => <|"MeasuredExponent" -> 1.88, "ExponentStandardError" -> 0.04, "ClaimedExponent" -> 2, "Claim" -> ComplexityBound[\[FormalN]^2], "Consistent" -> True, "Sizes" -> {200, 400, 800}, "MedianTime" -> <|200 -> Quantity[0.0000324870, "Seconds"], 400 -> Quantity[0.000113521, "Seconds"], 800 -> Quantity[0.00044025, "Seconds"]|>, "Basis" -> "GeneratorLadder", "Machine" -> "WAR-M-d432d060eaab72e5"|> (timings and machine id vary) -->
 
----
-
 A linear claim for the same implementation is flagged as inconsistent:
 
 ```wl
@@ -84,8 +83,6 @@ ComplexityConsistency[quadratic, Range, {200, 400, 800}, ComplexityBound[\[Forma
 ```
 
 <!-- => <|200 -> Quantity[0.0000330247, "Seconds"], 400 -> Quantity[0.000115875, "Seconds"], 800 -> Quantity[0.000432643, "Seconds"]|> (timings vary) -->
-
----
 
 With exactly two sizes the slope has no standard error:
 

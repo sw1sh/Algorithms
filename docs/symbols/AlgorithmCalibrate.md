@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/AlgorithmCalibrate
 Keywords: [calibration, reference workload, cross-machine comparison, benchmarking]
 SeeAlso: [AlgorithmBenchmark, MeasurementStore, MachineProfile, MachineCeilings]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BenchmarkingAnAlgorithm]
 ---
 
 ## Usage
@@ -33,8 +34,6 @@ cal["Suite"]
 
 <!-- => "WAR-CAL-v1" -->
 
----
-
 The calibration record has a fixed set of fields:
 
 ```wl
@@ -42,8 +41,6 @@ Keys[cal]
 ```
 
 <!-- => {"SchemaVersion", "Suite", "Machine", "SortRealsTime", "DenseDotTime", "HashTime", "Timestamp", "ID"} -->
-
----
 
 The three reference timings, each carrying its unit:
 
@@ -58,7 +55,7 @@ KeyTake[cal, {"SortRealsTime", "DenseDotTime", "HashTime"}]
 The record names the machine it was measured on, by the stable id of <code>[MachineProfile]()</code>:
 
 ```wl
-cal["Machine"]
+AlgorithmCalibrate[]["Machine"]
 ```
 
 <!-- => "WAR-M-d432d060eaab72e5" (machine-specific) -->
@@ -68,7 +65,7 @@ cal["Machine"]
 The record's own id in the calibrations store:
 
 ```wl
-cal["ID"]
+AlgorithmCalibrate[]["ID"]
 ```
 
 <!-- => "WAR-CAL-ce5a564731837adadc216a441c64b08e" (content-derived; varies) -->
@@ -78,6 +75,7 @@ cal["ID"]
 A ratio of two reference timings is dimensionless, because the units cancel:
 
 ```wl
+cal = AlgorithmCalibrate[];
 cal["SortRealsTime"] / cal["DenseDotTime"]
 ```
 
@@ -88,7 +86,7 @@ cal["SortRealsTime"] / cal["DenseDotTime"]
 The calibration is cached for the session, so a repeated call gives the identical record:
 
 ```wl
-AlgorithmCalibrate[]["ID"] === cal["ID"]
+AlgorithmCalibrate[] === AlgorithmCalibrate[]
 ```
 
 <!-- => True -->
@@ -98,7 +96,7 @@ AlgorithmCalibrate[]["ID"] === cal["ID"]
 Every measurement record of <code>[AlgorithmBenchmark]()</code> carries this calibration id:
 
 ```wl
-AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["Calibration"] === cal["ID"]
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["Calibration"] === AlgorithmCalibrate[]["ID"]
 ```
 
 <!-- => True -->

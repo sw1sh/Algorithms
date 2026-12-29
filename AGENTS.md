@@ -13,7 +13,7 @@ full-distribution measurements with machine profiles and calibration, and a
 quantum-advantage ledger in which "advantage" is derived at query time, never
 stored.
 
-The design rationale lives at the repo root and is binding until superseded:
+The design rationale lives in `docs/` and is binding until superseded:
 [DESIGN.md](docs/DESIGN.md) (architecture and phasing), [PRIOR-ART.md](docs/PRIOR-ART.md)
 (what every predecessor got wrong), [QUANTUM-ADVANTAGE.md](docs/QUANTUM-ADVANTAGE.md)
 (the ledger), [REVIEW.md](docs/REVIEW.md) (the adversarial review that reshaped all
@@ -23,17 +23,18 @@ re-grounded.
 
 ## One taxonomy, N trees
 
-`Algorithms/Kernel/`, `Algorithms/Tests/` and `docs/en/Guides/` share the same
-component areas:
+`Algorithms/Kernel/`, `Algorithms/Tests/` and the sections of the guide
+`docs/guides/WolframAlgorithms.md` share the same component areas:
 
 ```
 Complexity  Fingerprints  Machines  Measurements  QuantumAdvantage
 Registry  Remote  Selection
 ```
 
-`$WolframAlgorithmsComponents` is derived from the `Kernel/` subdirectories and
-pinned against the other trees by `Algorithms/Tests/GeneralParameters.wlt` — do
-not hand-maintain a component list anywhere.
+`$WolframAlgorithmsComponents` is derived from the `Kernel/` subdirectories;
+`Algorithms/Tests/GeneralParameters.wlt` checks that every test directory is one
+of them and that the guide has a section for each and lists every exported
+symbol. Do not hand-maintain a component list anywhere.
 
 ## House rules (each one is a survival lesson; see the design docs for why)
 
@@ -86,9 +87,10 @@ committing a vendor path, symlink locally (not committed):
    `LLMGenerated` / `Synthesized`).
 3. **Fingerprint + measure** → battery run, `ComplexityConsistency` against
    every `TimeComplexity` claim, records stored.
-4. **Document** → literate markdown under `docs/en/`, built with
-   MarkdownToNotebook.
-5. Regenerate `PROGRESS.md`; update `PROMPT.md` if the queue changed.
+4. **Document** → a page under `docs/symbols/` (or `docs/Tutorials/`) following
+   [docs/dev/doc-guidelines.md](docs/dev/doc-guidelines.md), listed in the guide,
+   built with `scripts/build_docs.wls`.
+5. Update `PROMPT.md` if the queue changed.
 
 ## Toolchain the skills assume
 
@@ -98,8 +100,12 @@ committing a vendor path, symlink locally (not committed):
   verification. Caution: MCP sessions share one kernel — `Needs` is a no-op
   after the first load, so **verify paclet changes in a fresh subkernel**
   (`LaunchKernels[1]` + `ParallelEvaluate`) or a fresh `wolframscript` run.
-- **MarkdownToNotebook** — local checkout at
-  `~/src/wolfram/AISkills/MarkdownToNotebook.wl`, deployed-resource fallback.
+- **PacletPage** (`WolframInstitute/PacletPage`, 0.4.6 or later) builds the
+  documentation with MarkdownToNotebook and publishes the paclet resource and its
+  documentation site. `scripts/pacletpage.wl` holds the options,
+  `scripts/build_docs.wls` builds, `scripts/release.wls --dry-run` checks a
+  release and `scripts/release.wls` publishes it. Do not write another build or
+  publish script, and never edit published pages: fix the markdown or the tool.
 - **Sibling paclets**: `WolframInstitute/PrimeIntellect` (remote batch provider;
   consume via `RemoteBatchSubmissionEnvironment["PrimeIntellect", <||>]`, its
   provider declares `ArrayJobs -> False` so sweeps chunk into single jobs) and
