@@ -12,7 +12,7 @@ RelatedTutorials: [BehavioralFingerprints, BenchmarkingAnAlgorithm, TheQuantumAd
 
 Six decades of algorithm repositories share one structural gap: no predecessor ever joined problem, algorithm, implementation and measurement in a single queryable record. The curated encyclopedias wrote careful prose and attached nothing executable; the NIST Dictionary of Algorithms and Data Structures holds 1,123 entries maintained by one editor. The software indexes classified without executing; NIST GAMS filed thousands of library modules under a problem taxonomy, froze in 2010, and the taxonomy outlived the corpus. The community collections accumulated code with no problem statements or complexity claims attached; TheAlgorithms organization on GitHub keeps thousands of continuously tested source files, and Rosetta Code keeps 1,351 task pages. The structured databases transcribed complexity claims with no code to check them against; the MIT FutureTech Algorithm Wiki extracted its claims by hand from textbooks and papers, and its canonical host now refuses connections. Papers with Code, the project that came closest to the full chain, was shut down by its corporate owner in 2025 and survives only as its final data dumps. Each of these holds two or three links of the chain; none holds them all.
 
-<code>[AlgorithmEntityStore]()</code> aggregates what these databases can lawfully contribute into one <code>[EntityStore]()</code> with four entity types: `"AlgorithmProblem"`, `"NamedAlgorithm"`, `"AlgorithmImplementation"` and `"AlgorithmSource"`, the last being a meta-registry in which every harvested database is itself a record. Every entity keeps per-source provenance: which databases contributed it, at which URLs, under which licenses. Prose descriptions enter only from public-domain sources; share-alike and proprietary sources contribute only uncopyrightable facts, that is labels, slugs, URLs, taxonomy positions, years and counts.
+<code>[AlgorithmEntityStore]()</code> aggregates what these databases can lawfully contribute into one <code>[EntityStore]()</code> with four entity types: `"AlgorithmProblem"`, `"NamedAlgorithm"`, `"AlgorithmImplementation"` and `"AlgorithmSource"`, the last being a meta-registry in which every harvested database is itself a record. Every entity keeps per-source provenance: which databases contributed it, at which URLs, under which licenses. Prose descriptions enter only from the public-domain NIST dictionary and the CC0 Wikidata; share-alike and proprietary sources contribute only uncopyrightable facts, that is labels, slugs, URLs, taxonomy positions, years and counts.
 
 The store is a read-only presentation layer whose property values are plain data, never held code. The executable side of the repository, the curated registry with its verification predicates and fingerprint instruments, begins where the aggregate stops, and this note ends by joining the two.
 
@@ -285,25 +285,12 @@ implementations = Normal @ AlgorithmSearch[
 
 ---
 
-Shrink the fingerprint battery to small sizes and two seeds so the classification below runs in a fraction of a second, and rename it so nothing computed here is mistaken for a result at the shipped `ComparisonSorting-v1` battery:
-
-```wl
-Wolfram`Algorithms`PackageScope`$sortingBattery["Name"] = "ComparisonSorting-v1-technote";
-Wolfram`Algorithms`PackageScope`$sortingBattery["Sizes"] = {16, 64, 256};
-Wolfram`Algorithms`PackageScope`$sortingBattery["Seeds"] = {0, 1};
-KeyTake[Wolfram`Algorithms`PackageScope`$sortingBattery, {"Name", "Sizes", "Seeds"}]
-```
-
-<!-- => <|"Name" -> "ComparisonSorting-v1-technote", "Sizes" -> {16, 64, 256}, "Seeds" -> {0, 1}|> -->
-
----
-
 <code>[BehavioralClassify]()</code> runs the five executable bodies over the battery with an instrumented comparator; they fall into five behavioral classes, and the cheat is exposed by a growth exponent of 0:
 
 ```wl
 BehavioralClassify[KeyTake[Wolfram`Algorithms`PackageScope`registryImplementation, implementations]]
 ```
 
-<!-- => {<|"Members" -> {"WAR-I-builtin"}, "Hash" -> "WAR-BF-3871808ea058f086", "Battery" -> "ComparisonSorting-v1-technote", "GrowthExponent" -> 1.29|>, <|"Members" -> {"WAR-I-insertion"}, "Hash" -> "WAR-BF-a856bf1043d69ccd", …, "GrowthExponent" -> 2.01|>, <|"Members" -> {"WAR-I-lookupcheat"}, "Hash" -> "WAR-BF-a91fb99c1d979678", …, "GrowthExponent" -> 0.|>, <|"Members" -> {"WAR-I-merge"}, "Hash" -> "WAR-BF-cb5f68176fceb6bb", …, "GrowthExponent" -> 1.3|>, <|"Members" -> {"WAR-I-quickfirst"}, "Hash" -> "WAR-BF-5488b1d210af4f77", …, "GrowthExponent" -> 1.34|>} -->
+<!-- => {<|"Members" -> {"WAR-I-builtin"}, "Hash" -> "WAR-BF-6a9a03824d37e3f7", "Battery" -> "ComparisonSorting-v1", "GrowthExponent" -> 1.21|>, <|"Members" -> {"WAR-I-insertion"}, "Hash" -> "WAR-BF-4bb7cfcc49584ab1", …, "GrowthExponent" -> 2.02|>, <|"Members" -> {"WAR-I-lookupcheat"}, "Hash" -> "WAR-BF-24cc7228de3ed28f", …, "GrowthExponent" -> 0.|>, <|"Members" -> {"WAR-I-merge"}, "Hash" -> "WAR-BF-0415770eab629179", …, "GrowthExponent" -> 1.22|>, <|"Members" -> {"WAR-I-quickfirst"}, "Hash" -> "WAR-BF-eb3f71a0e2a41566", …, "GrowthExponent" -> 1.25|>} -->
 
 The walk is now the chain no predecessor closed: a problem indexed by four databases, an algorithm attributed across four, complexity claims that keep their sources, implementations recorded per language with per-file licenses, and, on the executable side, a verification predicate and measured operation-count behavior for every registered implementation. How those fingerprints define behavioral identity is the subject of [Behavioral Fingerprints](paclet:Wolfram/Algorithms/tutorial/BehavioralFingerprints), and how measurements become append-only records with hardware provenance is the subject of [Benchmarking an Algorithm](paclet:Wolfram/Algorithms/tutorial/BenchmarkingAnAlgorithm).

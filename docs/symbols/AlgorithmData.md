@@ -5,8 +5,9 @@ Context: Wolfram`Algorithms`
 Paclet: Wolfram/Algorithms
 URI: Wolfram/Algorithms/ref/AlgorithmData
 Keywords: [algorithm registry, problem record, implementation record, registry lookup]
-SeeAlso: [AlgorithmSearch, AlgorithmEquivalence, ImplementationHash]
+SeeAlso: [AlgorithmSearch, AlgorithmStudy, AlgorithmEntityStore, AlgorithmEquivalence, ImplementationHash]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [ProfilingAcrossMachines, BehavioralFingerprints, TheAggregatedPriorArt]
 ---
 
 ## Usage
@@ -21,6 +22,7 @@ RelatedGuides: [WolframAlgorithms]
 
 - The registry holds three types of entry: problems (`"WAR-P-…"`), algorithms (`"WAR-A-…"`) and implementations (`"WAR-I-…"`); the problem is the primary key, and algorithms are an annotation layer on top of it.
 - Identifiers are opaque and immutable: they are never reused or renumbered, and entries are superseded rather than deleted.
+- The implementations shipped with the paclet have readable identifiers such as `"WAR-I-merge"`; <code>[ImplementationHash]()</code> derives an identifier from the code itself.
 - Every record is an association whose `"Type"` field is `"Problem"`, `"Algorithm"` or `"Implementation"`.
 - A problem record carries the verification predicate, machine model, cost measure, parameters, input encoding, taxonomy, completeness and status of the problem.
 - An algorithm record names its `"Problem"` and carries complexity `"Claims"` (each a <code>[ComplexityBound]()</code> with its qualifiers) and a typed `"Lineage"` of relations to other algorithms.
@@ -36,7 +38,7 @@ All entry identifiers in the registry:
 AlgorithmData[]
 ```
 
-<!-- => {"WAR-P-000001", "WAR-P-000002", "WAR-A-000001", "WAR-A-000002", "WAR-A-000003", "WAR-I-insertion", "WAR-I-merge", "WAR-I-quickfirst", "WAR-I-builtin", "WAR-I-lookupcheat"} -->
+<!-- => {"WAR-P-000001", "WAR-P-000002", "WAR-P-000003", "WAR-A-000001", "WAR-A-000002", "WAR-A-000003", "WAR-A-000004", "WAR-A-000005", "WAR-A-000006", "WAR-I-insertion", "WAR-I-merge", "WAR-I-quickfirst", "WAR-I-builtin", "WAR-I-lookupcheat", "WAR-I-matmul-wl-naive", "WAR-I-matmul-wl-blocked", "WAR-I-matmul-wl-strassen", "WAR-I-matmul-wl-dot", "WAR-I-matmul-py-numpy", "WAR-I-matmul-c-naive", "WAR-I-matmul-c-blocked"} -->
 
 ---
 

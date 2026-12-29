@@ -26,7 +26,7 @@ PackageScoped[registryImplementation]
 AlgorithmData::usage = "AlgorithmData[] gives all registry entry ids. AlgorithmData[id] gives the registry record for a problem, algorithm or implementation id. AlgorithmData[id, property] gives one field."
 AlgorithmSearch::usage = "AlgorithmSearch[query] searches the aggregated entity store and the curated registry by label, name and taxonomy, giving a Dataset of matches. AlgorithmSearch[criteria] matches an association of property patterns, such as <|\"Language\" -> \"Rust\"|>. AlgorithmSearch[query, criteria] applies both. Options restrict the entity type and curation tier and cap the result count."
 AlgorithmEquivalence::usage = "AlgorithmEquivalence[a, b, relation] gives an association with \"Result\" (True, False or Indeterminate) and its evidence, for equivalence relation \"Extensional\", \"Operational\", \"Refinement\" or \"Rewrite\". Extensional False is a witnessed refutation; True is never returned for \"Extensional\" (undecidable); agreement on the battery gives Indeterminate with evidence."
-ImplementationHash::usage = "ImplementationHash[HoldComplete[expr]] gives the content-derived implementation id WAR-I-<hash> over the serialized expression. The canonicalizer (alpha-renaming of locals, context normalization) is versioned in the record."
+ImplementationHash::usage = "ImplementationHash[HoldComplete[expr]] gives the content-derived implementation id WAR-I-<hash> over the serialized expression. The expression is hashed as written, so renaming a local variable changes the id; the canonicalizer version is part of the hash."
 
 
 (* ::Section:: *)
@@ -37,7 +37,9 @@ ImplementationHash::usage = "ImplementationHash[HoldComplete[expr]] gives the co
    with legislated encodings — measurement-only secretly depends on encodings,
    so the registry cannot be deferred. The problem is the primary key
    (WAR-P-…); algorithms (WAR-A-…) are a soft annotation layer with a typed
-   lineage graph; implementations (WAR-I-…) are content-hashed.
+   lineage graph; implementations (WAR-I-…) are
+   identified by ImplementationHash, except the ones shipped here, which have
+   readable ids.
 
    Identifiers are opaque, immutable, never reused, never renumbered.
    Entries are superseded, never deleted. *)

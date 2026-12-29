@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/MachineCeilings
 Keywords: [performance ceilings, roofline, peak flops, memory bandwidth, latency, benchmarking]
 SeeAlso: [MachineProfile, MachineState, AlgorithmBenchmark, AlgorithmCalibrate]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [ProfilingAcrossMachines]
 ---
 
 ## Usage
@@ -33,7 +34,7 @@ RelatedGuides: [WolframAlgorithms]
 | <code>"Timestamp"</code> | the moment of measurement, as a UTC `DateObject` |
 
 - The `"WL-CEIL-v1"` suite measures ceilings as achievable from within the Wolfram kernel, so the values are kernel-relative by construction and graded `"QualityLevel"` `1`, not absolute hardware limits.
-- Every ceiling carries its unit as a <code>[Quantity]()</code>: throughput in gigaflops per second, bandwidth in gigabytes per second, pointer-chase latency in nanoseconds, and the two branch timings in seconds. The quality level and the branch `"Ratio"` are dimensionless and stay plain numbers.
+- Every ceiling carries its unit as a <code>[Quantity]()</code>: throughput in billions of floating-point operations per second, bandwidth in gigabytes per second, pointer-chase latency in nanoseconds, and the two branch timings in seconds. The quality level and the branch `"Ratio"` are dimensionless and stay plain numbers.
 - `"PeakThroughput"` reports the fp64 rate of a 1024×1024 dense matrix product through BLAS, counting $2 n^3$ floating-point operations.
 - `"AchievableBandwidth"` reports streaming-read bandwidth at footprints of 32 kB, 256 kB, 4 MB, 64 MB and 512 MB, spanning the cache hierarchy; the keys are the footprint sizes in bytes, written as strings.
 - `"PointerChase"` reports per-load latency of a dependent-load walk over a random permutation at footprints of 4 MB, 64 MB and 512 MB, together with a `"Caveat"` field: the measurement includes the virtual-machine loop overhead, so only DRAM-scale footprints are meaningful.

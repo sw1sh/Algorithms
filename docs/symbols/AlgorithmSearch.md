@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/AlgorithmSearch
 Keywords: [search, query, registry, entity store, algorithms, problems, implementations]
 SeeAlso: [AlgorithmEntityStore, AlgorithmData, AlgorithmEquivalence, ImplementationHash]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [TheAggregatedPriorArt]
 ---
 
 ## Usage

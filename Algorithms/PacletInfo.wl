@@ -5,7 +5,7 @@ PacletObject[<|
     "Description" -> "A computable repository of algorithms: problems, implementations, fingerprints, measurements, and a quantum-advantage ledger",
     "Creator" -> "Nikolay Murzin",
     "PublisherID" -> "Wolfram",
-    "Version" -> "0.1.0",
+    "Version" -> "0.1.1",
     "WolframVersion" -> "14.3+",
     "License" -> "MIT",
     "Keywords" -> {
@@ -45,7 +45,9 @@ PacletObject[<|
                 "Wolfram`Algorithms`QuantumAdvantageStatus",
                 "Wolfram`Algorithms`QuantumAdvantageAssumption",
                 "Wolfram`Algorithms`QuantumCircuitProfile",
-                "Wolfram`Algorithms`QuantumJobMeasurement"
+                "Wolfram`Algorithms`QuantumJobMeasurement",
+                "Wolfram`Algorithms`$WolframAlgorithmsComponents",
+                "Wolfram`Algorithms`$AlgorithmsDataDirectory"
             }
         },
         {"Documentation", "Language" -> "English"},

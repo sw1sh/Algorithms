@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/MachineProfile
 Keywords: [hardware descriptor, machine identity, cpu topology, cache hierarchy, benchmarking]
 SeeAlso: [MachineState, MachineCeilings, AlgorithmBenchmark, AlgorithmCalibrate]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BenchmarkingAnAlgorithm]
 ---
 
 ## Usage

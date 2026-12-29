@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/MachineState
 Keywords: [machine state, os build, governor, provenance, benchmarking]
 SeeAlso: [MachineProfile, MachineCeilings, AlgorithmBenchmark]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BenchmarkingAnAlgorithm]
 ---
 
 ## Usage

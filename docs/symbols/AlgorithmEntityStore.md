@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/AlgorithmEntityStore
 Keywords: [prior art, entity store, algorithm databases, provenance, harvest]
 SeeAlso: [AlgorithmData, AlgorithmSearch, ImplementationHash]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [TheAggregatedPriorArt]
 ---
 
 ## Usage
@@ -119,7 +120,7 @@ AlgorithmEntityStore["Sources"][All, {"SourceLabel", "License", "Count"}]
 
 ---
 
-A prose description, present only when a public-domain source provides one:
+A prose description, present only when the NIST dictionary or Wikidata provides one:
 
 ```wl
 Entity["NamedAlgorithm", "quicksort"]["Description"]

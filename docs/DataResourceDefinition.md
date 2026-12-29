@@ -266,4 +266,4 @@ Murzin, N. (2026). Aggregated Algorithm Databases. Wolfram Data Repository. Aggr
 
 ## Author Notes
 
-This resource was drafted with the assistance of an AI model: Claude (Anthropic), supervised by Nikolay Murzin. The model authored the definition document and its examples against the live prior-art aggregation layer of the Wolfram/Algorithms paclet; every example was evaluated against the shipped data, and the per-database license statements were read from the aggregate's own AlgorithmSource registry. The human author reviewed and edited the result.
+This resource was drafted with the assistance of an AI model: Claude (Anthropic), supervised by Nikolay Murzin. The model authored the definition document and its examples against the live prior-art aggregation layer of the Wolfram/Algorithms paclet; every example was evaluated against the shipped data, and the per-database license statements were read from the aggregate's own AlgorithmSource registry.

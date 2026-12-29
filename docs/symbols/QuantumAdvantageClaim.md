@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/QuantumAdvantageClaim
 Keywords: [quantum advantage, claim registration, admission tier, missingness, verification sense, refutation edge]
 SeeAlso: [QuantumAdvantageStatus, QuantumAdvantageAssumption, QuantumCircuitProfile, QuantumJobMeasurement]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [TheQuantumAdvantageLedger]
 ---
 
 ## Usage
@@ -133,7 +134,22 @@ gbs["AdmissionTier"]
 
 ### Relation edges
 
-Register a challenge against a stored claim as a `"Contests"` edge:
+Register the claim the edges point at:
+
+```wl
+gbs = QuantumAdvantageClaim[<|
+  "Task" -> "GaussianBosonSampling[216]",
+  "Claimant" -> "Photon Works",
+  "Date" -> DateObject[{2026, 3, 2}],
+  "ClaimedTerminology" -> "quantum computational advantage",
+  "VerificationSense" -> "None",
+  "CostBasis" -> <|"Quantum" -> "Measured", "Classical" -> "AnalyticBound"|>|>];
+gbs["ID"]
+```
+
+<!-- => "WAR-Q-…" (a 32-hex-digit content hash) -->
+
+Register a challenge against the stored claim as a `"Contests"` edge:
 
 ```wl
 QuantumAdvantageClaim[<|"Edge" -> "Contests",

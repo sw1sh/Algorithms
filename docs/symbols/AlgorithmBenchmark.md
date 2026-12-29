@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/AlgorithmBenchmark
 Keywords: [benchmark, timing distribution, measurement record, steady state, correctness]
 SeeAlso: [AlgorithmCalibrate, MeasurementStore, MachineProfile, MachineState, AlgorithmBenchmarkRemote, ExternalBenchmark]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BenchmarkingAnAlgorithm]
 ---
 
 ## Usage
@@ -68,8 +69,6 @@ record["Status"]
 
 <!-- => "OK" -->
 
----
-
 The record keeps the full timing distribution, one per-call sample for each batch:
 
 ```wl
@@ -77,8 +76,6 @@ record["Timings"]
 ```
 
 <!-- => QuantityArray[{2.818*^-7, 2.844*^-7, 2.740*^-7, 2.753*^-7, 2.753*^-7}, "Seconds"] (per-call times; values vary) -->
-
----
 
 Five batches are too few for steady-state detection, so the phase is warm-first:
 
@@ -93,7 +90,7 @@ record["Phase"]
 The first evaluation is timed separately as the cold-start time:
 
 ```wl
-record["ColdTime"]
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["ColdTime"]
 ```
 
 <!-- => Quantity[0.000013, "Seconds"] (varies) -->
@@ -103,7 +100,7 @@ record["ColdTime"]
 The counts in the methodology field are dimensionless, so they stay plain numbers:
 
 ```wl
-record["Methodology"]
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["Methodology"]
 ```
 
 <!-- => <|"Warmup" -> 2, "Batches" -> 5, "BatchSize" -> 770, "Timed" -> "Apply", "Clock" -> "AbsoluteTiming", "SteadyStateTolerance" -> 0.05|> (the batch size varies with call speed) -->
@@ -113,7 +110,7 @@ record["Methodology"]
 Without a verifier, the correctness field records that the result was not verified:
 
 ```wl
-record["Correctness"]
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["Correctness"]
 ```
 
 <!-- => <|"Verified" -> Missing["NotVerified"], "By" -> None|> -->
@@ -123,7 +120,7 @@ record["Correctness"]
 The record carries the stable machine identity of <code>[MachineProfile]()</code>:
 
 ```wl
-record["Machine"]
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["Machine"]
 ```
 
 <!-- => "WAR-M-d432d060eaab72e5" (machine-specific) -->
@@ -133,7 +130,7 @@ record["Machine"]
 The environment field records the kernel and system the measurement ran in:
 
 ```wl
-record["Environment"]
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["Environment"]
 ```
 
 <!-- => <|"KernelVersion" -> "15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)", "SystemID" -> "MacOSX-ARM64", "ProcessorCount" -> 16, "ParallelKernels" -> 0|> -->
@@ -143,7 +140,7 @@ record["Environment"]
 The in-kernel harness always grades its platform as quality level 1:
 
 ```wl
-record["QualityLevel"]
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["QualityLevel"]
 ```
 
 <!-- => 1 -->
@@ -153,12 +150,11 @@ record["QualityLevel"]
 A statistic taken over the timing distribution comes back as a time, not as a bare real:
 
 ```wl
+record = AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5];
 Median[record["Timings"]]
 ```
 
 <!-- => Quantity[2.753*^-7, "Seconds"] (varies) -->
-
----
 
 Dividing a time by a time gives a dimensionless ratio; here the cold start against the steady-state median:
 
@@ -316,7 +312,7 @@ MeasurementStore[stored["ID"]]["Status"]
 Every record carries the id of the calibration record of <code>[AlgorithmCalibrate]()</code>:
 
 ```wl
-record["Calibration"] === AlgorithmCalibrate[]["ID"]
+AlgorithmBenchmark[Total, Range[100], MaxIterations -> 5]["Calibration"] === AlgorithmCalibrate[]["ID"]
 ```
 
 <!-- => True -->

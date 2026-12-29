@@ -8,12 +8,12 @@ URI: Wolfram/Algorithms/guide/WolframAlgorithms
 Description: A computable repository of algorithms: problems, implementations, fingerprints, measurements, and a quantum-advantage ledger
 Keywords: [algorithms, benchmarking, complexity, performance, hardware profiling, algorithm selection, quantum advantage]
 RelatedTutorials: [TheAggregatedPriorArt, BenchmarkingAnAlgorithm, ProfilingAcrossMachines, BehavioralFingerprints, TheQuantumAdvantageLedger]
-Links: ["[Design rationale](https://github.com/sw1sh/Algorithms)"]
+Links: ["[Wolfram/Algorithms on GitHub](https://github.com/sw1sh/Algorithms)", "[Design rationale](https://github.com/sw1sh/Algorithms/blob/main/docs/DESIGN.md)"]
 ---
 
 ## Abstract
 
-The Wolfram Algorithm Repository makes algorithms computable objects rather than prose: problems are the primary keys, implementations are content-addressed artifacts, and every empirical fact (a timing distribution, a hardware profile, an operation-count fingerprint, a quantum-advantage verdict) is a typed, versioned, append-only record with its provenance attached. Complexity claims are symbolic and comparable; measured scaling is checked against claimed bounds; performance verdicts are derived at query time from stored measurements, never asserted. The quantum-advantage ledger applies the same discipline to the most contested empirical question in computing: claims admit at graded evidence tiers, refutations and failed refutation attempts are first-class records, and "advantage" is always a dated, derived quantity over the current classical frontier.
+An algorithm solves a computational problem at a cost, and both the problem and the cost can be stated precisely. The Wolfram Algorithm Repository keeps problems, algorithms and implementations as records that can be computed with, together with symbolic complexity bounds, operation-count fingerprints, timing distributions and the machines they were measured on. Recommendations and comparisons are computed from the stored measurements. Claims of quantum advantage are recorded with their evidence, and their status is derived for a given date.
 
 ## Functions
 
@@ -48,6 +48,7 @@ The Wolfram Algorithm Repository makes algorithms computable objects rather than
 - `AlgorithmSearch` search the aggregated store and registry by query or property criteria
 - `AlgorithmEquivalence` named equivalence relations with typed evidence
 - `ImplementationHash` content-derived implementation identity
+- `AlgorithmStudy` committed study of one problem across implementations and machines
 - `AlgorithmEntityStore` the prior-art entity store aggregated from the harvested algorithm databases
 
 ### Selection

@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/QuantumAdvantageAssumption
 Keywords: [hardness assumption, quantum advantage, attack model, adversary bound, assumption break]
 SeeAlso: [QuantumAdvantageClaim, QuantumAdvantageStatus, QuantumCircuitProfile, QuantumJobMeasurement]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [TheQuantumAdvantageLedger]
 ---
 
 ## Usage
@@ -114,10 +115,20 @@ KeyTake[minimal, {"Kind", "AttackModel", "Status"}]
 
 ## Possible Issues
 
-Input that is not an association is returned unevaluated:
+No field is required, so an assumption without a name or a statement is stored too:
 
 ```wl
 QuantumAdvantageAssumption[{"Kind" -> "B2"}]
 ```
 
-<!-- => the input, unevaluated -->
+<!-- => the stored record: "Kind" -> "B2" and the defaults, with no "Name" -->
+
+---
+
+Input that is not a set of fields is returned unevaluated:
+
+```wl
+QuantumAdvantageAssumption["LWE hardness"]
+```
+
+<!-- => QuantumAdvantageAssumption["LWE hardness"] -->

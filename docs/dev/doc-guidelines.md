@@ -1,15 +1,15 @@
 # Documentation authoring rulebook
 
-Adopted verbatim from the house style's documentation conventions. Every rule
-below is checkable: it states the requirement imperatively, cites the the house style
-source it comes from (file + short verbatim quote), and where useful gives a
-one-line good/bad pair. Sources:
+Adopted from the documentation conventions of the house style. Every rule below
+is checkable: it states the requirement imperatively, quotes the source it comes
+from, and where useful gives a one-line good/bad pair. The sources are files of
+the house-style repository, not of this one:
 
-- `the house style/.agent-skills/wolfram-symbol-page/SKILL.md` (cited as **symbol-SKILL**)
-- `the house style/.agent-skills/wolfram-guide-page/SKILL.md` (cited as **guide-SKILL**)
-- `the house style/PROMPT.md` (the doc-sweep bullets; cited as **PROMPT**)
-- `the house style/docs/notes/doc-math-rendering.md` (cited as **math-notes**)
-- `the house style/GUIDE.md` (repo style guide; cited as **GUIDE**)
+- `.agent-skills/wolfram-symbol-page/SKILL.md` (cited as **symbol-SKILL**)
+- `.agent-skills/wolfram-guide-page/SKILL.md` (cited as **guide-SKILL**)
+- `PROMPT.md` (the doc-sweep bullets; cited as **PROMPT**)
+- `docs/notes/doc-math-rendering.md` (cited as **math-notes**)
+- `GUIDE.md` (repo style guide; cited as **GUIDE**)
 
 "Doc prose" below means anything that renders on a built page: Usage lines,
 Details & Options bullets, example captions, guide abstracts and bullet
@@ -205,6 +205,11 @@ an inline `<code>` tag.
 - Bad: `[Symbol](Range)` or bare `Range` in prose (lint: `FoundUnformattedCode`)
 - Good: `<code>[Range]()</code>`
 
+`docs/ResourceDefinition.md` is the exception: there, give a symbol of this paclet the full
+address of its page, ``[`Sym`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/Sym.html)``.
+The resource page turns an inferred link into a `reference.wolfram.com` address that does not
+exist. `scripts/build_docs.wls` stops when one is left. System symbols keep the inferred form.
+
 ### 14. Every Usage paragraph IS a signature; instance behavior is never Usage
 
 Usage lists only input/construction signatures (DownValues forms). Object
@@ -399,12 +404,11 @@ Probe each example against the live code and paste the REAL result into an
 
 > symbol-SKILL, "Check": "`DescriptionTooLong` (shorten to under 128 chars)".
 
-### 32. A clean doc lint is part of done
+### 32. A clean build is part of done
 
-Run the repo's doc lint before finishing; fix `ThreeDotEllipsis`,
-`ExampleTextLastCharacter`, `FoundUnformattedCode`, `NotASystemSymbol`,
-`LargeCellBounds/CellHeight`, `DescriptionTooLong` on sight.
-
-> symbol-SKILL: "`scripts/lint_docs.wls` verifies both rules over all doc
-> sources and runs in CI, so a clean lint is part of done." (Common lint tags
-> quoted in rules 2, 13, 17, 26, 31.)
+`scripts/build_docs.wls` is this repository's check. It fails on a page that did
+not convert, on a `General::` message in an example's output, and on an example
+that reads a variable defined only under an earlier heading or above an earlier
+`---`. Then read back the outputs of the pages you changed: a page can build
+and still show the wrong result. `Algorithms/Tests/GeneralParameters.wlt` checks
+that every exported symbol has a page and is listed in the guide.

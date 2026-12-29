@@ -7,6 +7,7 @@ URI: Wolfram/Algorithms/ref/ComplexityBound
 Keywords: [complexity, asymptotic, big O, upper bound]
 SeeAlso: [ComplexityBoundQ, ComplexityCompare, ComplexityExponent, ComplexityConsistency]
 RelatedGuides: [WolframAlgorithms]
+RelatedTutorials: [BenchmarkingAnAlgorithm]
 ---
 
 ## Usage
