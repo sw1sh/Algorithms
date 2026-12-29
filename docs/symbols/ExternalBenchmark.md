@@ -270,13 +270,13 @@ ExternalBenchmark["Julia", "", "1+1"]
 
 ---
 
-An error in the external code gives a failure wrapping the external error:
+An error in the external code gives `Failure["ExternalBenchmarkFailed", …]`, whose `"Result"` is the external error; here is its message:
 
 ```wl
-ExternalBenchmark["Python", "", "undefined_name_xyz"]
+ExternalBenchmark["Python", "", "undefined_name_xyz"]["Result"]["Message"]
 ```
 
-<!-- => Failure["ExternalBenchmarkFailed", <|"Result" -> Failure["PythonError", …NameError…]|>] -->
+<!-- => "name 'undefined_name_xyz' is not defined" -->
 
 ---
 
