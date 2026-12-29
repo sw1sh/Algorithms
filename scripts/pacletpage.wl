@@ -133,8 +133,18 @@ $parallelKernels = Replace[Environment["PACLETPAGE_PARALLEL"], {
    purpose show one of the paclet's own. A page once shipped with General::zfname cells in it. *)
 messagePages[notebooks_List] := Select[notebooks, StringContainsQ[Import[#, "Text"], "General::"] &]
 
-(* A build is good when every page converted, no page shows an accidental message, and no section
-   reads a name that only an earlier section gave a value. *)
+(* The paclet's own names in the text of the resource page need the full address of their page: the
+   resource system turns a paclet: link there into a reference.wolfram.com address, and no page of
+   this paclet is there. The documentation site routes both forms. *)
+unresolvedDefinitionLinks[] := With[{definition = FileNameJoin[{$pacletDirectory, "ResourceDefinition.nb"}]},
+	If[FileExistsQ[definition],
+		Union[Cases[Get[definition], (ButtonData -> link_String) /; StringStartsQ[link, "paclet:Wolfram/Algorithms/"] :> Last[StringSplit[link, "/"]], Infinity]],
+		{}
+	]
+]
+
+(* A build is good when every page converted, no page shows an accidental message, no section reads
+   a name that only an earlier section gave a value, and the resource page has no dead link. *)
 checkBuild[result_] := Module[{unevaluated, messages, bad = False},
 	If[! AssociationQ[result], Print["FATAL: BuildPacletDocumentation gave ", Short[result, 2]]; Exit[1]];
 	Print["pages: ", Length[result["Notebooks"]], " (", Length[result["Evaluated"]], " evaluated, ", Length[result["Cached"]], " cached)   definition: ", result["Definition"]];
@@ -148,6 +158,10 @@ checkBuild[result_] := Module[{unevaluated, messages, bad = False},
 			Function[{file, reports}, Print["UNEVALUATED ", FileNameTake[file], ": ", StringRiffle[Function[report, report["Heading"] <> " reads " <> StringRiffle[ToString /@ report["Symbols"], ", "]] /@ reports, "; "]]],
 			unevaluated
 		]
+	];
+	If[unresolvedDefinitionLinks[] =!= {},
+		bad = True;
+		Print["LINKS: the resource page links ", StringRiffle[unresolvedDefinitionLinks[], ", "], " to pages that do not exist; give their full address in docs/ResourceDefinition.md"]
 	];
 	If[bad, Exit[1]]
 ]

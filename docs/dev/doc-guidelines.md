@@ -205,6 +205,11 @@ an inline `<code>` tag.
 - Bad: `[Symbol](Range)` or bare `Range` in prose (lint: `FoundUnformattedCode`)
 - Good: `<code>[Range]()</code>`
 
+`docs/ResourceDefinition.md` is the exception: there, give a symbol of this paclet the full
+address of its page, ``[`Sym`](https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Paclet/Wolfram/Algorithms/Documentation/ref/Sym.html)``.
+The resource page turns an inferred link into a `reference.wolfram.com` address that does not
+exist. `scripts/build_docs.wls` stops when one is left. System symbols keep the inferred form.
+
 ### 14. Every Usage paragraph IS a signature; instance behavior is never Usage
 
 Usage lists only input/construction signatures (DownValues forms). Object
