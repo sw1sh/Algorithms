@@ -31,8 +31,8 @@ AlgorithmEntityStore::usage = "AlgorithmEntityStore[] registers and gives the pr
    the repo root): problems, named algorithms, implementations, and the
    meta-registry of the harvested databases themselves. EntityStore is the
    read-only presentation layer (docs/DESIGN.md 2.7); property values are plain
-   data, never held code. Prose descriptions come only from public-domain
-   sources (NIST DADS); share-alike and proprietary sources contribute only
+   data, never held code. Prose descriptions come only from NIST DADS
+   (public domain) and Wikidata (CC0); share-alike and proprietary sources contribute only
    uncopyrightable facts: labels, slugs, URLs, taxonomy, years and counts. *)
 
 AlgorithmEntityStore::noasset = "The PriorArt data asset was not found at `1`.";

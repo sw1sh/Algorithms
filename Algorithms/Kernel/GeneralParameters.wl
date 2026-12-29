@@ -21,7 +21,7 @@ PackageExported[$AlgorithmsDataDirectory]
 
 
 $WolframAlgorithmsComponents::usage = "$WolframAlgorithmsComponents gives the component areas of the Wolfram/Algorithms paclet, shared by the Kernel, Tests and documentation trees."
-$AlgorithmsDataDirectory::usage = "$AlgorithmsDataDirectory gives the directory holding the local Wolfram/Algorithms stores (measurements, ceilings, registry overlays)."
+$AlgorithmsDataDirectory::usage = "$AlgorithmsDataDirectory gives the directory holding the local Wolfram/Algorithms stores (measurements, calibrations, ceilings and claims)."
 
 
 (* ::Section:: *)
