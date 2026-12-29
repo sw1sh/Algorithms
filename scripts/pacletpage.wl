@@ -81,8 +81,12 @@ loadPaclet[] := With[{paclet = $pacletDirectory, store = $documentationStore},
    where its helpers can shadow the names a page's examples use. *)
 $converter = "https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Function/MarkdownToNotebook"
 
+(* What follows the script's own name on the command line. A wrapper that connects a cloud account
+   first and then reads the script puts its own name and arguments before that name. *)
+scriptArguments[commandLine_List] := Drop[commandLine, Last[Flatten[Position[commandLine, _String ? (StringEndsQ[".wls"]), {1}, Heads -> False]]]]
+
 (* Page names given on the command line build those pages alone *)
-pagesRequested[] := Select[Rest[$ScriptCommandLine], ! StringStartsQ[#, "-"] &]
+pagesRequested[] := Select[scriptArguments[$ScriptCommandLine], ! StringStartsQ[#, "-"] &]
 
 (* the pages PacletPage converts: the markdown whose front matter names a page template *)
 documentationPages[] := Select[
