@@ -65,11 +65,13 @@ VerificationTest[
 	TestID -> "Extra-Comparison-Is-Noticed"
 ]
 
+sortFingerprints = Map[BehavioralFingerprint,
+	KeyTake[Wolfram`Algorithms`PackageScope`registryImplementation,
+		{"WAR-I-insertion", "WAR-I-insertion-cslib", "WAR-I-merge", "WAR-I-merge-cslib"}]
+]
+
 VerificationTest[
-	Map[
-		BehavioralFingerprint[Wolfram`Algorithms`PackageScope`registryImplementation[#]]["Valid"] &,
-		{"WAR-I-insertion-cslib", "WAR-I-merge-cslib"}
-	],
+	Lookup[sortFingerprints, {"WAR-I-insertion-cslib", "WAR-I-merge-cslib"}][[All, "Valid"]],
 	{True, True},
 	TestID -> "CSLib-Sorts-Valid-On-Battery"
 ]
@@ -78,9 +80,7 @@ VerificationTest[
    cannot tell the merge sorts apart that give the larger half to different sides, although they
    differ from three elements on: one class is not one algorithm. *)
 VerificationTest[
-	With[{sorts = {"WAR-I-insertion", "WAR-I-insertion-cslib", "WAR-I-merge", "WAR-I-merge-cslib"}},
-		Sort[#["Members"] & /@ BehavioralClassify[KeyTake[Wolfram`Algorithms`PackageScope`registryImplementation, sorts]]]
-	],
+	Sort[Keys /@ Values[GroupBy[Normal[sortFingerprints], #[[2, "Hash"]] &, Association]]],
 	{{"WAR-I-insertion"}, {"WAR-I-insertion-cslib"}, {"WAR-I-merge", "WAR-I-merge-cslib"}},
 	TestID -> "Battery-Separates-Insertion-Sorts-Not-Merge-Sorts"
 ]

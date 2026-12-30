@@ -116,16 +116,23 @@ mergeSortImplementation = Function[{list, compare},
    Cslib.Query.mergeSort. They make CSLib's comparisons, in CSLib's order and
    with the arguments in CSLib's order, so that its theorems about the number of
    comparisons are about them; Tests/Registry/CSLibSorts.wlt compares the two
-   sequences. An edit that changes a comparison takes that away. *)
+   sequences. Each loop carries the lists CSLib's recursion takes apart, one
+   element a step, with no positions and no assignments: that keeps the step
+   from this code to the one a proof is about small. An edit that changes a
+   comparison takes the theorems away. *)
 
 (* insert the elements from the last to the first; a new element goes before
    the first one it compares True with *)
 cslibInsertionSortImplementation = Function[{list, compare},
 	Module[{insert},
 		insert = Function[{sorted, element},
-			Module[{position = 1},
-				While[position <= Length[sorted] && ! compare[element, sorted[[position]]], position++];
-				Insert[sorted, element, position]
+			Apply[
+				Function[{before, after}, Join[before, {element}, after]],
+				NestWhile[
+					Apply[Function[{before, after}, {Append[before, First[after]], Rest[after]}]],
+					{{}, sorted},
+					Apply[Function[{before, after}, after =!= {} && ! compare[element, First[after]]]]
+				]
 			]
 		];
 		Fold[insert, {}, Reverse[list]]
@@ -137,14 +144,17 @@ cslibInsertionSortImplementation = Function[{list, compare},
 cslibMergeSortImplementation = Function[{list, compare},
 	Module[{merge, sort},
 		merge = Function[{left, right},
-			Module[{i = 1, j = 1, result = Join[left, right]},
-				While[i <= Length[left] && j <= Length[right],
-					If[compare[left[[i]], right[[j]]],
-						result[[i + j - 1]] = left[[i]]; i++,
-						result[[i + j - 1]] = right[[j]]; j++
-					]
-				];
-				Join[Take[result, i + j - 2], Drop[left, i - 1], Drop[right, j - 1]]
+			Apply[Join,
+				NestWhile[
+					Apply[Function[{merged, l, r},
+						If[compare[First[l], First[r]],
+							{Append[merged, First[l]], Rest[l], r},
+							{Append[merged, First[r]], l, Rest[r]}
+						]
+					]],
+					{{}, left, right},
+					Apply[Function[{merged, l, r}, l =!= {} && r =!= {}]]
+				]
 			]
 		];
 		sort = Function[values,
