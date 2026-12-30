@@ -112,6 +112,52 @@ mergeSortImplementation = Function[{list, compare},
 	]
 ];
 
+(* The two sorts of CSLib v4.36.0, Cslib.Query.insertionSort and
+   Cslib.Query.mergeSort. They make CSLib's comparisons, in CSLib's order and
+   with the arguments in CSLib's order, so that its theorems about the number of
+   comparisons are about them; Tests/Registry/CSLibSorts.wlt compares the two
+   sequences. An edit that changes a comparison takes that away. *)
+
+(* insert the elements from the last to the first; a new element goes before
+   the first one it compares True with *)
+cslibInsertionSortImplementation = Function[{list, compare},
+	Module[{insert},
+		insert = Function[{sorted, element},
+			Module[{position = 1},
+				While[position <= Length[sorted] && ! compare[element, sorted[[position]]], position++];
+				Insert[sorted, element, position]
+			]
+		];
+		Fold[insert, {}, Reverse[list]]
+	]
+];
+
+(* the first half takes the middle element of an odd length, and is sorted
+   first; the merge takes from the left half when the comparison gives True *)
+cslibMergeSortImplementation = Function[{list, compare},
+	Module[{merge, sort},
+		merge = Function[{left, right},
+			Module[{i = 1, j = 1, result = Join[left, right]},
+				While[i <= Length[left] && j <= Length[right],
+					If[compare[left[[i]], right[[j]]],
+						result[[i + j - 1]] = left[[i]]; i++,
+						result[[i + j - 1]] = right[[j]]; j++
+					]
+				];
+				Join[Take[result, i + j - 2], Drop[left, i - 1], Drop[right, j - 1]]
+			]
+		];
+		sort = Function[values,
+			If[Length[values] <= 1, values,
+				With[{half = Quotient[Length[values] + 1, 2]},
+					With[{left = sort[Take[values, half]]}, merge[left, sort[Drop[values, half]]]]
+				]
+			]
+		];
+		sort[list]
+	]
+];
+
 quickSortFirstPivotImplementation = Function[{list, compare},
 	Module[{sort},
 		sort = Function[values,
@@ -148,6 +194,8 @@ registryImplementation = Join[
 	<|
 		"WAR-I-insertion" -> insertionSortImplementation,
 		"WAR-I-merge" -> mergeSortImplementation,
+		"WAR-I-insertion-cslib" -> cslibInsertionSortImplementation,
+		"WAR-I-merge-cslib" -> cslibMergeSortImplementation,
 		"WAR-I-quickfirst" -> quickSortFirstPivotImplementation,
 		"WAR-I-builtin" -> builtinSortImplementation,
 		"WAR-I-lookupcheat" -> lookupTableCheatImplementation
@@ -272,6 +320,18 @@ $algorithmsRegistry = <|
 		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000002", "Problem" -> "WAR-P-000001",
 		"Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1",
 		"Provenance" -> "HandWritten"
+	|>,
+	"WAR-I-insertion-cslib" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000001", "Problem" -> "WAR-P-000001",
+		"Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1",
+		"Provenance" -> "LLMGenerated",
+		"Notes" -> "makes the comparisons of CSLib v4.36.0 Cslib.Query.insertionSort, in the same order"
+	|>,
+	"WAR-I-merge-cslib" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000002", "Problem" -> "WAR-P-000001",
+		"Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1",
+		"Provenance" -> "LLMGenerated",
+		"Notes" -> "makes the comparisons of CSLib v4.36.0 Cslib.Query.mergeSort, in the same order"
 	|>,
 	"WAR-I-quickfirst" -> <|
 		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000003", "Problem" -> "WAR-P-000001",

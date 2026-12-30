@@ -1,6 +1,7 @@
 module
 
 public import Cslib.Algorithms.Lean.Query.Sort.Insertion.Lemmas
+public import Cslib.Algorithms.Lean.Query.Sort.Merge.Defs
 
 /-! # The CSLib theorems the registry cites
 

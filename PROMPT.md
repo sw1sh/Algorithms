@@ -22,6 +22,9 @@
     disambiguation policy in the generator
   - refresh cadence: re-run harvesters + build_prior_art.wls quarterly;
     sources carry Retrieved dates
+- a sorting battery whose sizes are not all powers of two: ComparisonSorting-v1
+  gives WAR-I-merge and WAR-I-merge-cslib one fingerprint, although they make
+  different comparisons from three elements on
 - expand the mini-registry toward ~20 problems across the two v0 domains
   (sorting battery variants; sparse/dense linear solve instance families with
   generator ladders — never frozen instances)

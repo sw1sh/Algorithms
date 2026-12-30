@@ -36,5 +36,14 @@ On 2026-12-30 the export of `insertionSort_upperBound` was checked again by the 
 
 The theorem is about CSLib's own insertion sort, which inserts each element into the sorted rest of
 the list. The registry's `WAR-I-insertion` works in a different order and makes different
-comparisons on the same input, so the theorem does not cover it. No claim of the registry cites a
-theorem yet.
+comparisons on the same input, so the theorem does not cover it.
+
+`WAR-I-insertion-cslib` and `WAR-I-merge-cslib` are written to make CSLib's comparisons in CSLib's
+order. `Comparisons.lean` prints the comparisons CSLib's two sorts make on 396 inputs, and
+`Algorithms/Tests/Registry/CSLibSorts.wlt` checks that the two implementations make the same ones:
+
+```
+lake env lean --run Comparisons.lean > ../../Algorithms/Tests/Registry/CSLibSorts.json
+```
+
+That is a test, not a proof that the programs match. No claim of the registry cites a theorem yet.
