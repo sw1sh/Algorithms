@@ -1,5 +1,17 @@
 # Work queue
 
+- CSLib bridge: complexity claims that point to checked proofs. Lean project in
+  formal/bridge/, pinned to CSLib v4.36.0; each step waits for the one before:
+  1. the n^2 bound of insertion sort, exported from Lean and checked again in
+     TypeTheory; if that fails, stop and rethink
+  2. two new sorting implementations that follow CSLib's definitions exactly
+     (ours split and insert in another order), their counts tested against Lean
+  3. proofs that the two programs match CSLib's, are correct, and stay within
+     n^2 and n Ceiling[Log2[n]] comparisons
+  4. an evidence field on claims, and `AlgorithmEquivalence` answering `True`
+     for "Refinement" only with a certificate
+  5. the lower bound Ceiling[Log2[n!]], the largest import
+  6. a tutorial and the reference pages
 - prior-art aggregation follow-ups:
   - clean the Wikidata class-tree noise (non-algorithms arriving via subclass
     chains from Q8366, e.g. football formations) with an exclusion list in
