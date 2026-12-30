@@ -274,23 +274,23 @@ AlgorithmData["WAR-P-000001"]
 
 ---
 
-Five registered implementations attach to the problem key through <code>[AlgorithmSearch]()</code>, including a deliberate lookup-table cheat:
+Seven registered implementations attach to the problem key through <code>[AlgorithmSearch]()</code>, including a deliberate lookup-table cheat:
 
 ```wl
 implementations = Normal @ AlgorithmSearch[
 	<|"Type" -> "Implementation", "Problem" -> "WAR-P-000001"|>][All, "ID"]
 ```
 
-<!-- => {"WAR-I-builtin", "WAR-I-insertion", "WAR-I-lookupcheat", "WAR-I-merge", "WAR-I-quickfirst"} -->
+<!-- => {"WAR-I-builtin", "WAR-I-insertion", "WAR-I-insertion-cslib", "WAR-I-lookupcheat", "WAR-I-merge", "WAR-I-merge-cslib", "WAR-I-quickfirst"} -->
 
 ---
 
-<code>[BehavioralClassify]()</code> runs the five executable bodies over the battery with an instrumented comparator; they fall into five behavioral classes, and the cheat is exposed by a growth exponent of 0:
+<code>[BehavioralClassify]()</code> runs the seven executable bodies over the battery with an instrumented comparator. They fall into six behavioral classes, and the cheat is exposed by a growth exponent of 0. The two merge sorts share a class although they give the larger half to different sides, because every size of the battery is a power of two and halves evenly:
 
 ```wl
 BehavioralClassify[KeyTake[Wolfram`Algorithms`PackageScope`registryImplementation, implementations]]
 ```
 
-<!-- => {<|"Members" -> {"WAR-I-builtin"}, "Hash" -> "WAR-BF-6a9a03824d37e3f7", "Battery" -> "ComparisonSorting-v1", "GrowthExponent" -> 1.21|>, <|"Members" -> {"WAR-I-insertion"}, "Hash" -> "WAR-BF-4bb7cfcc49584ab1", …, "GrowthExponent" -> 2.02|>, <|"Members" -> {"WAR-I-lookupcheat"}, "Hash" -> "WAR-BF-24cc7228de3ed28f", …, "GrowthExponent" -> 0.|>, <|"Members" -> {"WAR-I-merge"}, "Hash" -> "WAR-BF-0415770eab629179", …, "GrowthExponent" -> 1.22|>, <|"Members" -> {"WAR-I-quickfirst"}, "Hash" -> "WAR-BF-eb3f71a0e2a41566", …, "GrowthExponent" -> 1.25|>} -->
+<!-- => {<|"Members" -> {"WAR-I-builtin"}, "Hash" -> "WAR-BF-6a9a03824d37e3f7", "Battery" -> "ComparisonSorting-v1", "GrowthExponent" -> 1.21|>, <|"Members" -> {"WAR-I-insertion"}, "Hash" -> "WAR-BF-4bb7cfcc49584ab1", …, "GrowthExponent" -> 2.02|>, <|"Members" -> {"WAR-I-insertion-cslib"}, "Hash" -> "WAR-BF-9c35263299de6066", …, "GrowthExponent" -> 2.02|>, <|"Members" -> {"WAR-I-lookupcheat"}, "Hash" -> "WAR-BF-24cc7228de3ed28f", …, "GrowthExponent" -> 0.|>, <|"Members" -> {"WAR-I-merge", "WAR-I-merge-cslib"}, "Hash" -> "WAR-BF-0415770eab629179", …, "GrowthExponent" -> 1.22|>, <|"Members" -> {"WAR-I-quickfirst"}, "Hash" -> "WAR-BF-eb3f71a0e2a41566", …, "GrowthExponent" -> 1.25|>} -->
 
 The walk is now the chain no predecessor closed: a problem indexed by four databases, an algorithm attributed across four, complexity claims that keep their sources, implementations recorded per language with per-file licenses, and, on the executable side, a verification predicate and measured operation-count behavior for every registered implementation. How those fingerprints define behavioral identity is the subject of [Behavioral Fingerprints](paclet:Wolfram/Algorithms/tutorial/BehavioralFingerprints), and how measurements become append-only records with hardware provenance is the subject of [Benchmarking an Algorithm](paclet:Wolfram/Algorithms/tutorial/BenchmarkingAnAlgorithm).

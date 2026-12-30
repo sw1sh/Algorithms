@@ -38,7 +38,7 @@ All entry identifiers in the registry:
 AlgorithmData[]
 ```
 
-<!-- => {"WAR-P-000001", "WAR-P-000002", "WAR-P-000003", "WAR-A-000001", "WAR-A-000002", "WAR-A-000003", "WAR-A-000004", "WAR-A-000005", "WAR-A-000006", "WAR-I-insertion", "WAR-I-merge", "WAR-I-quickfirst", "WAR-I-builtin", "WAR-I-lookupcheat", "WAR-I-matmul-wl-naive", "WAR-I-matmul-wl-blocked", "WAR-I-matmul-wl-strassen", "WAR-I-matmul-wl-dot", "WAR-I-matmul-py-numpy", "WAR-I-matmul-c-naive", "WAR-I-matmul-c-blocked"} -->
+<!-- => {"WAR-P-000001", "WAR-P-000002", "WAR-P-000003", "WAR-A-000001", "WAR-A-000002", "WAR-A-000003", "WAR-A-000004", "WAR-A-000005", "WAR-A-000006", "WAR-I-insertion", "WAR-I-merge", "WAR-I-insertion-cslib", "WAR-I-merge-cslib", "WAR-I-quickfirst", "WAR-I-builtin", "WAR-I-lookupcheat", "WAR-I-matmul-wl-naive", "WAR-I-matmul-wl-blocked", "WAR-I-matmul-wl-strassen", "WAR-I-matmul-wl-dot", "WAR-I-matmul-py-numpy", "WAR-I-matmul-c-naive", "WAR-I-matmul-c-blocked"} -->
 
 ---
 
