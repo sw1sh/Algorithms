@@ -50,7 +50,7 @@ AlgorithmEquivalence["WAR-I-merge", "WAR-I-lookupcheat", "Extensional"]
 | Quantum Advantage | `QuantumAdvantageClaim`, `QuantumAdvantageStatus`, `QuantumAdvantageAssumption`, `QuantumCircuitProfile`, `QuantumJobMeasurement` |
 
 The curated registry is small: three problems (comparison sorting, linear systems
-and dense matrix products) with six algorithms and twelve implementations. The
+and dense matrix products) with six algorithms and sixteen implementations. The
 harvested entity store holds facts and links, and no code.
 
 ## Layout

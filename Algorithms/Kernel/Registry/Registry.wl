@@ -112,6 +112,62 @@ mergeSortImplementation = Function[{list, compare},
 	]
 ];
 
+(* The two sorts of CSLib v4.36.0, Cslib.Query.insertionSort and
+   Cslib.Query.mergeSort. They make CSLib's comparisons, in CSLib's order and
+   with the arguments in CSLib's order, so that its theorems about the number of
+   comparisons are about them; Tests/Registry/CSLibSorts.wlt compares the two
+   sequences. Each loop carries the lists CSLib's recursion takes apart, one
+   element a step, with no positions and no assignments: that keeps the step
+   from this code to the one a proof is about small. An edit that changes a
+   comparison takes the theorems away. *)
+
+(* insert the elements from the last to the first; a new element goes before
+   the first one it compares True with *)
+cslibInsertionSortImplementation = Function[{list, compare},
+	Module[{insert},
+		insert = Function[{sorted, element},
+			Apply[
+				Function[{before, after}, Join[before, {element}, after]],
+				NestWhile[
+					Apply[Function[{before, after}, {Append[before, First[after]], Rest[after]}]],
+					{{}, sorted},
+					Apply[Function[{before, after}, after =!= {} && ! compare[element, First[after]]]]
+				]
+			]
+		];
+		Fold[insert, {}, Reverse[list]]
+	]
+];
+
+(* the first half takes the middle element of an odd length, and is sorted
+   first; the merge takes from the left half when the comparison gives True *)
+cslibMergeSortImplementation = Function[{list, compare},
+	Module[{merge, sort},
+		merge = Function[{left, right},
+			Apply[Join,
+				NestWhile[
+					Apply[Function[{merged, l, r},
+						If[compare[First[l], First[r]],
+							{Append[merged, First[l]], Rest[l], r},
+							{Append[merged, First[r]], l, Rest[r]}
+						]
+					]],
+					{{}, left, right},
+					Apply[Function[{merged, l, r}, l =!= {} && r =!= {}]]
+				]
+			]
+		];
+		sort = Function[values,
+			If[Length[values] <= 1, values,
+				With[{half = Quotient[Length[values] + 1, 2]},
+					With[{left = sort[Take[values, half]]}, merge[left, sort[Drop[values, half]]]]
+				]
+			]
+		];
+		sort[list]
+	]
+];
+
 quickSortFirstPivotImplementation = Function[{list, compare},
 	Module[{sort},
 		sort = Function[values,
@@ -148,12 +204,21 @@ registryImplementation = Join[
 	<|
 		"WAR-I-insertion" -> insertionSortImplementation,
 		"WAR-I-merge" -> mergeSortImplementation,
+		"WAR-I-insertion-cslib" -> cslibInsertionSortImplementation,
+		"WAR-I-merge-cslib" -> cslibMergeSortImplementation,
 		"WAR-I-quickfirst" -> quickSortFirstPivotImplementation,
 		"WAR-I-builtin" -> builtinSortImplementation,
 		"WAR-I-lookupcheat" -> lookupTableCheatImplementation
 	|>,
 	matrixProductImplementations
 ];
+
+cslibUpstream[declaration_String] := <|
+	"Project" -> "CSLib", "Version" -> "v4.36.0",
+	"Commit" -> "22b39634cb3dc80d829683ad1f65c5680b722309",
+	"URL" -> "https://github.com/leanprover/cslib",
+	"Declaration" -> declaration, "License" -> "Apache-2.0"
+|>
 
 $algorithmsRegistry = <|
 	(* ---- problems ---- *)
@@ -272,6 +337,32 @@ $algorithmsRegistry = <|
 		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000002", "Problem" -> "WAR-P-000001",
 		"Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1",
 		"Provenance" -> "HandWritten"
+	|>,
+	"WAR-I-insertion-cslib" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000001", "Problem" -> "WAR-P-000001",
+		"Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1",
+		"Provenance" -> "LLMGenerated",
+		"Notes" -> "makes the comparisons of CSLib v4.36.0 Cslib.Query.insertionSort, in the same order"
+	|>,
+	"WAR-I-merge-cslib" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000002", "Problem" -> "WAR-P-000001",
+		"Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1",
+		"Provenance" -> "LLMGenerated",
+		"Notes" -> "makes the comparisons of CSLib v4.36.0 Cslib.Query.mergeSort, in the same order"
+	|>,
+	(* CSLib's own two sorts, so that a relation to them has something to name.
+	   Lean runs them, so they have no body in registryImplementation. *)
+	"WAR-I-insertion-lean" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000001", "Problem" -> "WAR-P-000001",
+		"Language" -> "Lean", "Contract" -> "SortingComparator-v1",
+		"Provenance" -> "Imported", "Upstream" -> cslibUpstream["Cslib.Query.insertionSort"],
+		"Notes" -> "a program of comparison queries; the comparison function is the oracle that answers them"
+	|>,
+	"WAR-I-merge-lean" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000002", "Problem" -> "WAR-P-000001",
+		"Language" -> "Lean", "Contract" -> "SortingComparator-v1",
+		"Provenance" -> "Imported", "Upstream" -> cslibUpstream["Cslib.Query.mergeSort"],
+		"Notes" -> "a program of comparison queries; the comparison function is the oracle that answers them"
 	|>,
 	"WAR-I-quickfirst" -> <|
 		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000003", "Problem" -> "WAR-P-000001",
