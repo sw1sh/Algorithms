@@ -2,7 +2,7 @@ BeginTestSection["CSLibSorts"]
 
 (* CSLibSorts.json holds, for 396 inputs, the comparisons and the output of CSLib's
    Cslib.Query.insertionSort and Cslib.Query.mergeSort, printed by Lean from
-   formal/bridge/Comparisons.lean. An element is a key with its position in the input and is
+   Comparisons.lean in projects/cslib-algorithms of WolframInstitute/TypeTheoryBridge. An element is a key with its position in the input and is
    compared by key alone; the comparisons and the output are given by position. *)
 
 cslibRuns = Import[
@@ -83,6 +83,30 @@ VerificationTest[
 	Sort[Keys /@ Values[GroupBy[Normal[sortFingerprints], #[[2, "Hash"]] &, Association]]],
 	{{"WAR-I-insertion"}, {"WAR-I-insertion-cslib"}, {"WAR-I-merge", "WAR-I-merge-cslib"}},
 	TestID -> "Battery-Separates-Insertion-Sorts-Not-Merge-Sorts"
+]
+
+(* CSLib's own sorts are entries of their own: each is the algorithm and the problem of the sort
+   here that follows it, names the Lean declaration, and has no body to run in this kernel. *)
+VerificationTest[
+	Map[
+		With[{lean = AlgorithmData[# <> "-lean"], here = AlgorithmData[# <> "-cslib"]},
+			{
+				lean["Language"], lean["Upstream"]["Declaration"],
+				Lookup[lean, {"Algorithm", "Problem", "Contract"}] === Lookup[here, {"Algorithm", "Problem", "Contract"}],
+				KeyExistsQ[Wolfram`Algorithms`PackageScope`registryImplementation, # <> "-lean"]
+			}
+		] &,
+		{"WAR-I-insertion", "WAR-I-merge"}
+	],
+	{{"Lean", "Cslib.Query.insertionSort", True, False}, {"Lean", "Cslib.Query.mergeSort", True, False}},
+	TestID -> "CSLib-Own-Sorts-Registered"
+]
+
+(* until a certificate is attached, being the same algorithm is not a proof of refinement *)
+VerificationTest[
+	AlgorithmEquivalence["WAR-I-insertion-cslib", "WAR-I-insertion-lean", "Refinement"]["Result"],
+	Indeterminate,
+	TestID -> "CSLib-Refinement-Needs-Certificate"
 ]
 
 EndTestSection[]

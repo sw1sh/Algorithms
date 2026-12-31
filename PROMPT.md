@@ -1,17 +1,20 @@
 # Work queue
 
-- CSLib bridge: complexity claims that point to checked proofs. Lean project in
-  formal/bridge/, pinned to CSLib v4.36.0; each step waits for the one before:
-  1. the n^2 bound of insertion sort, exported from Lean and checked again in
-     TypeTheory; if that fails, stop and rethink
-  2. two new sorting implementations that follow CSLib's definitions exactly
-     (ours split and insert in another order), their counts tested against Lean
-  3. proofs that the two programs match CSLib's, are correct, and stay within
-     n^2 and n Ceiling[Log2[n]] comparisons
-  4. an evidence field on claims, and `AlgorithmEquivalence` answering `True`
-     for "Refinement" only with a certificate
-  5. the lower bound Ceiling[Log2[n!]], the largest import
-  6. a tutorial and the reference pages
+- CSLib bridge: complexity claims that point to checked proofs. The Lean project,
+  the models of the two sorts, their proofs and the checked environments are in
+  projects/cslib-algorithms of WolframInstitute/TypeTheoryBridge; the sorts, their
+  entries and the test against Lean's comparisons are here. Done: the exports are
+  checked again in TypeTheory, WAR-I-insertion-cslib and WAR-I-merge-cslib are
+  proved to match CSLib's sorts (a model of each is), and CSLib's own sorts have
+  entries, WAR-I-insertion-lean and WAR-I-merge-lean. Next, each step waiting for
+  the one before:
+  1. an evidence field on claims, naming the proof's asset, its SHA-256 and the
+     ImplementationHash of the program it is about, and `AlgorithmEquivalence`
+     answering `True` for "Refinement" only with such a certificate, for the program
+     as it is now; it needs the first release of TypeTheoryBridge, whose assets
+     have fixed addresses
+  2. the lower bound Ceiling[Log2[n!]], the largest import
+  3. the reference pages, and a tutorial in TypeTheoryBridge
 - prior-art aggregation follow-ups:
   - clean the Wikidata class-tree noise (non-algorithms arriving via subclass
     chains from Q8366, e.g. football formations) with an exclusion list in

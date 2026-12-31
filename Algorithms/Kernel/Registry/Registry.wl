@@ -213,6 +213,13 @@ registryImplementation = Join[
 	matrixProductImplementations
 ];
 
+cslibUpstream[declaration_String] := <|
+	"Project" -> "CSLib", "Version" -> "v4.36.0",
+	"Commit" -> "22b39634cb3dc80d829683ad1f65c5680b722309",
+	"URL" -> "https://github.com/leanprover/cslib",
+	"Declaration" -> declaration, "License" -> "Apache-2.0"
+|>
+
 $algorithmsRegistry = <|
 	(* ---- problems ---- *)
 	"WAR-P-000001" -> <|
@@ -342,6 +349,20 @@ $algorithmsRegistry = <|
 		"Language" -> "WolframLanguage", "Contract" -> "SortingComparator-v1",
 		"Provenance" -> "LLMGenerated",
 		"Notes" -> "makes the comparisons of CSLib v4.36.0 Cslib.Query.mergeSort, in the same order"
+	|>,
+	(* CSLib's own two sorts, so that a relation to them has something to name.
+	   Lean runs them, so they have no body in registryImplementation. *)
+	"WAR-I-insertion-lean" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000001", "Problem" -> "WAR-P-000001",
+		"Language" -> "Lean", "Contract" -> "SortingComparator-v1",
+		"Provenance" -> "Imported", "Upstream" -> cslibUpstream["Cslib.Query.insertionSort"],
+		"Notes" -> "a program of comparison queries; the comparison function is the oracle that answers them"
+	|>,
+	"WAR-I-merge-lean" -> <|
+		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000002", "Problem" -> "WAR-P-000001",
+		"Language" -> "Lean", "Contract" -> "SortingComparator-v1",
+		"Provenance" -> "Imported", "Upstream" -> cslibUpstream["Cslib.Query.mergeSort"],
+		"Notes" -> "a program of comparison queries; the comparison function is the oracle that answers them"
 	|>,
 	"WAR-I-quickfirst" -> <|
 		"Type" -> "Implementation", "Algorithm" -> "WAR-A-000003", "Problem" -> "WAR-P-000001",
