@@ -17,7 +17,3 @@ Algorithms/build/
 
 # Stores the documentation examples write to (scripts/pacletpage.wl)
 /build/
-
-# The Lean project: packages, compiled files and exports
-/formal/bridge/.lake/
-/formal/bridge/export/
