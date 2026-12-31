@@ -6,6 +6,10 @@ set -eu
 cd "$(dirname "$0")"
 out="${1:-export}"
 mkdir -p "$out"
-lake env leanexport Cslib.Algorithms.Lean.Query.Sort.Insertion.Lemmas -- \
-  Cslib.Query.insertionSort_upperBound > "$out/insertionSort_upperBound.ndjson"
+sorts=Cslib.Algorithms.Lean.Query.Sort
+lake env leanexport $sorts.Insertion.Lemmas -- \
+  Cslib.Query.insertionSort_upperBound Cslib.Query.insertionSort_countQueries_le \
+  Cslib.Query.insertionSort_isSort > "$out/insertionSort.ndjson"
+lake env leanexport $sorts.Merge.Lemmas -- \
+  Cslib.Query.mergeSort_upperBound Cslib.Query.mergeSort_isSort > "$out/mergeSort.ndjson"
 shasum -a 256 "$out"/*.ndjson
